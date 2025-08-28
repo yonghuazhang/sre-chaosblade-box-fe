@@ -1,6 +1,7 @@
 import _ from 'lodash';
 import createServiceChaos from 'utils/createServiceChaos';
 import moment from 'moment';
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { BaseModel, dvaModel, effect, reducer } from 'utils/libs/sre-utils-dva';
 import { IExperiment, IGetExperimentListReq, IGetExperimentOptionAndInfoReq } from 'config/interfaces/Chaos/experimentList';
 

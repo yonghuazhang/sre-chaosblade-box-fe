@@ -35,6 +35,8 @@ export default function InputEditor(props: InputEditorProps) {
     const { parameter, onChange } = props;
     const { component } = parameter;
     component.opLevel = value ? 0 : 1;
+
+
     onChange && onChange(parameter.parameterId, parameter.type, parameter.alias, inputValue, component);
   };
 

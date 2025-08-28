@@ -3,17 +3,17 @@ import { Dispatch } from 'redux';
 import { EffectsCommandMap as DvaEffectsCommandMap } from 'dva';
 import { cancel, take } from 'redux-saga/effects';
 
-interface Put {
-  <A extends object = any>(action: A): any;
-  resolve<A extends object = any>(action: A): Promise<any>;
-}
+// interface Put {
+//   <A extends object = any>(action: A): any;
+//   resolve<A extends object = any>(action: A): Promise<any>;
+// }
 
 interface Select {
   <T = StateFromModel, K = object>(fn: (state: T) => K): K;
 }
 
 // eslint-disable-next-line
-// @ts-ignore
+// @ts-ignore todo
 export interface EffectsCommandMap extends DvaEffectsCommandMap {
   put: any;
   call<Fn extends (...args: any[]) => any>(fn: Fn, ...args: Parameters<Fn>): any;
@@ -50,7 +50,7 @@ type OutDispatchContent<T extends BaseDispatchContent> = {
 
 export type OutDispatch<T extends BaseDispatchContent> = {
   // eslint-disable-next-line
-  // @ts-ignore
+  // @ts-ignore todo
   <TDispatch extends Dispatch>(...args: Parameters<TDispatch>): ReturnType<TDispatch>;
 } & OutDispatchContent<T>;
 

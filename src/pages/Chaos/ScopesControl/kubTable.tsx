@@ -78,7 +78,7 @@ const KubTable: FC<IPorps> = props => {
       setOpenRowKeys([ ...openRowKeys ]);
     }
   }
-  function expandedRowRender(record: any): JSX.Element {
+  function expandedRowRender(record: any): any {
     return <K8sRowRender data={record} getData={getData}></K8sRowRender>;
   }
   const renderAgentVersion: any = (value: boolean) => {

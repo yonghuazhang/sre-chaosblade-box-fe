@@ -53,6 +53,7 @@ const Category = () => {
       if (!_.isEmpty(item.children)) {
         return (
           <Tree.Node
+          // @ts-ignore todo todo
             key={item.categoryId}
             label={
               <TreeNodeLabel
@@ -69,6 +70,7 @@ const Category = () => {
       }
       return (
         <Tree.Node
+        // @ts-ignore todo todo
           key={item.categoryId}
           label={
             <TreeNodeLabel

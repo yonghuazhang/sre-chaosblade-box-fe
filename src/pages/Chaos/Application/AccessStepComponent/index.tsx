@@ -92,6 +92,7 @@ function AccessStepComponent(props: IPorps) {
       ];
     }
     return _.map(steps, (item: any, index: number) => {
+      // @ts-ignore todo todo
       return <Step.Item key={index} title={item.title} content={item.content} />;
     });
   }

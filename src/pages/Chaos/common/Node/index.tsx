@@ -52,7 +52,7 @@ const NODE_GROUP_ORDER: {[key: string]: any} = {
   },
 };
 
-export default function Node(props: NodeProps): JSX.Element {
+export default function Node(props: NodeProps): any {
 
   const { permission } = props;
   const [ isContinue, setIsContinue ] = useState(false); // 继续

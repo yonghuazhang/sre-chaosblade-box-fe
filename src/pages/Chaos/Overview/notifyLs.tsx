@@ -21,11 +21,12 @@ const NotifyLs: React.FC = () => {
       <div className={styles.msgs}>
         {datas?.map((item:any, index: number) => {
           if (!showMore.includes(flag) && index > 5) {
-            return;
+            return <></>;
           }
           const { name, url } = item;
           if (index === 0) {
             return (
+              // @ts-ignore todo todo
               <Message type="notice" style={{ marginBottom: '12px' }} key={index}>
                 <div><strong><a href={url} target={url ? '_blank' : ''} className={styles.moreLink} style={{ textDecoration: 'none' }}>{name}</a></strong></div>
               </Message>

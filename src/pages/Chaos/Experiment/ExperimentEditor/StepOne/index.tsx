@@ -176,6 +176,7 @@ function StepOne(props: StepOneProps) {
 
   function handleScopeList(value: IHost[] = []) {
     if (value && value.length === 1) {
+          {/*  @ts-ignore todo */}
       return value.map((it, i) => (<Balloon trigger={<div className={styles.ip}>{handleScope(it)}</div>} key={i}>
         <div>{handleScope(it)}</div>
       </Balloon>));
@@ -420,7 +421,7 @@ function StepOne(props: StepOneProps) {
       {
         props.isEdit && <Button type='normal' onClick={props.onBack}><Translation>Cancel editing</Translation></Button>
       }
-      {/* @ts-ignore */}
+      {/* @ts-ignore todo */}
       <InvalidHostsDialog/>
       {!isExpertise && copyVisible && <CopyHostDialog
         visible={copyVisible}

@@ -25,7 +25,7 @@ interface AddFunctionProps {
   osType?: number;
 }
 
-function AddFunction(props: AddFunctionProps): JSX.Element {
+function AddFunction(props: AddFunctionProps): any {
   const dispatch = useDispatch();
   // const groups = useSelector(({ experimentDataSource }) => experimentDataSource.groups);
 
@@ -278,11 +278,13 @@ function AddFunction(props: AddFunctionProps): JSX.Element {
       const { categoryId: id, name, children } = cate;
       if (children && children.length > 0) {
         menus.push((
+          // @ts-ignore todo
           <SubMenu key={id} label={name}>
             { renderSubMenu(children) }
           </SubMenu>
         ));
       } else {
+            {/*  @ts-ignore todo */}
         menus.push(<Item key={id}>{name}</Item>);
       }
     }

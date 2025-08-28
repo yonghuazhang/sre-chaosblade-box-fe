@@ -6,7 +6,7 @@ type Props = {
   className?: string | undefined;
 };
 
-const Translation = (props: Props) => {
+const Translation:React.FC<Props> = (props) => {
   const t:any = useTranslation().t;
   const { children, className = '' } = props;
   return <span className={className}>{t(children)}</span>;

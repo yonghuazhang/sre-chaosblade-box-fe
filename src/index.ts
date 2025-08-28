@@ -6,11 +6,10 @@ import createLoading from 'dva-loading';
 import dva from 'dva';
 import models from './models';
 import router from './router';
-import { createBrowserHistory } from 'history';
-
+import createHistory from 'history/createBrowserHistory'; 
 
 const app = dva({
-  history: createBrowserHistory(),
+  history: createHistory(),
   namespacePrefixWarning: false,
   onError(e: Error) {
     console.error(e.stack);

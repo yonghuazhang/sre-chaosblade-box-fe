@@ -33,7 +33,7 @@ const PHASE_GROUP = [
   },
 ];
 
-function MiniFlowView(props: MiniFlowViewProps): JSX.Element | null {
+function MiniFlowView(props: MiniFlowViewProps): any | null {
 
   function getNodesBySequence() {
     const nodes: any[] = [];

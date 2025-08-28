@@ -5,6 +5,7 @@ import { Balloon, Button } from '@alicloud/console-components';
 import { pushUrl } from 'utils/libs/sre-utils';
 import { useDispatch, useSelector } from 'utils/libs/sre-utils-dva';
 import { useHistory } from 'dva';
+import Svg from './svg';
 
 import styles from './index.css';
 
@@ -14,7 +15,7 @@ const MyHeader: FC = () => {
 
   const loginInfo = useSelector(({ loginUser }) => loginUser);
 
-  const [ visible, setVisible ] = useState<boolean>(false);
+  const [visible, setVisible] = useState<boolean>(false);
 
   const logout = async () => {
     const res = await dispatch.loginUser.onLoginout();
@@ -25,11 +26,14 @@ const MyHeader: FC = () => {
   const notLogin = location.pathname === '/login' || !loginInfo?.userName;
   return (
     <div className={styles.myHeader}>
-      <div className={ styles.mhContent}>
-        <div className={styles.logo}><img src={require('../../imgs/logo.png')}/></div>
+      <div className={styles.mhContent}>
+        <div className={styles.logo}>
+          <img src={require('../../imgs/ppicon.png')} alt="" srcset="" />
+          <span className={styles.logoName}>chaos</span>
+        </div>
         <div className={styles.right}>
           <div className={styles.velaItem}>
-            <SwitchButton />
+            {/* <SwitchButton /> */}
           </div>
           <Balloon
             align="bl"

@@ -18,7 +18,7 @@ let timer: NodeJS.Timeout;
 
 export default function TaskBasic(props: TaskBasicProps) {
 
-  const [ duration, setDuration ] = useState<any>({
+  const [duration, setDuration] = useState<any>({
     days: 0,
     hours: 0,
     minutes: 0,
@@ -35,7 +35,7 @@ export default function TaskBasic(props: TaskBasicProps) {
         clearInterval(timer);
       }
     };
-  }, [ duration ]);
+  }, [duration]);
 
   function getTaskDuration() {
     const { data } = props;
@@ -123,11 +123,11 @@ export default function TaskBasic(props: TaskBasicProps) {
       const running = _.filter(activities, (activity: any) => activity.state === 'RUNNING');
       const groupByResult = _.groupBy(activities, 'runResult');
 
-      const success = _.size(groupByResult[ ExperimentConstants.EXPERIMENT_TASK_RESULT_SUCCESS ]);
-      const failed = _.size(groupByResult[ ExperimentConstants.EXPERIMENT_TASK_RESULT_FAILED ]);
-      const error = _.size(groupByResult[ ExperimentConstants.EXPERIMENT_TASK_RESULT_ERROR ]);
-      const rejected = _.size(groupByResult[ ExperimentConstants.EXPERIMENT_TASK_RESULT_REJECTED ]);
-      const stopped = _.size(groupByResult[ ExperimentConstants.EXPERIMENT_TASK_RESULT_STOPPED ]);
+      const success = _.size(groupByResult[ExperimentConstants.EXPERIMENT_TASK_RESULT_SUCCESS]);
+      const failed = _.size(groupByResult[ExperimentConstants.EXPERIMENT_TASK_RESULT_FAILED]);
+      const error = _.size(groupByResult[ExperimentConstants.EXPERIMENT_TASK_RESULT_ERROR]);
+      const rejected = _.size(groupByResult[ExperimentConstants.EXPERIMENT_TASK_RESULT_REJECTED]);
+      const stopped = _.size(groupByResult[ExperimentConstants.EXPERIMENT_TASK_RESULT_STOPPED]);
 
       return {
         success,
@@ -154,7 +154,7 @@ export default function TaskBasic(props: TaskBasicProps) {
   const cronExpression = _.get(schedulerConfig, 'cronExpression', '');
 
   return <div className={styles.basicContent}>
-    <div className={styles.title}><Translation>Basic Information</Translation></div>
+    <div className={styles.title}><Translation>Basic Information </Translation></div>
     {cronExpression && <div className={styles.basicItem}>
       <div className={styles.label}><Translation>Timed operation</Translation></div>
       <div className={styles.value}>{cronExpression}</div>
@@ -174,7 +174,7 @@ export default function TaskBasic(props: TaskBasicProps) {
     <div className={styles.basicItem}>
       <div className={styles.label}><Translation>Exercise progress</Translation></div>
       <div className={styles.value}>
-        <Progress percent={progressBarWidth * 100}/>
+        <Progress percent={progressBarWidth * 100} />
       </div>
     </div>
     <div className={styles.basicItem}>

@@ -16,6 +16,7 @@ const { getClientEnvironment, getEnv } = require('./scripts/lib/env')
 const { overwriteAppPaths, getAppEntry, getRule, resolveAlias, getRuntimeNamespace, getBuilder } = require('./scripts/lib/helper')
 const pathsConfig = require('./scripts/lib/paths')
 let babelConfig = require('./scripts/lib/babelConfig')
+// const { ESBuildPlugin } = require('esbuild-loader');
 
 // 公开路径 (去除头部 '/')
 const publicUrl = ''
@@ -48,24 +49,26 @@ module.exports = options => {
             plugins: [
               'postcss-flexbugs-fixes',
               'postcss-nested',
-              {'postcss-preset-env': {
-                browsers: [
-                  '>1%',
-                  'last 4 versions',
-                  'Firefox ESR',
-                  'not ie < 9' // React doesn't support IE8 anyway
-                ],
-                autoprefixer: {
-                  flexbox: 'no-2009'
-                },
-                stage: 3
-              }}
+              {
+                'postcss-preset-env': {
+                  browsers: [
+                    '>1%',
+                    'last 4 versions',
+                    'Firefox ESR',
+                    'not ie < 9' // React doesn't support IE8 anyway
+                  ],
+                  autoprefixer: {
+                    flexbox: 'no-2009'
+                  },
+                  stage: 3
+                }
+              }
             ]
           }
         }
       },
       preProcessor
-    ].filter(Boolean) 
+    ].filter(Boolean)
     return result
   }
   const runtimeNamespace = getRuntimeNamespace(getEnv())
@@ -86,11 +89,16 @@ module.exports = options => {
       hot: true,
       port: 8082,
       proxy: {
+         // http://10.160.145.175:30002/index?ns=default
         '/api': {
-          target: 'http://127.0.0.1:7001',
-          pathRewrite: {'^/api' : ''},
+          target: 'http://10.160.145.175:30002',
+          changeOrigin: true,
+          pathRewrite: {
+            '^/api': ''
+          }
         }
       }
+     
     },
     resolve: {
       // 模块查找顺序:
@@ -150,15 +158,16 @@ module.exports = options => {
               test: /\.(html|htm|tpl)$/,
               loader: require.resolve('html-loader')
             },
-            { test: /\.css$/,
+            {
+              test: /\.css$/,
               include: path.resolve(__dirname, './src'),
               // exclude: /node_modules/,
-              use: [ 
+              use: [
                 { loader: "style-loader" },  // to inject the result into the DOM as a style block
                 'css-modules-typescript-loader',  // to generate a .d.ts module next to the .scss file (also requires a declaration.d.ts with "declare modules '*.scss';" in it to tell TypeScript that "import styles from './styles.scss';" means to load the module "./styles.scss.d.td")
-                { 
-                  loader: "css-loader", 
-                  options: { 
+                {
+                  loader: "css-loader",
+                  options: {
                     modules: {
                       localIdentName: "[name]__[local]__[hash:base64:5]",
                     },
@@ -170,9 +179,10 @@ module.exports = options => {
                 },
               ]
             },
-            { test: /\.css$/,
+            {
+              test: /\.css$/,
               include: /node_modules/,
-              use: [ 'style-loader', 'css-loader', 'postcss-loader' ]
+              use: ['style-loader', 'css-loader', 'postcss-loader']
             },
             // src/*.css -> css module
             // {
@@ -205,7 +215,7 @@ module.exports = options => {
                 importLoaders: 1,
                 modules: true
               },
-              require.resolve('less-loader'))
+                require.resolve('less-loader'))
             },
             {
               id: 'scss',
@@ -214,7 +224,7 @@ module.exports = options => {
                 importLoaders: 1,
                 modules: true
               },
-              require.resolve('sass-loader'))
+                require.resolve('sass-loader'))
             },
             // source-map-loader 存在 bug，在处理模块路径时会出现 warning 提示
             // {
@@ -257,15 +267,15 @@ module.exports = options => {
         contextRegExp: /moment$/
       }),
       // typescript lint 检查
-      new ForkTsCheckerWebpackPlugin({
-        typescript: {
-          configFile: paths.appTsConfig
-        },
-        async: false,
-        eslint: {
-          files: `${paths.appSrc}/**/*.{ts,tsx,js,jsx}`
-        }
-      }),
+      // new ForkTsCheckerWebpackPlugin({
+      //   typescript: {
+      //     configFile: paths.appTsConfig
+      //   },
+      //   async: false,
+      //   eslint: {
+      //     files: `${paths.appSrc}/**/*.{ts,tsx,js,jsx}`
+      //   }
+      // }),
       new HtmlWebpackPlugin({
         title: 'Chaos 社区',
         template: path.resolve(__dirname, './public/index.html'),
@@ -385,39 +395,39 @@ module.exports = options => {
 
   // 如果是 production 模式
   console.log(chalk.cyan('INFO:'), `当前构建模式为 ${process.env.NODE_ENV} 模式`)
-  if (env.raw.NODE_ENV === 'production') {
-    const OptimizeCssAssetsPlugin = require('optimize-css-assets-webpack-plugin')
-    const ESBuildWebpackPlugin = require('esbuild-webpack-plugin').default
+  // if (env.raw.NODE_ENV === 'production') {
+  //   const OptimizeCssAssetsPlugin = require('optimize-css-assets-webpack-plugin')
+  //   const ESBuildWebpackPlugin = require('esbuild-webpack-plugin').default
 
-    config.optimization.chunkIds = 'deterministic'
-    config.optimization.minimize = true
-    /**
-     * Or customize ESBuild options like below:
-     *
-     * new ESBuildPlugin({target: "es5"}),
-     *
-     * For details, please refer: https://github.com/evanw/esbuild
-     */
-    config.optimization.minimizer = [new ESBuildWebpackPlugin({target: 'es6'})]
+  //   config.optimization.chunkIds = 'deterministic'
+  //   config.optimization.minimize = true
+  //   /**
+  //    * Or customize ESBuild options like below:
+  //    *
+  //    * new ESBuildPlugin({target: "es5"}),
+  //    *
+  //    * For details, please refer: https://github.com/evanw/esbuild
+  //    */
+  //   config.optimization.minimizer = [new ESBuildWebpackPlugin({target: 'es6'})]
 
-    // 添加 CSS 压缩
-    config.plugins.push(
-      new OptimizeCssAssetsPlugin({
-        assetNameRegExp: /\.css$/g,
-        cssProcessorOptions: {
-          discardComments: {
-            removeAll: true
-          },
-          autoprefixer: false,
-          zindex: false
-        },
-        canPrint: true
-      })
-    )
+  //   // 添加 CSS 压缩
+  //   config.plugins.push(
+  //     new OptimizeCssAssetsPlugin({
+  //       assetNameRegExp: /\.css$/g,
+  //       cssProcessorOptions: {
+  //         discardComments: {
+  //           removeAll: true
+  //         },
+  //         autoprefixer: false,
+  //         zindex: false
+  //       },
+  //       canPrint: true
+  //     })
+  //   )
 
-    // 设置性能提示
-    config.performance = {}
-  }
+  //   // 设置性能提示
+  //   config.performance = {}
+  // }
 
   // 删除掉所有 loader 上的 id
   for (const item of config.module.rules[0].oneOf) {

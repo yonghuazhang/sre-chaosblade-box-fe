@@ -478,7 +478,7 @@ export default function ExperimentTask() {
   }
 
   function renderDialogFooter() {
-    const source = _.get(experimentTask, 'source', '');
+    const source = _.get(experimentTask, 'source', '') as any;
     if (source === 1) {
       return <Button.Group>
         <Button type="primary" onClick={() => handleSubmitFeebBack(true)}><Translation>OK, return to strong and weak dependency governance</Translation></Button>
@@ -598,7 +598,7 @@ export default function ExperimentTask() {
   const endTime = _.get(activityTask, 'endTime', '');
   return <div className={styles.warper}>
     <TaskBasic data={experimentTask!} scheduler={extInfo}/>
-    <div className={styles.charts}>
+    <div className={styles.charts} style={{ display: "none" }}>
       {/* {stableScoreData && Object.keys(stableScoreData).map((key: string) => {
         const datas = stableScoreData[key];
         return <Chart
@@ -676,7 +676,7 @@ export default function ExperimentTask() {
         </div>
       </div>
     </div>
-    {(feedbackStatus === 1 || isFeedbackStatus) && <div className={styles.feedBack}>
+    {(+feedbackStatus === 1 || isFeedbackStatus) && <div className={styles.feedBack}>
       <div className={styles.feedTitle}><Translation>Result feedback</Translation></div>
       <div className={styles.feedItem}>
         <div className={styles.label}><Translation>Business impact</Translation></div>
@@ -723,7 +723,7 @@ export default function ExperimentTask() {
           data={experimentTask!}
           value={dependenceSubmit}
           onFormChange={handleFormChange}
-          specialDom={(source === 1 || source === 2) && renderSpecialDom}
+          specialDom={(+source === 1 || +source === 2) && renderSpecialDom}
         />
       </div>
     </Dialog>

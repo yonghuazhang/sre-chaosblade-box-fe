@@ -1,14 +1,23 @@
 {
   "compilerOptions": {
-    "plugins": [
-      {
-        "name": "typescript-plugin-css-modules",
-        "options": {
-          "customMatcher": "\\.css$"
-        }
-      }
+    "jsx": "react-jsx",
+    "allowSyntheticDefaultImports": true,
+    // "plugins": [
+    //   {
+    //     "name": "typescript-plugin-css-modules",
+    //     "options": {
+    //       "customMatcher": "\\.css$"
+    //     }
+    //   }
+    // ],
+    "types": [
+      "react",
+      "react-dom",
+      "node"
     ],
     "baseUrl": "./src",
+    "noUnusedLocals": false,     // ❌ 不检查未使用的局部变量
+    "noUnusedParameters": false,  // ❌ 不检查未使用的函数参数
     "target": "es6",
     "module": "esnext",
     "moduleResolution": "node",
@@ -19,7 +28,7 @@
     "declaration": true, // 生成相应的.d.ts文件
     "experimentalDecorators": true, // 启用装饰器
     "emitDecoratorMetadata": true, // 装饰器
-    "jsx": "preserve",
+    // "jsx": "preserve",
     // "preserveSymlinks": true, // 不把符号链接解析为其真实路径
     "skipLibCheck": true,
     "skipDefaultLibCheck": true, // 忽略库的默认声明文件的类型检查
@@ -34,6 +43,9 @@
     "src"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "dist",
+    "build",
+    "node_modules_prod"
   ]
 }

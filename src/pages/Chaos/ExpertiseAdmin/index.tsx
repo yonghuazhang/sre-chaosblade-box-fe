@@ -163,10 +163,13 @@ const ExpertiseAdmin: FC = () => {
     if (!value || value.length === 0) return '-';
     return _.map(value, (item: string, index: number) => {
       if (index < 2) {
+            {/*  @ts-ignore todo */}
         return <Balloon.Tooltip key={item} trigger={<Tag key={item} className="text-ellipsis" type="primary" size="small" style={{ marginRight: '4px', maxWidth: '80px' }} title={item}>{item}</Tag>} align='b'>{item}</Balloon.Tooltip>;
       } else if (index === 2) {
+            {/*  @ts-ignore todo */}
         return <Balloon key={index} trigger={<span>...</span>} closable={false}>
           {_.map(value, (v: string, i: number) => {
+                {/*  @ts-ignore todo */}
             return i >= 2 && <Tag key={v} type="primary" size="small" title={item} style={{ marginRight: '4px' }}>{v}</Tag>;
           })}
         </Balloon>;

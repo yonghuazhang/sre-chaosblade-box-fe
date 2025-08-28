@@ -46,14 +46,14 @@ const TableList: FC<IProps> = props => {
   } = props;
   const dispatch = useDispatch();
 
-  const [ showManualDialog, setShowManualDialog ] = useState<boolean>(false);
-  const [ pluginType, setPluginType ] = useState<string>('');
-  const [ isUninstall, setIsUninstall ] = useState<boolean>(false);
-  const [ configurationId, setConfigurationId ] = useState<string>('');
-  const [ ostype, setOsType ] = useState(NaN);
+  const [showManualDialog, setShowManualDialog] = useState<boolean>(false);
+  const [pluginType, setPluginType] = useState<string>('');
+  const [isUninstall, setIsUninstall] = useState<boolean>(false);
+  const [configurationId, setConfigurationId] = useState<string>('');
+  const [ostype, setOsType] = useState(NaN);
 
-  const uninstallStatusLoopInterval = useRef<{[key: string]: any}>({});
-  const installStatusLoopInterval = useRef<{[key: string]: any}>({});
+  const uninstallStatusLoopInterval = useRef<{ [key: string]: any }>({});
+  const installStatusLoopInterval = useRef<{ [key: string]: any }>({});
 
   useEffect(() => {
     return () => {
@@ -100,7 +100,7 @@ const TableList: FC<IProps> = props => {
     } else {
       Message.error(msgError);
     }
-  }, [ dataSource ]);
+  }, [dataSource]);
 
   // 安装
   const handleInstall = useCallback(async (instanceId: string) => {
@@ -130,7 +130,7 @@ const TableList: FC<IProps> = props => {
       }
       Message.error(msg);
     }
-  }, [ dataSource ]);
+  }, [dataSource]);
 
   // 卸载
   const handleUninstall = useCallback(async (configurationId: string, instanceId: string) => {
@@ -160,7 +160,7 @@ const TableList: FC<IProps> = props => {
     } else {
       handleUninstallFailed(dataSource, instanceId);
     }
-  }, [ dataSource ]);
+  }, [dataSource]);
 
   // 循环
   const handleStatusLoop = async (dataSource: IQueryPluginsResultDatas[], instanceId: string) => {
@@ -248,7 +248,7 @@ const TableList: FC<IProps> = props => {
               <LinkButton
                 onClick={() => handleEnableSwitch(record, index)}
               >
-                { record.enable ? i18n.t('Stop') : i18n.t('Open') }
+                {record.enable ? i18n.t('Stop') : i18n.t('Open')}
               </LinkButton>
             )}
 
@@ -434,6 +434,7 @@ const TableList: FC<IProps> = props => {
     return <div>
       {value?.length > 0 &&
         value.map(it => {
+          // @ts-ignore todo
           return <Tag key={it} style={{ marginRight: '2px', marginTop: '2px' }}>{it}</Tag>;
         })
       }
@@ -443,7 +444,7 @@ const TableList: FC<IProps> = props => {
   const statusFilter = (filterParams: any) => {
     const { pluginStatusShow = {} } = filterParams;
     const { selectedKeys = {} } = pluginStatusShow;
-    const [ pluginType = '' ] = selectedKeys;
+    const [pluginType = ''] = selectedKeys;
 
     handleSetStatusType(pluginType);
   };
@@ -454,7 +455,7 @@ const TableList: FC<IProps> = props => {
         primaryKey={'instanceId'}
         loading={isLoading}
         onFilter={statusFilter}
-        filterParams={{ pluginStatusShow: { selectedKeys: [ statusType ] } }}
+        filterParams={{ pluginStatusShow: { selectedKeys: [statusType] } }}
         className={styles.content}
         hasBorder={false}
         locale={locale().Table}
@@ -478,11 +479,14 @@ const TableList: FC<IProps> = props => {
           width={100}
         />
         {agentType !== 2 && [
+          // @ts-ignore todo
           <Table.Column title={i18n.t('Installation Environment').toString()} width={100} key={'installMode'} dataIndex={'installMode'} align={'center'} />,
-          <Table.Column title={i18n.t('Operating system').toString()} width={100} key={'osType'} dataIndex={'osType'} align={'center'} cell={renderOsType}/>,
-          <Table.Column title={i18n.t('Tools installed').toString()} width={200} key={'chaosTools'} dataIndex={'chaosTools'} align={'center'} cell={renderTools}/>,
+          // @ts-ignore todo
+          <Table.Column title={i18n.t('Operating system').toString()} width={100} key={'osType'} dataIndex={'osType'} align={'center'} cell={renderOsType} />,
+          // @ts-ignore todo
+          <Table.Column title={i18n.t('Tools installed').toString()} width={200} key={'chaosTools'} dataIndex={'chaosTools'} align={'center'} cell={renderTools} />,
         ]}
-        <Table.Column title={i18n.t('Start Time').toString() } width={160} dataIndex={'connectTime'} align={'center'} />
+        <Table.Column title={i18n.t('Start Time').toString()} width={160} dataIndex={'connectTime'} align={'center'} />
         <Table.Column
           title={i18n.t('Plugin status').toString()}
           dataIndex={'pluginStatusShow'}
@@ -506,7 +510,7 @@ const TableList: FC<IProps> = props => {
           configurationId={configurationId}
           onClose={() => setShowManualDialog(false)}
           ostype={ostype}
-          // status={status}
+        // status={status}
         />
       )}
     </div>

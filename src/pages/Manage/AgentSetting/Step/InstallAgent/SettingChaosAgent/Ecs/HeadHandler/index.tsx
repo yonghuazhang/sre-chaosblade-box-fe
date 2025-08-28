@@ -51,6 +51,7 @@ const HeadHandler: FC<IPorps> = props => {
         {searchKeywordList.length > 0 &&
           searchKeywordList.map(item => (
             <Tag.Closeable
+            // @ts-ignore todo
               key={item}
               onClose={tagSearchClose}
               data-id={item}

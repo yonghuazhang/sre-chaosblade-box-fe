@@ -203,7 +203,7 @@ const HostTable: FC<IPorps> = props => {
   /** table 操作 按钮 */
   const renderOption: any = (value: string, index: number, record: any) => {
     const { osType, pluginStatus, configurationId, pluginType, deviceId, canAutoInstall, installMode } = record;
-    const btns: { [key: string]: JSX.Element } = {
+    const btns: { [key: string]: any } = {
       clickUninstallBtn: <LinkButton onClick={() => toggleManualDialog(pluginType, true, configurationId, osType)}>
         <Translation>Uninstall manually</Translation>
       </LinkButton>,

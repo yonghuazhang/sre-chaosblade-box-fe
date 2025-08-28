@@ -1,8 +1,8 @@
 /* tslint:disable */
 import { BaseDispatchContent, OutDispatch, Selector, StateFromModel } from './types';
 import { modelsContainer } from './container';
-import { useSelector as reactReduxUseSelector, shallowEqual } from 'react-redux';
-import { useDispatch as useDvaDispatch } from 'dva';
+// import { useSelector as reactReduxUseSelector, shallowEqual } from 'react-redux';
+import { useDispatch as useDvaDispatch, useSelector as reactReduxUseSelector, shallowEqual } from 'dva';
 
 const useEnhanceDispatch = <T extends BaseDispatchContent = any>(actions?:Map<string, any>): OutDispatch<T> => {
   const dispatch = useDvaDispatch() as any;
@@ -29,7 +29,7 @@ const useDispatch = <T extends keyof Actions = keyof Actions>() => {
 
 const useSelector = <TState extends StateFromModel & {loading: any}, TSelected>(selector: Selector<TState, TSelected>, equalityFn?: (left: TSelected, right: TSelected) => boolean) => {
   // eslint-disable-next-line
-  // @ts-ignore
+  // @ts-ignore todo
   return reactReduxUseSelector<TState, TSelected>(selector, equalityFn || shallowEqual);
 };
 

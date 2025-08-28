@@ -97,6 +97,7 @@ const ExpertiseDetail: FC = () => {
             <div className={styles.label}><Translation>Tag</Translation></div>
             <div className={styles.value}>
               {!_.isEmpty(basicInfo) && basicInfo!.tags.map((tag: string) => {
+                    {/*  @ts-ignore todo */}
                 return <Tag type="primary" size="small" key={tag} className={styles.tagCss}>{tag}</Tag>;
               })}
             </div>
@@ -117,6 +118,7 @@ const ExpertiseDetail: FC = () => {
           <div className={styles.runTitle}><Translation>Operating environment</Translation></div>
           <div>
             {!_.isEmpty(runTime) && runTime.items.map((it: string) => {
+                  {/*  @ts-ignore todo */}
               return <Tag type='primary' size='small' key={it} className={styles.tagCss}>{it}</Tag>;
             })}
           </div>

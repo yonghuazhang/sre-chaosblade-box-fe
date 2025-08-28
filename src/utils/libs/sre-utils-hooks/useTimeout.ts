@@ -6,12 +6,12 @@ import { useEffect, useRef } from 'react';
  * @param {number|null} delay 间隔时长
  */
 export const useTimeout = (callback: () => any, delay: number | null) => {
-  const savedCallback = useRef();
+  const savedCallback = useRef(null);
 
   // Remember the latest callback.
   useEffect(() => {
     // eslint-disable-next-line
-    // @ts-ignore
+    // @ts-ignore todo
     savedCallback.current = callback;
   }, [ callback ]);
 
@@ -20,7 +20,7 @@ export const useTimeout = (callback: () => any, delay: number | null) => {
     function tick() {
       if (savedCallback.current) {
         // eslint-disable-next-line
-        // @ts-ignore
+        // @ts-ignore todo
         savedCallback.current();
       }
     }

@@ -81,6 +81,7 @@ const ExpertiseCard: FC<IProps> = props => {
         return (
           <Balloon
             closable={false}
+            // @ts-ignore todo
             key={`${item}scope${index}`}
             trigger={<img className={styles.machinetype} src="https://img.alicdn.com/imgextra/i4/O1CN01pLgvOf1WxB137tbc2_!!6000000002854-55-tps-16-16.svg" alt=""/>}
           >
@@ -92,6 +93,7 @@ const ExpertiseCard: FC<IProps> = props => {
         return (
           <Balloon
             closable={false}
+            // @ts-ignore todo
             key={`${item}scope${index}`}
             trigger={ <img className={styles.machinetype} src="https://img.alicdn.com/imgextra/i2/O1CN01N1ebdb27JSSGoC0RF_!!6000000007776-55-tps-16-16.svg" alt=""/>}
           >
@@ -113,6 +115,7 @@ const ExpertiseCard: FC<IProps> = props => {
       <div>
         {expertise && expertise.tags.map((item: string, index: number) => {
           return <Tag type="normal" size="medium" style={{ marginRight: 4, marginTop: 6 }}
+            // @ts-ignore todo
             key={`${item}${index}`}>
             {item}
           </Tag>;

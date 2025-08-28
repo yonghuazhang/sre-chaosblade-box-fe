@@ -122,7 +122,7 @@ const Statistics: React.FC<Props> = props => {
         <div className={styles.header} style={{ margin: 0 }}>
           <div className={styles.title}>
             <Translation>Drill</Translation>
-            <Tooltip trigger={<Icon type="warning" size="xs" style={{ color: '#888' }} />} align="r">
+            <Tooltip trigger={<Icon type="warning" size="xs" className={styles.icon} />} align="r">
               <Translation>Exercise statistics under my space</Translation>
             </Tooltip></div>
           <div className={styles.btn} data-type="link" onClick={() => changeExpands('experiment')}>{expands.includes('experiment') ? <Translation>Put away</Translation> : <Translation>Expand</Translation>}</div>
@@ -191,7 +191,7 @@ const Statistics: React.FC<Props> = props => {
         </div>
       </Loading>
       <LogChart showGuide={true} />
-      <div className={styles.segment}>
+      {/* <div className={styles.segment}>
         <div className={styles.header}>
           <div className={styles.title}><Translation>Common practice scenarios</Translation></div>
           <div className={styles.btn} data-type="link" onClick={() => skipUrl('/chaos/scenes')}><Translation>View all</Translation></div>
@@ -210,7 +210,7 @@ const Statistics: React.FC<Props> = props => {
             })}
           </div>
         </Loading>
-      </div>
+      </div> */}
     </>
   );
 };

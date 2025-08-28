@@ -95,7 +95,9 @@ const ScopesControl: FC = () => {
         extra={renderExtra()}
         navClassName={styles.tabStyle}
       >
+            {/*  @ts-ignore todo */}
         <Tab.Item title={i18n.t('Host').toString()} key={SCOPE_TYPE.HOST}><HostTable {...tableProps} /></Tab.Item>
+            {/*  @ts-ignore todo */}
         <Tab.Item title={i18n.t('Kubernetes').toString()} key={SCOPE_TYPE.K8S}><KubTable {...tableProps} /></Tab.Item>
       </Tab>
       {isAutoInstall && <AutoInstallDialog onClose={() => setIsAutoInstall(false)} />}

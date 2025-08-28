@@ -20,7 +20,7 @@ interface copyProps {
   onSubmit?: (data: any) => void;
 }
 
-export default function CopyHostDialog(props: copyProps): JSX.Element {
+export default function CopyHostDialog(props: copyProps): any {
   const dispatch = useDispatch();
   const applications = useSelector(({ experimentDataSource }) => experimentDataSource.applications);
   const groups = useSelector(({ experimentDataSource }) => experimentDataSource.groups);
