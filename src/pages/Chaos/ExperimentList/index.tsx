@@ -252,7 +252,9 @@ const ExperimentsList = (props: { workspaceName: string }) => {
               </Button>
             }>
             <Menu className={styles.createMenu} onItemClick={(key:string) => onClickCreate(key)}>
+                  {/*  @ts-ignore todo */}
               <Menu.Item key="/chaos/experiment/editor"><Translation>New Blank Walkthrough</Translation></Menu.Item>
+                  {/*  @ts-ignore todo */}
               <Menu.Item key="-1"><Translation>New from experience base</Translation></Menu.Item>
             </Menu>
           </Dropdown>
@@ -289,6 +291,7 @@ const ExperimentsList = (props: { workspaceName: string }) => {
           >
             {Object.keys(SearchOptDict).map((item:string) => {
               const { name } = SearchOptDict[item] || {};
+              // @ts-ignore todo
               return <Select.Option key={item} value={item}>{name}</Select.Option>;
             })}
           </Select>

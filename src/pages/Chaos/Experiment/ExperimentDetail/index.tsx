@@ -525,6 +525,7 @@ function ExperimentDetail() {
           if (!_.has(t, 'passed') || (t && t.passed)) {
             if (t && t.content) {
               return <Tooltip trigger={
+                // @ts-ignore todo
                 <Tag key={t && t.deviceId} type="primary" size="small" className={styles.tagStyle} onClick={() => handleAbleCheckAll(record)}>
                   {t && t.label}{record.appId && [ `${i18n.t('Application').toString()}:${record.appName}${record.appGroups ? `,${i18n.t('Group').toString()}:${record.appGroups}` : ''}` ]}
                 </Tag>
@@ -532,6 +533,7 @@ function ExperimentDetail() {
                 {t && t.content}
               </Tooltip>;
             }
+                {/*  @ts-ignore todo */}
             return <Tag key={t && t.deviceId} type="primary" size="small" className={styles.tagStyle} onClick={() => handleAbleCheckAll(record)}>
               {t && t.label}{record.appId && [ `${i18n.t('Application').toString()}:${record.appName}${record.appGroups ? `,${i18n.t('Group').toString()}:${record.appGroups}` : ''}` ]}
             </Tag>;

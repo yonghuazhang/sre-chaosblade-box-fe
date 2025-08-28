@@ -1,4 +1,5 @@
 import createService from 'utils/createService';
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { BaseModel, dvaModel, effect } from 'utils/libs/sre-utils-dva';
 import {
   CommonReq,

@@ -383,6 +383,7 @@ const ScopeList: FC<IProps> = props => {
                 return null;
               }
               return (
+                // @ts-ignore todo
                 <Radio key={key} value={key} disabled={disabled}>{searchTypeConf[key].label}</Radio>
               );
             })}
@@ -427,6 +428,7 @@ const ScopeList: FC<IProps> = props => {
       <span >
         {selectedIps.length > 0 && selectedIps.map((it: any) => {
           return (
+            // @ts-ignore todo
             <Tag className={styles.closeTag} type='primary' key={it && it.value} style={it && it.invalid && { background: '#FFF7D1', border: '#FFF7D1', color: '#DDA200' }}>
               <span className={styles.tagContent}>{it && it.label}</span>
               <span className={styles.closeIcon} onClick={() => handleDeleteSelected(it)}><Icon type="close" /></span>

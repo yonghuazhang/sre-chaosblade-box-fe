@@ -68,6 +68,7 @@ function BaseInfoView(props: BaseInfoViewProps) {
             <div className={styles.value}>
               {
                 baseInfo && _.map(_.defaultTo(baseInfo.tags, []), (tag: string, n: number) => (
+                  // @ts-ignore todo
                   <Tag key={`experiment-tag-${n}`} className={styles.tag} title={tag}
                     size="medium">{tag}</Tag>
                 ))

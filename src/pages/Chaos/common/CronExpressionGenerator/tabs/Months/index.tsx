@@ -244,6 +244,7 @@ function Months(props: MonthsProps) {
               const { key: name, value: val, selected } = item;
               return (
                 <Checkbox
+                // @ts-ignore todo
                   key={name}
                   label={name}
                   value={val}

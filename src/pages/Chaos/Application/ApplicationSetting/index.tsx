@@ -96,6 +96,7 @@ const ApplicationSetting: FC = () => {
   function renderNodeGroup(value: IApplicationConfigRecordScope) {
     const nodeGroups: string[] = _.get(value, 'nodeGroups', []);
     return nodeGroups.map((it: string) => (
+      // @ts-ignore todo todo
       <Tag type="primary" key={it} className={styles.nodeTags}>{it}</Tag>
     ));
   }

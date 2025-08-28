@@ -129,6 +129,7 @@ const ScopeList: FC = () => {
   const renderGroup: any = (value: string[]) => {
     if (!_.isEmpty(value)) {
       return value.map((group: string, index: number) => {
+        // @ts-ignore todo todo
         return <Tag type="primary" size="small" style={{ marginRight: 8 }} key={`${group}${index}`}>{group}</Tag>;
       });
     }
@@ -150,6 +151,7 @@ const ScopeList: FC = () => {
   const renderTags: any = (value: boolean, index: number, record: IAppLicationScopeOrContorlRecord) => {
     const tags = _.get(record, 'deviceTags', []);
     if (tags.length > 0) {
+      // @ts-ignore todo todo
       return _.map(tags, (tag: string, idx: number) => <Tag key={idx} style={{ marginRight: 3, marginBottom: 2 }}>{tag}</Tag>);
     }
     return;

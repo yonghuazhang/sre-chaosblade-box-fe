@@ -9,15 +9,15 @@ import i18n from '../../../../../i18n';
 import styles from './index.css';
 import { Button, Icon, Input, Loading, NumberPicker, Switch } from '@alicloud/console-components';
 import { FunctionParameterConstants } from 'config/constants/Chaos/FunctionParameterConstants';
-import { IArgs, IComponent, IField, IHost, ILinkage, INode, IParamter, ITolerance } from 'config/interfaces/Chaos/experiment';
+import { IArgs, IComponent, IField, IHost, ILinkage, INode, IParamter, ITolerance, IFlowGroup } from 'config/interfaces/Chaos/experiment';
 import { NODE_TYPE } from 'pages/Chaos/lib/FlowConstants';
 import { compile } from 'expression-eval';
 import { useDispatch, useSelector } from 'utils/libs/sre-utils-dva';
 
 const PARAMETER_TYPES = {
-  [ FunctionParameterConstants.PARAMETER_TYPE_ACTION ]: 'action',
-  [ FunctionParameterConstants.PARAMETER_TYPE_MATCHER ]: 'matcher',
-  [ FunctionParameterConstants.PARAMETER_TYPE_USER ]: 'user_args',
+  [FunctionParameterConstants.PARAMETER_TYPE_ACTION]: 'action',
+  [FunctionParameterConstants.PARAMETER_TYPE_MATCHER]: 'matcher',
+  [FunctionParameterConstants.PARAMETER_TYPE_USER]: 'user_args',
 };
 
 interface ActivityEditorProps {
@@ -30,6 +30,7 @@ interface ActivityEditorProps {
   disabled?: boolean;
   onCheckNode?: (value: INode) => void;
   readOnly?: boolean;
+  flowGroup?: IFlowGroup;
 }
 
 interface IValues {
@@ -38,20 +39,23 @@ interface IValues {
   alias: string;
   value: string | number | boolean;
   component?: IComponent;
+
 }
 
-export default function ActivityEditor(props: ActivityEditorProps): JSX.Element {
+export default function ActivityEditor(props: ActivityEditorProps): any {
+
+  // console.log('ActivityEditor props.data', props);
 
   const dispatch = useDispatch();
   const loading = useSelector(({ functionParameters }) => functionParameters.loading);
   const functionParameters = useSelector(({ experimentScene }) => experimentScene.functionParameters);
   const guardRules = useSelector(({ experimentScene }) => experimentScene.guardRules);
 
-  const [ currentId, setCurrentId ] = useState('');
-  const [ showParameters, setShowParameters ] = useState(false); // 是否展示参数
+  const [currentId, setCurrentId] = useState('');
+  const [showParameters, setShowParameters] = useState(false); // 是否展示参数
   // const [ displayParameters, setDisplayParameters ] = useState(true); // 参数Icon展示（上or下）
 
-  const [ openLevels, setOpenLevels ] = useState<any>({});
+  const [openLevels, setOpenLevels] = useState<any>({});
   const otherConfName = i18n.t('Process configuration');
   useEffect(() => {
     handleSyncData();
@@ -62,7 +66,7 @@ export default function ActivityEditor(props: ActivityEditorProps): JSX.Element 
       return;
     }
     initExpands(props.data?.args, {});
-  }, [ props.data?.args?.length ]);
+  }, [props.data?.args?.length]);
 
   const initExpands = (datas: any, openLevels: any) => {
     datas?.map((item: any) => {
@@ -76,7 +80,7 @@ export default function ActivityEditor(props: ActivityEditorProps): JSX.Element 
     return () => {
       SlidePanelClose.removeBodyClick();
     };
-  }, [ props.visible ]);
+  }, [props.visible]);
 
   useEffect(() => {
     const { data } = props;
@@ -200,7 +204,7 @@ export default function ActivityEditor(props: ActivityEditorProps): JSX.Element 
             // parameterId, alias, value
             const { name, alias, type, component } = parameter;
             const { required, linkage } = _.defaultTo(component, {}) as IComponent;
-            const _type = PARAMETER_TYPES[ _.defaultTo(type, 2) as any ] || 'user_args';
+            const _type = PARAMETER_TYPES[_.defaultTo(type, 2) as any] || 'user_args';
             newArgs[index].argumentList.push({
               parameterId,
               type: _type,
@@ -296,13 +300,13 @@ export default function ActivityEditor(props: ActivityEditorProps): JSX.Element 
     if (isExpertise) {
       dispatch.expertiseEditor.setAddOrUpdateExpertiseGuardNode({
         ...node,
-        fields: [ firstDefaultField ],
+        fields: [firstDefaultField],
         displayFields,
       });
     } else {
       dispatch.experimentEditor.setAddOrUpdateGuardNode({
         ...node,
-        fields: [ firstDefaultField ],
+        fields: [firstDefaultField],
         displayFields,
       });
     }
@@ -396,7 +400,7 @@ export default function ActivityEditor(props: ActivityEditorProps): JSX.Element 
         onChange={val => handleNodeNameChange(node, val)}
       />
     );
-  }, [ props.data ]);
+  }, [props.data]);
 
   function handleGetFunctionParameters(parameters: IArgs[], functionId: string) {
     const sceneFunction = _.find(parameters, (parameter: IArgs) => parameter.functionId === functionId);
@@ -440,7 +444,10 @@ export default function ActivityEditor(props: ActivityEditorProps): JSX.Element 
   }
 
   function handleParameterChange(parameterId: string, type: any, alias: string, value: string | number | boolean, component?: IComponent) {
-    const _type = PARAMETER_TYPES[ type ] || 'user_args';
+    const _type = PARAMETER_TYPES[type] || 'user_args';
+
+    console.log('handleParameterChange', parameterId, type, alias, value, component);
+
     updateParameter(parameterId, { state: true, type: _type, alias, value, component });
   }
 
@@ -520,6 +527,10 @@ export default function ActivityEditor(props: ActivityEditorProps): JSX.Element 
   // 流程及观察节点参数部分渲染
   function renderParameter(parameter: IParamter, args: any, scopes: IHost[], levelIndex: number) {
     const { data: node, hosts, isExpertise } = props;
+
+    // console.log('renderParameter', parameter, args, scopes, levelIndex);
+
+
     // 获取参数组
     const parameters = getParameters();
     const { component } = parameter;
@@ -530,15 +541,18 @@ export default function ActivityEditor(props: ActivityEditorProps): JSX.Element 
     }
     // defaultState问题，任何渲染参数场景都会走这里，因此将数据处理放在这里
     const cloneParameter = { ...parameter };
-    const argumentList = args[levelIndex]?.argumentList || [];
-    const param = _.find(argumentList, ({ parameterId }: IParamter) => parameter.parameterId === parameterId) as IParamter;
-    if (param) {
-      // linkage.defaultState
-      // @see handleMergeArgs
-      cloneParameter.state = getParameterState(parameters, args, linkage);
-      cloneParameter.value = param.value ?? '';
-      cloneParameter.errorMessage = param.errorMessage;
-    }
+    // const argumentList = args[levelIndex]?.argumentList || [];
+    // const param = _.find(argumentList, ({ parameterId }: IParamter) => parameter.parameterId === parameterId) as IParamter;
+    // if (param) {
+
+    //   console.log('renderParameter param', param);
+
+    //   // linkage.defaultState
+    //   // @see handleMergeArgs
+    //   cloneParameter.state = getParameterState(parameters, args, linkage);
+    //   cloneParameter.value = param.value ?? '';
+    //   cloneParameter.errorMessage = param.errorMessage;
+    // }
 
     return (
       <ActivityParameterEditor
@@ -603,12 +617,34 @@ export default function ActivityEditor(props: ActivityEditorProps): JSX.Element 
 
   // 参数分层
   const renderParams = () => {
-    const paramsLevel = _.orderBy(parameters, [ 'order' ], [ 'asc' ]);
+    const { flowGroup } = props || {};
+
+    console.log('renderParams parameters', flowGroup);
+
+    const paramsLevel = _.orderBy(parameters, ['order'], ['asc']);
     return paramsLevel.map((item: any, index: number) => {
       const { gradeName, argumentList } = item;
+
+      const list = argumentList?.map((param: any) => {
+        if (gradeName === "Sphere of Influence(影响范围)") {
+           
+          if (param.alias === "names") {
+            return {
+              ...param, value: flowGroup?.hosts
+                ?.map((fg: any) => fg.deviceName).join(",") || ""
+            }
+          }
+          if (param.alias === "effect-percent") {
+            return { ...param, value: flowGroup?.hostPercent || 0 }
+          }
+          return param;
+        }
+        return param;
+      }) || [];
+
       const isOpen = openLevels[gradeName];
-      // 判断是否有显示的的参数配置
-      const hasShow = argumentList.find((item: any) => !item.component.linkage || item.component.linkage.defaultState === true);
+      // todo 判断是否有显示的的参数配置
+      const hasShow = list.find((item: any) => !item.component.linkage || item.component.linkage.defaultState === true);
       if (!hasShow) return null;
       return (
         <div key={index}>
@@ -616,7 +652,7 @@ export default function ActivityEditor(props: ActivityEditorProps): JSX.Element 
             <span className={styles.headerTitle}>{gradeName}</span>
             <Icon size="xs" type={isOpen ? 'arrow-down' : 'arrow-up'} />
           </div>
-          {isOpen && argumentList.map((temp: any) => {
+          {isOpen && list.map((temp: any) => {
             const scopes = node?.scope || [];
             const args = node?.args || [];
             return renderParameter(temp, args, scopes!, index);
@@ -627,6 +663,7 @@ export default function ActivityEditor(props: ActivityEditorProps): JSX.Element 
   };
 
   return <div id='SlidePanel' className={styles.SlidePanelContent}>
+    {/*  @ts-ignore todo */}
     <SlidePanel
       title={getHeader(node)}
       isShowing={props.visible}
@@ -636,7 +673,7 @@ export default function ActivityEditor(props: ActivityEditorProps): JSX.Element 
       container={'SlidePanel'}
       customFooter={<Button onClick={props.onClose}><Translation>close</Translation></Button>}
     >
-      { loading &&
+      {loading &&
         <div className={styles.loading}>
           <Loading />
         </div> ||
@@ -732,8 +769,8 @@ export default function ActivityEditor(props: ActivityEditorProps): JSX.Element 
                         if (appId) {
                           return <li className={styles.experimentTargetItem}><span>
                             {`${ip}(${deviceName})`}
-                            { [ i18n.t('application') + ':' + app ] }
-                            { [ i18n.t('Group') + ':' + nodeGroup ]}
+                            {[i18n.t('application') + ':' + app]}
+                            {[i18n.t('Group') + ':' + nodeGroup]}
                           </span></li>;
                         }
                         if (k8s) {

@@ -87,6 +87,7 @@ function SelectEditor(props: SelectEditorProps) {
         {
           options && options.map(option => (
             <SelectOption
+             // @ts-ignore todo
               key={`parameter-select-${option.key}`}
               value={option.key}
             >

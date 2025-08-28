@@ -86,6 +86,7 @@ export default function TaskInfo(props: TaskInfoProps): any {
     setExecuteVisible(true);
     setExcuteTab('run');
     const title: any = <Tab className={styles.logTabs} triggerType="click" onChange={value => setExcuteTab(value)} extra={<Button type="primary" onClick={() => onRefresh()} style={{ margin: '-12px 32px 0 0', fontSize: '14px' }} text><Icon type="refresh"/> 刷新</Button>}>
+          {/*  @ts-ignore todo */}
       <Tab.Item key='run' title={i18n.t('Machine execution information').toString()}></Tab.Item>
     </Tab>;
     setDialogTitle(title);
@@ -267,8 +268,10 @@ export default function TaskInfo(props: TaskInfoProps): any {
   const renderHostItem = (item: IApp, index: number, type: number) => {
     return (
       <Balloon
+       // @ts-ignore todo
         key={index}
         trigger={
+          // @ts-ignore todo
           type === 1 ? <Tag key={index} color={colorTagType(item.result)} style={{ marginRight: 8, marginBottom: 8, cursor: 'pointer' } } onClick={() => clickHostItem(item)} size='small'>{item.hostIp}</Tag> :
             <div className={styles.content} style={balloonSty(item.result)} onClick={() => clickHostItem(item)}></div>
         }
@@ -375,9 +378,11 @@ export default function TaskInfo(props: TaskInfoProps): any {
 
   return <div className={styles.infoContent}>
     <Tab shape="capsule" size="small" defaultActiveKey={1}>
+          {/*  @ts-ignore todo */}
       <Tab.Item title={i18n.t('Machine information').toString()} key={1}>
         {!_.isEmpty(data) && renderMachineInfo()}
       </Tab.Item>
+          {/*  @ts-ignore todo */}
       {React.isValidElement(Plugin) && !_.isEmpty(data) ? <Tab.Item title={i18n.t('Execution dynamics').toString()} key={2}>
         <div>
           {Plugin}

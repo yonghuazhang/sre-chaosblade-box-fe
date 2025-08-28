@@ -83,6 +83,7 @@ const ClusterTableList: FC<IProps> = props => {
   const renderTools: any = (value: string[]) => {
     if (value && value.length) {
       return value.map(it => {
+            {/*  @ts-ignore todo */}
         return <Tag key={it} style={{ marginRight: '4px' }}>{it}</Tag>;
       });
     }

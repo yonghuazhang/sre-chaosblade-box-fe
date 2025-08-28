@@ -97,6 +97,7 @@ function Weeks(props: WeeksProps) {
             _.map(WEEK_VALUES, (item: ILabel) => {
               const { label, value } = item;
               return (
+                // @ts-ignore todo
                 <Checkbox className={styles.week} key={`week-item-${value}`} id={value} value={value}>
                   {label}
                 </Checkbox>

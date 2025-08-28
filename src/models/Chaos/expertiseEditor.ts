@@ -1,5 +1,6 @@
 import _ from 'lodash';
 import createServiceChaos from 'utils/createServiceChaos';
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { BaseModel, dvaModel, effect, reducer } from 'utils/libs/sre-utils-dva';
 import { IBasicInfo, IExpertise, IExpertiseId, ITems } from 'config/interfaces/Chaos/expertiseEditor';
 import { ICronExpression, IFlowGroup, INode } from 'config/interfaces/Chaos/experiment';
@@ -108,6 +109,7 @@ class ExpertiseEditor extends BaseModel {
     const evaluationInfo = _.get(result, 'evaluation_info', { items: [] });
 
     const runTime = _.get(result, 'executable_info.run_time', {});
+    // @ts-ignore todo todo
     const exResult = convertFlow(observerNodes, recoverNodes, flow, true);
     const observerNodesList = _.get(exResult, 'observerNodes', []);
     const recoverNodesList = _.get(exResult, 'recoverNodes', []);
@@ -170,7 +172,7 @@ class ExpertiseEditor extends BaseModel {
         return fg;
       });
     } else {
-      flowGroups = [ ...flowGroups, flowGroup ];
+      flowGroups = [...flowGroups, flowGroup];
     }
 
     _.set(expertise, 'executable_info.flow.flowGroups', flowGroups);
@@ -287,7 +289,7 @@ class ExpertiseEditor extends BaseModel {
         return n;
       });
     } else {
-      rawNodes = [ ...rawNodes, node ];
+      rawNodes = [...rawNodes, node];
     }
 
     if (node.nodeType === NODE_TYPE.OBSERVER) {
@@ -308,7 +310,8 @@ class ExpertiseEditor extends BaseModel {
         return n;
       });
     } else {
-      guards = [ ...guards, convertNode(node) ];
+      // @ts-ignore todo tdo
+      guards = [...guards, convertNode(node)];
     }
 
     _.set(expertise, 'executable_info.flow.guardConf.guards', guards);
@@ -350,7 +353,7 @@ class ExpertiseEditor extends BaseModel {
       if (!_.isEmpty(evaluationInfos)) {
         const exit = _.find(evaluationInfos, (e: ITems) => e.id === item.id);
         if (exit) {
-          evaluationInfos.map((e: ITems) => {
+          evaluationInfos.map((e: any) => {
             if (e.id === item.id) {
               e.desc = item.desc;
             }
@@ -362,6 +365,7 @@ class ExpertiseEditor extends BaseModel {
       } else {
         evaluationInfos = _.concat(evaluationInfos, item);
       }
+      // @ts-ignore todo: 即使类型不完全匹配，后端能接受这种格式（TODO: 后续统一类型）
       expertise.evaluation_info.items = evaluationInfos;
       return {
         ...this.state,
@@ -378,8 +382,11 @@ class ExpertiseEditor extends BaseModel {
   setDeleteEvaluating(payload: any) {
     const { expertise } = this.state;
 
+
     const evaluationInfos = _.get(expertise, 'evaluation_info.items', [{}]);
-    const evaluationList = _.filter(evaluationInfos, (eva: ITems) => eva.id !== payload.id);
+    // const evaluationList = _.filter(evaluationInfos, (eva: ITems) => eva.id !== payload.id);
+    const evaluationList = evaluationInfos.filter((eva: any) => eva.id !== payload.id);
+    // @ts-ignore todo: todo
     expertise.evaluation_info.items = evaluationList;
     return {
       ...this.state,

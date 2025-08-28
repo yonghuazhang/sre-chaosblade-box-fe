@@ -1,4 +1,5 @@
 import createServiceChaos from 'utils/createServiceChaos';
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { BaseModel, dvaModel, effect, reducer } from 'utils/libs/sre-utils-dva';
 import { ISelectData } from 'config/interfaces/Chaos/scene';
 

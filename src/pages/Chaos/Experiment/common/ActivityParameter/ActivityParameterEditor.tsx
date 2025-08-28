@@ -27,7 +27,7 @@ interface ActivityParameterEditorProps {
   key?: any;
 }
 
-function ActivityParameterEditor(props: ActivityParameterEditorProps): JSX.Element | null {
+function ActivityParameterEditor(props: ActivityParameterEditorProps): any | null {
 
   function handleIsVisible(parameter: IParamter) {
     if (!_.isEmpty(parameter)) {
@@ -49,7 +49,7 @@ function ActivityParameterEditor(props: ActivityParameterEditorProps): JSX.Eleme
 
   }
 
-  function getParameterComponentIfy(parameter: IParamter, editorType: string, componentType: JSX.Element) {
+  function getParameterComponentIfy(parameter: IParamter, editorType: string, componentType: any) {
     let type = '';
     if (!_.isEmpty(parameter)) {
       const { component } = parameter;
@@ -244,7 +244,7 @@ function ActivityParameterEditor(props: ActivityParameterEditorProps): JSX.Eleme
     return withLabel(getParameterComponentIfy(parameter, type, editor), parameter);
   }
 
-  function withLabel(component: JSX.Element | null, parameter: IParamter, style = {}) {
+  function withLabel(component: any | null, parameter: IParamter, style = {}) {
     if (_.isNull(component)) {
       return '';
     }

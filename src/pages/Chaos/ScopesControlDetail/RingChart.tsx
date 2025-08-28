@@ -101,7 +101,7 @@ function RingChart() {
             alignY="middle"
           />
         </Guide>
-        {/* @ts-ignore */}
+        {/* @ts-ignore todo */}
         <Geom
           type="intervalStack"
           position="percent"

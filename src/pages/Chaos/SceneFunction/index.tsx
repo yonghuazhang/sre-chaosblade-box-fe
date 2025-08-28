@@ -19,13 +19,13 @@ export default function SceneFunctions() {
 
   // const [ scopeType, setScopeType ] = useState(SCOPE_TYPE.HOST);
   /** 嵌套tab数据 */
-  const [ tabs, setTabs ] = useState<ICategories[]>([]);
+  const [tabs, setTabs] = useState<ICategories[]>([]);
   /** 当前选择tab 数组 */
-  const [ selTabs, setSelTabs ] = useState<string[]>([]);
+  const [selTabs, setSelTabs] = useState<string[]>([]);
 
-  const [ searchKey, setSearchKey ] = useState(''); // 搜索内容，如果为空，显示类目，否则显示搜索结果
-  const [ selectedFun, setSelectedFun ] = useState<any>(); // 被选择的场景
-  const [ ballonVisible, setBallonVisible ] = useState(() => {
+  const [searchKey, setSearchKey] = useState(''); // 搜索内容，如果为空，显示类目，否则显示搜索结果
+  const [selectedFun, setSelectedFun] = useState<any>(); // 被选择的场景
+  const [ballonVisible, setBallonVisible] = useState(() => {
     if (localStorage.getItem('createByCode')) {
       return false;
     }
@@ -46,14 +46,15 @@ export default function SceneFunctions() {
 
   useEffect(() => {
     getCategoriesLs();
-  }, [ scopeType ]);
+  }, [scopeType]);
   useEffect(() => {
     // 重置tab默认选项
     if (tabs?.length > 0) {
-      const defaultSel = getDefaultSel(tabs[0]);
+      // todo 暂时选择第二个类目的第一项
+      const defaultSel = getDefaultSel(tabs[1]); 
       setSelTabs(defaultSel);
     }
-  }, [ tabs, searchKey ]);
+  }, [tabs, searchKey]);
 
   const getDefaultSel = (info: any) => {
     const ids: any = [];
@@ -86,9 +87,9 @@ export default function SceneFunctions() {
         setSelTabs(getDefaultSel(tempTab));
       }
     } else if (_index === 1) {
-      setSelTabs([ selTabs[0], value ]);
+      setSelTabs([selTabs[0], value]);
     } else if (_index === 2) {
-      setSelTabs([ selTabs[0], parentId, value ]);
+      setSelTabs([selTabs[0], parentId, value]);
     }
   }
 
@@ -119,31 +120,64 @@ export default function SceneFunctions() {
           <Menu onItemClick={(key: any) => {
             handleTabChang(key, 2, categoryId);
           }}>
+            {/*  @ts-ignore todo */}
             {children?.map((item: any) => <Menu.Item key={item.categoryId}><span className={item.categoryId === lastId ? styles.link : ''}>{item.name}</span></Menu.Item>)}
           </Menu>
         </Dropdown>
       );
     }
     return (
+      // @ts-ignore todo
       <Tab.Item title={title} key={`${children?.length > 0 ? '--' : ''}${temp.categoryId}`}></Tab.Item>
     );
   };
 
+
   const renderTabs = () => {
-    return <Tab shape='wrapped' activeKey={selTabs?.[0]} onChange={value => handleTabChang(value, 0)}>
+    // todo 原代码
+    // return <Tab shape='wrapped' activeKey={selTabs?.[0]} onChange={value => handleTabChang(value, 0)}>
+    //   {tabs?.map(item => {
+    //     // todo 暂时忽略系统资源
+    //     // if(item?.categoryId === "1216606260205703169" ) return ;
+    //     return (
+    //       // @ts-ignore todo
+    //       <Tab.Item title={item.name} key={item.categoryId}>
+    //         <Tab shape='pure' activeKey={`${selTabs.length === 3 ? '--' : ''}${selTabs?.[1]}`} className={styles.tabSecond} onChange={value => {
+    //           if (!String(value).startsWith('--')) {
+    //             handleTabChang(value, 1);
+    //           }
+    //         }}>
+    //           {item.children?.map((temp: any) => renderTabItem(temp))}
+    //         </Tab>
+    //       </Tab.Item>
+    //     );
+    //   })}
+
+    // todo 修改后代码，默认选中第二个类目的第一个场景
+     return <Tab shape='wrapped' >
       {tabs?.map(item => {
+        // todo 暂时忽略系统资源
+        if (item?.categoryId === "1216606260205703169") return;
         return (
+          // @ts-ignore todo
           <Tab.Item title={item.name} key={item.categoryId}>
-            <Tab shape='pure' activeKey={`${selTabs.length === 3 ? '--' : ''}${selTabs?.[1]}`} className={styles.tabSecond} onChange={value => {
-              if (!String(value).startsWith('--')) {
-                handleTabChang(value, 1);
-              }
-            }}>
+            <Tab
+              shape='pure'
+              // activeKey={`${selTabs.length === 3 ? '--' : ''}${selTabs?.[1]}`}
+              className={styles.tabSecond}
+              onChange={value => {
+                if (!String(value).startsWith('--')) {
+                  handleTabChang(value, 1);
+                }
+              }}
+            >
               {item.children?.map((temp: any) => renderTabItem(temp))}
             </Tab>
           </Tab.Item>
         );
       })}
+   
+
     </Tab>;
   };
   return (
@@ -151,7 +185,7 @@ export default function SceneFunctions() {
       <div className={styles.searchContent}>
         <Button.Group>
           <Button type={scopeType === SCOPE_TYPE.K8S + '' ? 'primary' : 'normal'} onClick={() => pushUrl(history, '/chaos/scenes', { scopeType: SCOPE_TYPE.K8S })}>Kubernetes</Button>
-          <Button type={scopeType === SCOPE_TYPE.HOST + '' ? 'primary' : 'normal'} onClick={() => pushUrl(history, '/chaos/scenes', { scopeType: SCOPE_TYPE.HOST })}><Translation>Host</Translation></Button>
+          {/* <Button type={scopeType === SCOPE_TYPE.HOST + '' ? 'primary' : 'normal'} onClick={() => pushUrl(history, '/chaos/scenes', { scopeType: SCOPE_TYPE.HOST })}><Translation>Host</Translation></Button> */}
         </Button.Group>&nbsp;&nbsp;
         <Search placeholder={i18n.t('please input')}
           onSearch={value => setSearchKey(value)}

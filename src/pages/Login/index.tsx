@@ -13,6 +13,7 @@ import { useHistory } from 'dva';
 
 import { getParams, removeParams } from 'utils/libs/sre-utils';
 
+
 const actionConf = {
   0: {
     title: i18n.t('Account login'),
@@ -24,16 +25,16 @@ const actionConf = {
   },
 };
 
-const Login: FC = () => {
+export const Login: FC = () => {
   const dispatch = useDispatch();
   const history = useHistory();
   const action = Number(getParams('type'));
 
   useEffect(() => {
-    dispatch.loginUser.setLoginUser({} as any); // 兼容手动输入login页面
-    return () => {
-      removeParams('id');
-    };
+    // dispatch.loginUser.setLoginUser({} as any); // 兼容手动输入login页面
+    // return () => {
+    //   removeParams('id');
+    // };
   }, []);
 
   const handleSubmit = async (values: any, error: any) => {
@@ -141,4 +142,5 @@ const Login: FC = () => {
   );
 };
 
-export default Login;
+export default Login
+

@@ -51,6 +51,7 @@ function FlowGroup(props: FlowGroupProps) {
       groups: experimentDataSource.groups,
     };
   });
+   // todo flowGroup数据结构需要调整 - Machine list
   const [ flowGroup, setFlowGroup ] = useState<IFlowGroup>(props.data);
   const [ addFunctionVisible, setAddFunctionVisible ] = useState(false);
   // const [ validateGroup, setValidateGroup ] = useState<string>('success');
@@ -60,7 +61,7 @@ function FlowGroup(props: FlowGroupProps) {
   const [ currentNode, setCurrentNode ] = useState<INode | null>(null);
   const [ experimentObj, setExperimentObj ] = useState<string | number>(APPLICATION_TYPE.APPLICATION); // 演练对象
   const [ showScopes, setShowScopes ] = useState(true); // 应用下是否展示机器列表
-  const [ k8sResourceType, setK8sResourceType ] = useState(NaN); // 应用下机器类型
+  const [ k8sResourceType, setK8sResourceType ] = useState<any>(NaN); // 应用下机器类型
   const [ appDisabled, setAppDisabled ] = useState(false); // 是否可选择应用与非应用
   const [ scopeDisabled, setScopeDisabled ] = useState(false); // 是否可选择机器与k8S
   const [ showExperimentObj, setShowExperimentObj ] = useState(false);
@@ -910,6 +911,9 @@ function FlowGroup(props: FlowGroupProps) {
   }
 
   function handleNodeUpdate(node: INode) {
+
+    // console.log('handleNodeUpdate', node);
+
     if (!_.isEmpty(node)) {
       const { id, flowId, stage } = node as INode;
       if (!_.isEmpty(flowGroup)) {
@@ -983,7 +987,7 @@ function FlowGroup(props: FlowGroupProps) {
       {isExpertise && scopeType === SCOPE_TYPE.HOST && renderOsType()}
       {/* 演练对象 */}
       {!isExpertise && showExperimentObj && renderExperimentObj()}
-      {!isExpertise && experimentObj === APPLICATION_TYPE.APPLICATION &&
+      {!isExpertise && experimentObj === APPLICATION_TYPE.APPLICATION && 
         <ApplicationGroup
           data={flowGroup}
           applications={applications}
@@ -1064,6 +1068,7 @@ function FlowGroup(props: FlowGroupProps) {
         updateNode={handleNodeUpdate}
         isExpertise={isExpertise}
         hosts={hosts}
+        flowGroup={flowGroup}
       />
     }
   </div>);

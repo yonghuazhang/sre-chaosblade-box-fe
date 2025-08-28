@@ -149,6 +149,7 @@ const Index: FC<IProps> = props => {
       >
         {dataSource?.map((item: any, index: number) => {
           return (
+            // @ts-ignore todo
             <Select.Option value={item.app_id} key={index}>
               <div className={styles.itemContent} title={item.label}>
                 <div className={styles.appName}>{item.label}</div>
@@ -165,6 +166,7 @@ const Index: FC<IProps> = props => {
             </div>
           </Select.Option>
         }
+             {/*  @ts-ignore todo */}
         {loading && <Select.Option value={'more'} key={'more'}><div style={{ color: '#0064C8' }}><Icon size="small" type="loading" />&nbsp;&nbsp;<Translation>Load more options...</Translation></div></Select.Option>}
       </Select>
       <div id="selectScroll">

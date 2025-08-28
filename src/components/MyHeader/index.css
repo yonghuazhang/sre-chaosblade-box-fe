@@ -1,3 +1,5 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Story+Script&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Rubik+Dirt&family=Story+Script&display=swap');
 .myHeader {
   height: 50px;
   background-color: #fff;
@@ -22,7 +24,20 @@
         height: 100%;
         padding: 10px 0;
       }
+      .logoName {
+        font-family: "Oleo Script", system-ui;
+         /* font-family: "Story Script", sans-serif; */
+        font-style: normal;
+        font-weight: 400;
+        font-size: 22px;
+        font-weight: bold;
+        color: rgba(0, 55, 113, 0.9);
+        margin-left:-4px;
+        position: relative;
+        top: -18px;
+      }
     }
+    
     .right {
       display: flex;
       float: right;

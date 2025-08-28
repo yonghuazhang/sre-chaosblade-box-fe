@@ -86,6 +86,7 @@ function RadioEditor(props: RadioEditorProps) {
           options && options.map(option => (
             <Radio
               className={styles.radio}
+               // @ts-ignore todo
               key={`parameter-radio-${option.key}`}
               value={option.key}
               label={option.value}

@@ -108,7 +108,7 @@ const CategoryDialog = (props: IProps) => {
               className={styles.inputEditor}
               dataSource={handleTreeSelect(catetoryData)}
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-              // @ts-ignore
+              // @ts-ignore todo
               name='parentId'
               defaultValue={_.get(data, 'parentId', '')}
             />

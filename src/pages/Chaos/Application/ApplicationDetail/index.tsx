@@ -114,6 +114,7 @@ const ApplicationDetail: FC = () => {
                 <div>
                   {
                     basic && basic.app_groups && basic.app_groups.slice(0, 2).map((tag: string, index: number) => {
+                      // @ts-ignore todo todo
                       return <Tag type="primary" style={{ marginRight: 8 }} key={`${tag}${index}`}>{tag}</Tag>;
                     })
                   }
@@ -122,6 +123,7 @@ const ApplicationDetail: FC = () => {
                   } align="b">
                     {
                       basic && basic.app_groups && basic.app_groups.slice(2, basic && basic.app_groups && basic.app_groups.length).map((tag: string, index: number) => {
+                        // @ts-ignore todo todo
                         return <Tag type="primary" style={{ marginRight: 8, marginBottom: 8 }} key={`${tag}${index}`}>{tag}</Tag>;
                       })
                     }

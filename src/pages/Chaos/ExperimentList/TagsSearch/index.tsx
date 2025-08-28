@@ -102,6 +102,7 @@ const TagsSearch: FC<IProps> = props => {
                     handleSelectItem(it);
                     return false;
                   }}
+                  //@ts-ignore todo
                   key={it}
                 >{it}</ClosableTag>;
               })

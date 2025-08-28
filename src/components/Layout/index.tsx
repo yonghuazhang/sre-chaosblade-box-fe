@@ -1,7 +1,7 @@
 import './index.css';
 import AppLayout from '@alicloud/console-components-app-layout';
 import Page from '@alicloud/console-components-page';
-import React, { FC, PropsWithChildren, ReactNode, useEffect, useMemo, useState } from 'react';
+import React, { FC, PropsWithChildren, ReactNode, useEffect, useMemo, useState, useRef } from 'react';
 import RoutableMenu from '@alicloud/console-components-console-menu/RoutableMenu';
 import Translation from 'components/Translation';
 import _ from 'lodash';
@@ -14,36 +14,40 @@ import { getActiveNamespace, getParams, pushUrl } from 'utils/libs/sre-utils';
 import { scrollToAnchor } from 'utils/util';
 import { useDispatch, useSelector } from 'utils/libs/sre-utils-dva';
 import { useHistory } from 'dva';
+
 const { Breadcrumb, Header, Content } = Page;
 
 import MyHeader from '../MyHeader';
+import Position from '@alifd/next/types/overlay/position';
 
 const defaultOpenKeys = [
   '/chaos/chaos/dataAdmin', // 基础数据管理
 ];
 
-const Layout: FC = ({ children }: PropsWithChildren<any>) => {
+export const Layout: FC = ({ children }: PropsWithChildren<any>) => {
   const dispatch = useDispatch();
   const history = useHistory();
   const { breadcrumbItems = [], breadcrumbExtra, headerExtra, title, subTitle, hasBackArrow } = useSelector(({ pageHeader }) => pageHeader);
   const chaosContext = useSelector(({ loginUser }) => loginUser);
-  const [ menu, setMenu ] = useState<any>(setMenuConfig('menuConfig'));
-  const [ menuHearder, setMenuHeader ] = useState<ReactNode | string>(i18n.t('Apply high availability services').toString());
-  const [ openKeys, setOpenKeys ] = useState<string[]>(defaultOpenKeys);
+  const [menu, setMenu] = useState<any>(setMenuConfig('menuConfig'));
+  const [menuHearder, setMenuHeader] = useState<ReactNode | string>(i18n.t('Apply high availability services').toString());
+  const [openKeys, setOpenKeys] = useState<string[]>(defaultOpenKeys);
+
+  const getUserInfo = async () => {
+    const res = await dispatch.loginUser.getLoginUser(); // 获取用户权限;
+    if (_.isEmpty(res.userId)) {
+      pushUrl(history, '/login');
+    }
+  };
+
   useEffect(() => {
-    const getUserInfo = async () => {
-      const res = await dispatch.loginUser.getLoginUser(); // 获取用户权限;
-      if (_.isEmpty(res.userId)) {
-        pushUrl(history, '/login');
-      }
-    };
     getUserInfo();
   }, []);
 
   useEffect(() => {
     const { pathname } = location;
     if (activeKeys[pathname]) {
-      setOpenKeys([ ...openKeys, activeKeys[pathname] ]);
+      setOpenKeys([...openKeys, activeKeys[pathname]]);
     }
     let caseType = '';
     pathNameList.forEach(({ index, value }) => {
@@ -53,7 +57,7 @@ const Layout: FC = ({ children }: PropsWithChildren<any>) => {
     });
     handeSetMenu(caseType); // 通过唯一key去确定修改哪一个二级导航
     scrollToAnchor();
-  }, [ location.pathname ]);
+  }, [location.pathname]);
 
   // 菜单
   const handeSetMenu = (caseType: string) => {
@@ -119,11 +123,13 @@ const Layout: FC = ({ children }: PropsWithChildren<any>) => {
   // 面包屑
   const breadcrumb: ReactNode = useMemo(() => {
     return (
+      // @ts-ignore todo todo
       <Breadcrumb>
         {
           breadcrumbItems.map((item: IBreadCrumbItem, index: number) => {
             const AComp = <a onClick={() => pushUrl(history, item.path, item.params)}>{item.value}</a>;
             return (
+              // @ts-ignore todo tooo
               <Breadcrumb.Item key={item.key}>
                 {index === breadcrumbItems.length - 1 ? item.value : AComp}
               </Breadcrumb.Item>
@@ -132,7 +138,7 @@ const Layout: FC = ({ children }: PropsWithChildren<any>) => {
         }
       </Breadcrumb>
     );
-  }, [ breadcrumbItems ]);
+  }, [breadcrumbItems]);
   // 导航
   const nav = useMemo(() => {
     if (!chaosContext.userId || location.pathname === '/login') {
@@ -140,13 +146,17 @@ const Layout: FC = ({ children }: PropsWithChildren<any>) => {
     }
     return (
       <RoutableMenu
-        header={menuHearder}
+        header={<>
+          <div style={{ position: "relative", left: "15px" }} >
+            {menuHearder}
+          </div>
+        </>}
         items={setChaosBetaFlag(menu)}
         openKeys={openKeys}
         onOpen={onOpen}
       />
     );
-  }, [ menuHearder, menu, openKeys, chaosContext, location.pathname ]);
+  }, [menuHearder, menu, openKeys, chaosContext, location.pathname]);
   return (
     <>
       <MyHeader />

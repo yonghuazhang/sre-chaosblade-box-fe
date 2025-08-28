@@ -16,6 +16,9 @@ interface IFunctionsProps {
 }
 
 export default function functionsList(props: IFunctionsProps) {
+
+  console.log('functionsList props', props);
+
   const { onSelected, selectedFun, searchKey, selTabs, scopeType } = props;
   const dispatch = useDispatch();
   const [ pageSize, setPageSize ] = useState(16);

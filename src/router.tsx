@@ -7,23 +7,22 @@ import { Router as IRouter, RouterAPI, router as dvaRouter } from 'dva';
 import ChaosIndex from 'pages/Chaos';
 import Login from 'pages/Login';
 import Overview from 'pages/Chaos/Overview';
+import Hom from 'pages/Hom'
 
 const { Route, Router, Switch, Redirect } = dvaRouter;
-// eslint-disable-next-line
-// @ts-ignore
+// @ts-ignore todo
 const router: IRouter = (routerApi?: RouterAPI) => {
-
   const loading: any = <Loading />;
   if (!routerApi) return {};
   return (
     <Router history={routerApi.history}>
-      {/* @ts-ignore */}
       <Layout>
         <Suspense fallback={loading}>
           <Switch>
             <Route path="/index" component={Overview} />
             <Route path="/chaos" component={ChaosIndex} />
             <Route path="/login" component={Login} />
+            {/* <Route path="/hom" component={Hom} /> */}
             <Redirect to={'/index'} />
           </Switch>
         </Suspense>

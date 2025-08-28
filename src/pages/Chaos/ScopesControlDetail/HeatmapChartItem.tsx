@@ -61,6 +61,7 @@ const chartList: FC<IProps> = props => {
   function renderList() {
     // beforeDay: 前面有多少空格； 6 - afterDay 后面有多少空格, 当前月除外；
     const { year, month, day: beforeDay } = monthList[0];
+    // @ts-ignore todo
     const { day: afterDay } = _.last(monthList)!;
     const beforeArr = addEmptyContent(beforeDay);
     const afterArr = addEmptyContent(6 - afterDay!);

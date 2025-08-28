@@ -10,16 +10,16 @@ import { Dialog, Input, Select, Switch } from '@alicloud/console-components';
 import { FunctionParameterConstants } from 'config/constants/Chaos/FunctionParameterConstants';
 import { IComponent, IParamter } from 'config/interfaces/Chaos/experiment';
 
-import 'brace/ext/language_tools';
-import 'brace/ext/searchbox';
-import 'brace/mode/groovy';
-import 'brace/mode/java';
-import 'brace/mode/javascript';
-import 'brace/mode/json';
-import 'brace/mode/python';
-import 'brace/mode/yaml';
-import 'brace/theme/github';
-import 'brace/theme/monokai';
+// import 'brace/ext/language_tools';
+// import 'brace/ext/searchbox';
+// import 'brace/mode/groovy';
+// import 'brace/mode/java';
+// import 'brace/mode/javascript';
+// import 'brace/mode/json';
+// import 'brace/mode/python';
+// import 'brace/mode/yaml';
+// import 'brace/theme/github';
+// import 'brace/theme/monokai';
 
 const SUPPORT_TYPES = [
   FunctionParameterConstants.PARAMETER_COMPONENT_TYPE_JSON,

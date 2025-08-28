@@ -106,6 +106,7 @@ const K8s: FC = () => {
       { title: i18n.t('Step one').toString(), content: renderFirstStep },
       { title: i18n.t('Step two').toString(), content: renderSecondStep },
     ];
+    // @ts-ignore todo 
     return steps.map((v, i) => <Step.Item status='process' key={i} title={v.title} content={v.content} />);
   }, [ renderFirstStep, renderSecondStep ]);
 

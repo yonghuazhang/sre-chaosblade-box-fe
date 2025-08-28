@@ -1,5 +1,5 @@
 import React, { FC, memo } from 'react';
-
+// @ts-ignore TODO
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 

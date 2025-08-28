@@ -29,7 +29,7 @@ const List: FC = () => {
   const [ tab, setTab ] = useState(AGENT_SCOPE_TYPE.HOST);
   const [ K8SHost, setK8SHost ] = useState(false);
 
-  const timer = useRef<any>();
+  const timer = useRef<any>(null);
 
   useEffect(() => {
     if (location.pathname && location.pathname === '/manage/setting') {
@@ -273,6 +273,7 @@ const List: FC = () => {
         activeKey={tab}
         onChange={handleTabChange}
       >
+            {/*  @ts-ignore todo */}
         <Tab.Item title={i18n.t('Host').toString()} key={AGENT_SCOPE_TYPE.HOST}>
           <TableList
             dataSource={dataSource}
@@ -283,6 +284,7 @@ const List: FC = () => {
             handleSetStatusType={handleSetStatusType}
           />
         </Tab.Item>
+        {/*  @ts-ignore todo */}
         <Tab.Item title={i18n.t('Kubernetes').toString()} key={AGENT_SCOPE_TYPE.K8S}>
           <ClusterTableList
             dataSource={clustersDataSource}

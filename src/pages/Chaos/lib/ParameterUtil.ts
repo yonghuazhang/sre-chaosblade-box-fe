@@ -51,7 +51,7 @@ const checkNodesArgs = function(nodes: INode[]) {
                   // 关联参数与被关联参数都需要加以校验
                   const rangeArgs = _.concat(arg, _.filter(allParams, ({ alias }: IArgs) => _.find(range, (aliasName: string) => aliasName === alias)));
                   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                  // @ts-ignore
+                  // @ts-ignore todo
                   const checker = this[checkerTemplate];
                   if (!_.isEmpty(rangeArgs) && checker) {
                     const { error } = checker(...rangeArgs);

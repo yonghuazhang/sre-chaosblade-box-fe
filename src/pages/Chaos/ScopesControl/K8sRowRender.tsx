@@ -217,7 +217,7 @@ function K8sRowRender(props: IK8sRowRenderProps) {
 
   const renderOption: any = (value: string, index: number, record: SubRecord) => {
     const { osType, pluginStatus, configurationId, pluginType, deviceId, canAutoInstall } = record;
-    const btns: {[key: string]: JSX.Element} = {
+    const btns: {[key: string]: any} = {
       // clickUninstallBtn: <LinkButton onClick={() => toggleManualDialog(pluginType, true, configurationId, osType)}>手动卸载</LinkButton>,
       // autoUninstallBtn: <LinkButton onClick={() => handleUninstall(configurationId, deviceId)}>卸载</LinkButton>,
       // startOrStopBtn: <LinkButton onClick={() => handleEnableSwitch(record, index)}>{ enable ? '停止' : '开启' }</LinkButton>,

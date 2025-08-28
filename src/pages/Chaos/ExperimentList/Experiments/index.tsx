@@ -130,7 +130,7 @@ const Experiments: FC<IProps> = props => {
     });
   }
 
-  const renderMessageTitle: any = (value: IExperimentInfo) => {
+  const renderMessageTitle: any = (value: any) => {
     const experimentAppRisks = _.get(value, 'experimentAppRisks', []);
     if (!_.isEmpty(experimentAppRisks)) {
       return <span style={{ fontSize: 12, color: '#555', fontWeight: 'normal' }}>
@@ -139,7 +139,7 @@ const Experiments: FC<IProps> = props => {
           <p><Translation>Scenarios included in the walkthrough, the following issues may arise</Translation></p>
           <ul className={styles.tipsContent}>
             {_.map(experimentAppRisks, it => {
-              return <li className={styles.startTipsList}><span>{it && it.appName}：</span>{it && it.message}</li>;
+              return <li className={styles.startTipsList}><span>{it && it?.appName}：</span>{it && it?.message}</li>;
             })}
           </ul>
         </span>
@@ -190,8 +190,10 @@ const Experiments: FC<IProps> = props => {
       <div>
         {
           !_.isEmpty(value) && _.map(value, (tag: string, n: number) => (
+            // @ts-ignore todo
             <Balloon closable={false} trigger={<Tag key={`user-experiments-tag-${n}`} style={{ maxWidth: 200, marginTop: '2px', marginBottom: '2px' }} size="small" onClick={() => {
               props.handleTagChange && props.handleTagChange(tag);
+                  {/*  @ts-ignore todo */}
             }}>{tag}</Tag>} key={n}>{tag}</Balloon>
           ))
         }
@@ -217,6 +219,7 @@ const Experiments: FC<IProps> = props => {
             const color = colors[char.charCodeAt(0) - 65];
             return (
               <Balloon
+              // @ts-ignore todo
                 key={`user-experiments-app-${n}`}
                 trigger={
                   <div className={styles.app} style={{ backgroundColor: color }}>

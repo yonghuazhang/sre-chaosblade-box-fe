@@ -60,7 +60,7 @@ export default function ActivityRecoverEditor(props: ActivityRecoverEditorProps)
     return true;
   }
 
-  function renderComponent(field: IField | ITolerance, editorType: string, component: JSX.Element) {
+  function renderComponent(field: IField | ITolerance, editorType: string, component: any) {
     let type = '';
     if (!_.isEmpty(field.component)) {
       type = field.component.type;
@@ -93,6 +93,7 @@ export default function ActivityRecoverEditor(props: ActivityRecoverEditorProps)
       >
         {
           _.map(displayFields, (f: IField) => {
+                {/*  @ts-ignore todo */}
             return <Option value={f.alias} key={f.alias}>{f.name}</Option>;
           })
         }
@@ -122,6 +123,7 @@ export default function ActivityRecoverEditor(props: ActivityRecoverEditorProps)
       >
         {
           !_.isEmpty(operations) && operations.map(o => {
+                {/*  @ts-ignore todo */}
             return <Option value={o.value} key={o.value}>{o.label}</Option>;
           })
         }

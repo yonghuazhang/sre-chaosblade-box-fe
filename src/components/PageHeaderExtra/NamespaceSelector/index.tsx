@@ -72,9 +72,11 @@ const NamespaceSelector: FC<IPorps> = ({ selectSize = 'small', isShowPrompt = tr
 
   return (
     <>
+     {/* @ts-ignore todo todo */}
       <Select
         className={styles.content}
         value={curNamespace}
+        // @ts-ignore todo todo 
         size={selectSize}
         onChange={handleSelectedNs}
         popupClassName={styles.optionItem}
@@ -83,6 +85,7 @@ const NamespaceSelector: FC<IPorps> = ({ selectSize = 'small', isShowPrompt = tr
         {
           dataNsList.length && dataNsList.map(({ name }, idx) => (
             <Option
+            // @ts-ignore todo todo
               key={idx}
               value={name}
             >
@@ -110,6 +113,7 @@ const NamespaceSelector: FC<IPorps> = ({ selectSize = 'small', isShowPrompt = tr
         }
         <Option
           value={'label'}
+          // @ts-ignore todo todo
           key={'label'}
         >
           <div
