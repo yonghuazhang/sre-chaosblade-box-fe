@@ -30,7 +30,7 @@ const Guide: React.FC<Props> = props => {
   }
   return (
     <>
-      <div className={styles.segment}>
+      {/* <div className={styles.segment}>
         <div className={styles.header}>
           <div className={styles.title}><Translation>Welcome to the fault drill</Translation></div>
           <div className={styles.btn} data-type="link" onClick={() => setIsExpend(!isExpend)}>
@@ -55,7 +55,7 @@ const Guide: React.FC<Props> = props => {
             );
           })}
         </div>
-      </div>
+      </div> */}
       {false &&
         <div className={styles.segment}>
           <div className={styles.header} style={{ marginBottom: '0px' }}>

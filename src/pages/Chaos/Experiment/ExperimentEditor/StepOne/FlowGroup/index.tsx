@@ -956,7 +956,7 @@ function FlowGroup(props: FlowGroupProps) {
     if (!flows.length) {
       return <div className={styles.flowAction}><span className={styles.addFlow} onClick={handleAddFunction} ><Translation>Add walkthrough</Translation></span></div>;
     }
-    return <div className={styles.flowAction}><div className={styles.hasFlow}>现有{flows.length}个</div><span className={styles.addFlow} onClick={handleAddFunction}><Translation>Keep adding</Translation></span></div>;
+    return <div className={styles.flowAction}><div className={styles.hasFlow}>existing{flows.length}</div><span className={styles.addFlow} onClick={handleAddFunction}><Translation>Keep adding</Translation></span></div>;
   }
 
   const groupName = _.get(flowGroup, 'groupName', '');

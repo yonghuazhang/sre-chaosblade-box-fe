@@ -210,7 +210,7 @@ class ExperimentEditor extends BaseModel {
         return fg;
       });
     } else {
-      flowGroups = [ ...flowGroups, flowGroup ];
+      flowGroups = [...flowGroups, flowGroup];
     }
     _.set(experiment, 'flow.flowGroups', flowGroups);
     return {
@@ -243,7 +243,7 @@ class ExperimentEditor extends BaseModel {
       id: uuidv4(),
       groupId: '',
       groupName: `【复制分组】${payload && payload.groupName}`,
-      flows: [ ...flows ],
+      flows: [...flows],
     };
 
     let flowGroups = _.get(experiment, 'flow.flowGroups', []);
@@ -381,7 +381,7 @@ class ExperimentEditor extends BaseModel {
         return n;
       });
     } else {
-      rawNodes = [ ...rawNodes, node ];
+      rawNodes = [...rawNodes, node];
     }
 
     if (node.nodeType === NODE_TYPE.OBSERVER) {
@@ -401,7 +401,7 @@ class ExperimentEditor extends BaseModel {
         return n;
       });
     } else {
-      guards = [ ...guards, convertNode(node) ];
+      guards = [...guards, convertNode(node)];
     }
 
     _.set(experiment, 'flow.guardConf.guards', guards);
@@ -454,7 +454,7 @@ class ExperimentEditor extends BaseModel {
       const { flowInfo } = payload;
       const mergeExperiment = {
         flow: { ...flowInfo },
-        baseInfo: { },
+        baseInfo: {},
       };
       experiment = initExperimentFlow(mergeExperiment);
     } else {
@@ -520,19 +520,22 @@ class ExperimentEditor extends BaseModel {
 
   @effect()
   *getExperimentByExpertise(payload: IExpertiseId) {
-    const { Data } = yield this.effects.call(createServiceChaos('InitExperimentByExpertise'), payload);
-    if (Data.flowInfo?.guardConf?.guards) {
-      Data.flowInfo.guardConf.guards.map((item: any) => {
-        if (item.actionType === 0) {
-          item.arguments = [{
-            argumentList: item.arguments,
-            gradeName: '参数',
-          }];
-        }
-        return item;
-      });
-    }
-    yield this.effects.put(this.setExperimentByExpertise(Data, payload));
+    try {
+      const { Data } = yield this.effects.call(createServiceChaos('InitExperimentByExpertise'), payload) || {};
+      if (Data.flowInfo?.guardConf?.guards) {
+        Data.flowInfo.guardConf.guards.map((item: any) => {
+          if (item.actionType === 0) {
+            item.arguments = [{
+              argumentList: item.arguments,
+              gradeName: '参数',
+            }];
+          }
+          return item;
+        });
+      }
+      yield this.effects.put(this.setExperimentByExpertise(Data, payload));
+    } catch (err) { }
+
   }
 
   @effect()

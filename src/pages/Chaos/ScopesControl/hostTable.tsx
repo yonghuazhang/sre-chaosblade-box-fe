@@ -300,6 +300,7 @@ const HostTable: FC<IPorps> = props => {
     <div className={styles.tabContent}>
       <Search
         shape="simple"
+        placeholder='Please enter'
         className={styles.searchContent}
         onFilterChange={handleFilterChange}
         onSearch={handleSearch}

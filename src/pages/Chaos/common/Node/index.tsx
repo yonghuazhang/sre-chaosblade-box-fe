@@ -254,7 +254,7 @@ export default function Node(props: NodeProps): any {
             { // 只读模式下提示分组名
               !editable && node.groupOrder && (
                 <div className={styles.groupOrderBox} style={{ backgroundColor: renderColor(node.groupOrder) }}>
-                  <span style={{ color: renderWordColor(node.groupOrder) }}>分组{node.groupOrder}</span>
+                  <span style={{ color: renderWordColor(node.groupOrder) }}>group{node.groupOrder}</span>
                 </div>
               )
             }

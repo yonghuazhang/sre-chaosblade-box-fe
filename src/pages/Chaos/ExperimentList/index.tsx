@@ -304,7 +304,7 @@ const ExperimentsList = (props: { workspaceName: string }) => {
           <Search
             shape={'simple'}
             className={styles.search}
-            placeholder='请输入演练名称'
+            placeholder='Please enter the name of the drill'
             onChange={handleSearchChange}
           />
           {workspaceId &&

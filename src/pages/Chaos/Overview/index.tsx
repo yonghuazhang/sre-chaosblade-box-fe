@@ -19,19 +19,20 @@ import Statistics from './statistics';
 import SvgIcon from './customeIcon';
 
 import { customIconUrl } from 'config/constants';
+import Position from '@alifd/next/types/overlay/position';
 
-const arrowIcon = <Icon type="wind-arrow-right"/>;
+const arrowIcon = <Icon type="wind-arrow-right" />;
 const CustomIcon = Icon.createFromIconfontCN({
   scriptUrl: customIconUrl,
 });
 
 const WorkspaceDetail = () => {
   const dispatch = useDispatch();
-  const [ showGuide ] = useState(false); // 是否显示引导
-  const [ loadings, setLoadings ] = useState<string[]>([]);
-  const [ expertiseLs, setExpertiseLs ] = useState<IUserExperiment[]>([]);
-  const [ currPage, setCurrPage ] = useState<number>(1);
-  const [ pages, setPages ] = useState<number>(1); // 页数
+  const [showGuide] = useState(false); // 是否显示引导
+  const [loadings, setLoadings] = useState<string[]>([]);
+  const [expertiseLs, setExpertiseLs] = useState<IUserExperiment[]>([]);
+  const [currPage, setCurrPage] = useState<number>(1);
+  const [pages, setPages] = useState<number>(1); // 页数
   const history = useHistory();
   useEffect(() => {
     dispatch.pageHeader.setTitle('');
@@ -45,16 +46,16 @@ const WorkspaceDetail = () => {
   }, []);
   useEffect(() => {
     getExpertiseLs();
-  }, [ currPage ]);
+  }, [currPage]);
   const getExpertiseLs = async () => {
-    setLoadings([ ...loadings, 'expertiseLs' ]);
+    setLoadings([...loadings, 'expertiseLs']);
     const res = await dispatch.archIndex.getExpertiseLs({ page: currPage, size: 4 });
     const { pages, content } = res || {};
     setExpertiseLs(content || []);
     setPages(pages);
     setLoadings(loadings.filter(item => item !== 'expertiseLs'));
   };
-  const skipUrl = (url:string, params = {}) => {
+  const skipUrl = (url: string, params = {}) => {
     pushUrl(history, url, params);
   };
   const renderExpertiseCards = () => {
@@ -72,7 +73,7 @@ const WorkspaceDetail = () => {
                   <div className={styles.cardTitle} title={title}>{title}</div>
                   <div className={styles.cardDesp} title={desp}>{desp}</div>
                   <div className={styles.cardTag}>
-                    <CustomIcon type={expertiseTargetIcon}/>
+                    <CustomIcon type={expertiseTargetIcon} />
                     {tag}
                   </div>
                   <div>
@@ -97,7 +98,7 @@ const WorkspaceDetail = () => {
           data-type='link'
           onClick={() => setCurrPage(currPage + 1 > pages ? 1 : currPage + 1)}
         >
-          <Icon type="sync-alt" size="xs"/>
+          <Icon type="sync-alt" size="xs" />
           <Translation>Change batch</Translation>
         </div>
       </>
@@ -106,9 +107,9 @@ const WorkspaceDetail = () => {
 
   return <div className={styles.container}>
     <div className={styles.leftContent}>
-      <Guide showGuide={true} skipUrl={skipUrl}/>
-      {!showGuide && <Statistics skipUrl={skipUrl}/>}
-      <div className={styles.segment}>
+      <Guide showGuide={true} skipUrl={skipUrl} />
+      {!showGuide && <Statistics skipUrl={skipUrl} />}
+      {/* <div className={styles.segment}>
         <div className={styles.header}>
           <div className={styles.title}>
             <Translation>Component type</Translation>
@@ -126,7 +127,7 @@ const WorkspaceDetail = () => {
             );
           })}
         </div>
-      </div>
+      </div> */}
       <div className={styles.segment} style={{ marginBottom: '48px' }}>
         <div className={styles.header}>
           <div className={styles.title}>
@@ -134,7 +135,10 @@ const WorkspaceDetail = () => {
           </div>
         </div>
         <Tab navStyle={{ textAlign: 'center' }}>
-          <Tab.Item title={<span><SvgIcon type="star2" />
+          <Tab.Item title={<span  >
+            <span style={{ position: "relative", top: 5, left: -2 }}>
+              <SvgIcon type="star2" />
+            </span>
             <Translation>Drill experience</Translation>
           </span>}>
             {renderExpertiseCards()}

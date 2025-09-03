@@ -176,9 +176,9 @@ const Statistics: React.FC<Props> = props => {
         <div className={styles.segment}>
           <div className={styles.header} style={{ margin: 0 }}>
             <div className={styles.title}><Translation>Probe</Translation></div>
-            <div className={styles.btn} data-type="link" onClick={() => changeExpands('agent')}>{expands.includes('agent') ? <Translation>Put away</Translation> : <Translation>Expand</Translation>}</div>
+            <div className={styles.btn} data-type="link" onClick={() => changeExpands('agent')}>{!expands.includes('agent') ? <Translation>Put away</Translation> : <Translation>Expand</Translation>}</div>
           </div>
-          {expands.includes('agent') &&
+          {!expands.includes('agent') &&
             <div className={styles.statistic}>
               <div className={classnames(styles.flexLayout, styles.rightBoarer)} style={{ width: '50%', paddingRight: '24px' }}>
                 {renderUserAgent(host, i18n.t('Host probe'), 0)}
