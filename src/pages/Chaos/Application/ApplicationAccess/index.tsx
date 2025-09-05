@@ -68,7 +68,7 @@ function ApplicationAccess() {
     return <div>
       <div className={styles.contentChiose}>
         <div className={styles.title}><Translation>Application management, please select application language</Translation></div>
-        {renderCardContent([ 'java', 'https://img.alicdn.com/tfs/TB18mMPJ7L0gK0jSZFtXXXQCXXa-24-32.png', 'https://img.alicdn.com/tfs/TB1gSMWJ7T2gK0jSZFkXXcIQFXa-24-32.png', 'Java' ], [ 'other', 'https://img.alicdn.com/tfs/TB1OT.TJ.Y1gK0jSZFCXXcwqXXa-26-30.png', 'https://img.alicdn.com/tfs/TB18U4dbP39YK4jSZPcXXXrUFXa-26-30.png', '其它' ], 'language')}
+        {renderCardContent([ 'java', 'https://img.alicdn.com/tfs/TB18mMPJ7L0gK0jSZFtXXXQCXXa-24-32.png', 'https://img.alicdn.com/tfs/TB1gSMWJ7T2gK0jSZFkXXcIQFXa-24-32.png', 'Java' ], [ 'other', 'https://img.alicdn.com/tfs/TB1OT.TJ.Y1gK0jSZFCXXcwqXXa-26-30.png', 'https://img.alicdn.com/tfs/TB18U4dbP39YK4jSZPcXXXrUFXa-26-30.png', 'other' ], 'language')}
       </div>
       {
         language === 'java' && <div className={styles.guide}><Translation>Specify the application and application group by configuring the JVM startup parameters, which is used to accurately divide the application / application group to which the machine belongs (it does not conflict with the application / application group specified when installing the probe). The configuration steps are as follows:</Translation></div>

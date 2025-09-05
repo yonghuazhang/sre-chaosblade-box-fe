@@ -85,7 +85,7 @@ export const Login: FC = () => {
           <Input name="password" trim htmlType="password" placeholder={i18n.t('password')}/>
         </FormItem>
         <FormItem label="">
-          <Form.Submit className={styles.orangeBtn} size="large" style={{ width: '100%', marginTop: '6px' }} validate onClick={handleSubmit} >
+          <Form.Submit className={styles.orangeBtn} size="large" style={{ width: '100%', marginTop: '6px', background:"rgba(0, 55, 113, 0.9)", borderColor:"#fff" }} validate onClick={handleSubmit} >
             <Translation>Login</Translation>
           </Form.Submit>
         </FormItem>

@@ -44,7 +44,7 @@ function AccessStepComponent(props: IPorps) {
   function renderJVM() {
     return <div>
       <p><Translation>AppName can only contain letters, numbers and special characters _-</Translation></p>
-      {renderCodeCopy([ i18n.t('-Dproject.name=application name -Dproject.group.name=application group name') ])}
+      {renderCodeCopy([i18n.t('-Dproject.name=application name -Dproject.group.name=application group name')])}
       <div className={styles.jvmParam}><Translation>Please replace the above values according to the actual situation. The default values of the above configuration are as follows</Translation>: </div>
       <ul className={styles.ulList}>
         <li>project.name: <Translation>Defaults value</Translation> chaos-default-app</li>
@@ -60,7 +60,7 @@ function AccessStepComponent(props: IPorps) {
     return <div>
       <p><Translation>The value of the tag can only contain letters, numbers and special characters_-</Translation></p>
       <div className={styles.podWord}><Translation>In the template (YAML format) add the following labels configuration to the spec &gt; template &lt; labels level</Translation>: </div>
-      {renderCodeCopy([ 'labels:', `chaos/app-instance: ${i18n.t('ApplicationName')}`, `chaos/app-group: ${i18n.t('Application group name')}` ])}
+      {renderCodeCopy(['labels:', `chaos/app-instance: ${i18n.t('ApplicationName')}`, `chaos/app-group: ${i18n.t('Application group name')}`])}
       <div className={styles.podWord}><Translation>Replace the above values according to the actual situation. If you do not configure the above values, it will be recognized again whether it contains</Translation><span className={styles.tag}>app-group-name(<Translation>Container Service Application Configuration</Translation>)</span>、<span className={styles.tag}>app.kubernetes.io/name</span>、<span className={styles.tag}>app</span>、<span className={styles.tag}>k8s-app</span><Translation>The label configuration is used as the application name, and the default application group name format is</Translation>: <span className={styles.nameStyle}><Translation>Application name-group</Translation></span>。</div>
       <div className={styles.podWord} style={{ margin: '14px 0' }}><Translation>According to the label identification application, the label priority is as follows</Translation>: chaos/app-instance {'>'} app-group-name {'>'} app.kubernetes.io/name {'>'} k8s-app {'>'} app。</div>
       <div className={styles.podWord}><span className={styles.nameStyle}><Translation>Notice</Translation>: </span><Translation>The default application attribution is no longer supported in kubernetes mode, please follow the prompts above to configure the label</Translation></div>
@@ -76,19 +76,50 @@ function AccessStepComponent(props: IPorps) {
     if (way === 'k8s') {
       steps = [
         { title: i18n.t('Configure Pod Labels'), content: renderPod() },
-        { title: i18n.t('Use the chart package to automatically install fault drill probes'), content: <div className={styles.imageContent}><img src={require('../imgs/agentK8s.png')} /></div> },
+        { title: i18n.t('Use the chart package to automatically install fault drill probes'), 
+          // content: <div className={styles.imageContent}><img src={require('../imgs/agentK8s.png')} /></div> 
+        },
       ];
     } else if (language === 'java') {
       steps = [
         { title: i18n.t('Configure JVM startup parameters'), content: renderJVM() },
         { title: i18n.t('Just start the app'), content: '' },
-        { title: <span><Translation>Enter the probe management page, click</Translation><a onClick={() => handleHref({ region: 'public' })} target="_black"><Translation>Install the Troubleshooting Probe</Translation></a></span>, content: <div className={styles.imageContent}><img src={require('../imgs/agentHostAuto.png')} /></div> },
-        { title: i18n.t('Fill in the application, application group information, IP, ssh user, and ssh password. If you already have an application, select the application name and application group, and click Install'), content: <div className={styles.imageContent}><img src={require('../imgs/agentApp.png')} /></div> },
+        {
+          title: <span>
+            <Translation>Enter the probe management page, click</Translation>
+            <a onClick={() => handleHref({ region: 'public' })} target="_black">
+              <Translation>Install the Troubleshooting Probe</Translation>
+            </a>
+          </span>,
+          // content: <div className={styles.imageContent}>
+          //   <img src={require('../imgs/agentHostAuto.png')} />
+          // </div>
+        },
+        {
+          title: i18n.t('Fill in the application, application group information, IP, ssh user, and ssh password. If you already have an application, select the application name and application group, and click Install'),
+          // content: <div className={styles.imageContent}>
+          //   <img src={require('../imgs/agentApp.png')} />
+          // </div>
+        },
       ];
     } else {
       steps = [
-        { title: <span><Translation>Enter the probe management page, click</Translation><a onClick={() => handleHref({})} target="_black"><Translation>Install the Troubleshooting Probe</Translation></a></span>, content: <div className={styles.imageContent}><img src={require('../imgs/agentHostAuto.png')} /></div> },
-        { title: i18n.t('Fill in the application, application group information, IP, ssh user, and ssh password. If you already have an application, select the application name and application group, and click Install'), content: <div className={styles.imageContent}><img src={require('../imgs/agentApp.png')} /></div> },
+        {
+          title: <span>
+            <Translation>Enter the probe management page, click</Translation>
+            <a onClick={() => handleHref({})} target="_black">
+              <Translation>Install the Troubleshooting Probe</Translation>
+            </a></span>,
+          // content: <div className={styles.imageContent}>
+          //   <img src={require('../imgs/agentHostAuto.png')} />
+          // </div>
+        },
+        {
+          title: i18n.t('Fill in the application, application group information, IP, ssh user, and ssh password. If you already have an application, select the application name and application group, and click Install'),
+          // content: <div className={styles.imageContent}>
+          //   <img src={require('../imgs/agentApp.png')} />
+          // </div>
+        },
       ];
     }
     return _.map(steps, (item: any, index: number) => {

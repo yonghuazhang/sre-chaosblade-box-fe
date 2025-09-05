@@ -162,8 +162,8 @@ const TagsSearch: FC<IProps> = props => {
     <div className={styles.tagSearch}>
       <Select
         showSearch
-        style={{ width: '100%' }}
-        placeholder={renderPlaceholder()}
+        // placeholder={renderPlaceholder()}
+        placeholder='Selected tags'
         onSearch={handleSearch}
         popupContent={renderPopupContent()}
         onVisibleChange={handleVisible}

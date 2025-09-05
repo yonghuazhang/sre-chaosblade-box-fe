@@ -78,7 +78,7 @@ module.exports = options => {
     entry: getAppEntry(paths.appSrc, options.entry, options.commons, options.feature),
     context: paths.appSrc,
     output: {
-      path: path.resolve(__dirname, './dist'),
+      path: path.resolve(__dirname, './build'),
       filename: '[name].bundle.js',
       publicPath: '/',
       devtoolModuleFilenameTemplate: info => path.relative(paths.appSrc, info.absoluteResourcePath).replace(/\\/g, '/')
