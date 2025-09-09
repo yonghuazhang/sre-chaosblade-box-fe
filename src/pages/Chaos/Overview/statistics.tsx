@@ -125,10 +125,10 @@ const Statistics: React.FC<Props> = props => {
             <Tooltip trigger={<Icon type="warning" size="xs" className={styles.icon} />} align="r">
               <Translation>Exercise statistics under my space</Translation>
             </Tooltip></div>
-          <div className={styles.btn} data-type="link" onClick={() => changeExpands('experiment')}>{expands.includes('experiment') ? <Translation>Put away</Translation> : <Translation>Expand</Translation>}</div>
+          <div className={styles.btn} data-type="link" onClick={() => changeExpands('experiment')}>{!expands.includes('experiment') ? <Translation>Put away</Translation> : <Translation>Expand</Translation>}</div>
         </div>
         <Loading style={{ display: 'block', width: '100%' }} visible={loadings.includes('experiment')}>
-          {expands.includes('experiment') &&
+          {!expands.includes('experiment') &&
             <div className={styles.statistic}>
               <div style={{ width: '120px' }} className={classnames(styles.sItem, styles.canClink)} onClick={() => {
                 skipUrl('/chaos/workspace/owner');

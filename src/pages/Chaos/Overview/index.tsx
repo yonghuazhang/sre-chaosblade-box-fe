@@ -128,7 +128,7 @@ const WorkspaceDetail = () => {
           })}
         </div>
       </div> */}
-      <div className={styles.segment} style={{ marginBottom: '48px' }}>
+      {/* <div className={styles.segment} style={{ marginBottom: '48px' }}>
         <div className={styles.header}>
           <div className={styles.title}>
             <Translation>Advanced scene</Translation>
@@ -144,7 +144,7 @@ const WorkspaceDetail = () => {
             {renderExpertiseCards()}
           </Tab.Item>
         </Tab>
-      </div>
+      </div> */}
     </div>
     <div className={styles.rightContent}>
       <NotifyLs />

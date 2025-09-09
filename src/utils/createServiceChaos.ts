@@ -40,6 +40,9 @@ function createServiceChaos(
       Lang: getLanguage() === 'zh' ? 'zh' : 'en',
       Namespace: namespace,
     };
+
+    console.log('request args:', args);
+
     return request({
       url: `${prefix}/${action}`,
       method: 'post',
@@ -49,7 +52,7 @@ function createServiceChaos(
       ignoreError,
       description: description || action,
     }).catch((e: Error) => {
-      Message.error(e.message);
+      // Message.error(e.message);
     });
   };
 }

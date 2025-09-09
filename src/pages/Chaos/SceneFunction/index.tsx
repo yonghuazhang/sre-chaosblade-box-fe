@@ -134,50 +134,50 @@ export default function SceneFunctions() {
 
 
   const renderTabs = () => {
-    // todo 原代码
-    // return <Tab shape='wrapped' activeKey={selTabs?.[0]} onChange={value => handleTabChang(value, 0)}>
+
+    // todo 修改后代码，默认选中第二个类目的第一个场景
+    //  return <Tab shape='wrapped' >
     //   {tabs?.map(item => {
     //     // todo 暂时忽略系统资源
-    //     // if(item?.categoryId === "1216606260205703169" ) return ;
+    //     if (item?.categoryId === "1216606260205703169") return;
     //     return (
     //       // @ts-ignore todo
     //       <Tab.Item title={item.name} key={item.categoryId}>
-    //         <Tab shape='pure' activeKey={`${selTabs.length === 3 ? '--' : ''}${selTabs?.[1]}`} className={styles.tabSecond} onChange={value => {
-    //           if (!String(value).startsWith('--')) {
-    //             handleTabChang(value, 1);
-    //           }
-    //         }}>
+    //         <Tab
+    //           shape='pure'
+    //           // activeKey={`${selTabs.length === 3 ? '--' : ''}${selTabs?.[1]}`}
+    //           className={styles.tabSecond}
+    //           onChange={value => {
+    //             if (!String(value).startsWith('--')) {
+    //               handleTabChang(value, 1);
+    //             }
+    //           }}
+    //         >
     //           {item.children?.map((temp: any) => renderTabItem(temp))}
     //         </Tab>
     //       </Tab.Item>
     //     );
     //   })}
 
-    // todo 修改后代码，默认选中第二个类目的第一个场景
-     return <Tab shape='wrapped' >
+
+    // todo 原代码
+    return <Tab shape='wrapped' activeKey={selTabs?.[0]} onChange={value => handleTabChang(value, 0)}>
       {tabs?.map(item => {
         // todo 暂时忽略系统资源
-        if (item?.categoryId === "1216606260205703169") return;
+        // if(item?.categoryId === "1216606260205703169" ) return ;
         return (
           // @ts-ignore todo
           <Tab.Item title={item.name} key={item.categoryId}>
-            <Tab
-              shape='pure'
-              // activeKey={`${selTabs.length === 3 ? '--' : ''}${selTabs?.[1]}`}
-              className={styles.tabSecond}
-              onChange={value => {
-                if (!String(value).startsWith('--')) {
-                  handleTabChang(value, 1);
-                }
-              }}
-            >
+            <Tab shape='pure' activeKey={`${selTabs.length === 3 ? '--' : ''}${selTabs?.[1]}`} className={styles.tabSecond} onChange={value => {
+              if (!String(value).startsWith('--')) {
+                handleTabChang(value, 1);
+              }
+            }}>
               {item.children?.map((temp: any) => renderTabItem(temp))}
             </Tab>
           </Tab.Item>
         );
       })}
-   
-
     </Tab>;
   };
   return (
@@ -185,7 +185,7 @@ export default function SceneFunctions() {
       <div className={styles.searchContent}>
         <Button.Group>
           <Button type={scopeType === SCOPE_TYPE.K8S + '' ? 'primary' : 'normal'} onClick={() => pushUrl(history, '/chaos/scenes', { scopeType: SCOPE_TYPE.K8S })}>Kubernetes</Button>
-          {/* <Button type={scopeType === SCOPE_TYPE.HOST + '' ? 'primary' : 'normal'} onClick={() => pushUrl(history, '/chaos/scenes', { scopeType: SCOPE_TYPE.HOST })}><Translation>Host</Translation></Button> */}
+          <Button type={scopeType === SCOPE_TYPE.HOST + '' ? 'primary' : 'normal'} onClick={() => pushUrl(history, '/chaos/scenes', { scopeType: SCOPE_TYPE.HOST })}><Translation>Host</Translation></Button>
         </Button.Group>&nbsp;&nbsp;
         <Search placeholder={i18n.t('please input')}
           onSearch={value => setSearchKey(value)}

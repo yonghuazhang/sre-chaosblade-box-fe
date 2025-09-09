@@ -7,12 +7,13 @@ import formatDate from '../lib/DateUtil';
 import i18n from '../../../i18n';
 import locale from 'utils/locale';
 import styles from './index.css';
-import { Balloon, Button, Dialog, Message, Pagination, Search, Table, Tag } from '@alicloud/console-components';
+import { Balloon, Button, Dialog, Message, Pagination, Search, Table, Tag, Input } from '@alicloud/console-components';
 import { ISearchExpertiseRes } from 'config/interfaces/Chaos/expertises';
 import { CHAOS_DEFAULT_BREADCRUMB_ITEM as chaosDefaultBreadCrumb } from 'config/constants/Chaos/chaos';
 import { pushUrl, removeParams } from 'utils/libs/sre-utils';
 import { useDispatch, useSelector } from 'utils/libs/sre-utils-dva';
 import { useHistory } from 'dva';
+import { downloadJSON } from 'utils/util';
 
 const ExpertiseAdmin: FC = () => {
   const dispatch = useDispatch();
@@ -23,12 +24,12 @@ const ExpertiseAdmin: FC = () => {
     };
   });
 
-  const [ dataSource, setDataSource ] = useState<ISearchExpertiseRes[]>([]);
-  const [ page, setPage ] = useState(1);
-  const [ key, setKey ] = useState('');
-  const [ total, setTotal ] = useState(0);
-  const [ tags, setTags ] = useState([]);
-  const [ tagValues, setTagValues ] = useState<string[]>([]);
+  const [dataSource, setDataSource] = useState<ISearchExpertiseRes[]>([]);
+  const [page, setPage] = useState(1);
+  const [key, setKey] = useState('');
+  const [total, setTotal] = useState(0);
+  const [tags, setTags] = useState([]);
+  const [tagValues, setTagValues] = useState<string[]>([]);
 
   useEffect(() => {
     // dispatch.pageHeader.setNameSpace(false);
@@ -45,13 +46,16 @@ const ExpertiseAdmin: FC = () => {
 
   useEffect(() => {
     getAdminExpertiseBase();
-  }, [ page, key, tagValues ]);
+  }, [page, key, tagValues]);
 
   async function getAdminExpertiseBase() {
     const { Data } = await dispatch.expertises.getAdminExpertiseBase({ page, key, size: 10, tagNames: tagValues });
     if (!_.isEmpty(Data)) {
       const { content = [], total } = Data;
-      setDataSource(content);
+      const source = content.map((item: ISearchExpertiseRes, index: number) => {
+        return { ...item, id: item?.expertise_id };
+      });
+      setDataSource(source);
       setTotal(total);
     }
   }
@@ -127,7 +131,7 @@ const ExpertiseAdmin: FC = () => {
 
   function handleUpdateExpertise(record: ISearchExpertiseRes) {
     if (record && record.expertise_id) {
-      (async function() {
+      (async function () {
         await dispatch.expertiseEditor.getExpertise({ expertise_id: record.expertise_id }, res => {
           if (res) {
             pushUrl(history, 'editor', { expertiseId: record.expertise_id });
@@ -163,13 +167,13 @@ const ExpertiseAdmin: FC = () => {
     if (!value || value.length === 0) return '-';
     return _.map(value, (item: string, index: number) => {
       if (index < 2) {
-            {/*  @ts-ignore todo */}
+        {/*  @ts-ignore todo */ }
         return <Balloon.Tooltip key={item} trigger={<Tag key={item} className="text-ellipsis" type="primary" size="small" style={{ marginRight: '4px', maxWidth: '80px' }} title={item}>{item}</Tag>} align='b'>{item}</Balloon.Tooltip>;
       } else if (index === 2) {
-            {/*  @ts-ignore todo */}
+        {/*  @ts-ignore todo */ }
         return <Balloon key={index} trigger={<span>...</span>} closable={false}>
           {_.map(value, (v: string, i: number) => {
-                {/*  @ts-ignore todo */}
+            {/*  @ts-ignore todo */ }
             return i >= 2 && <Tag key={v} type="primary" size="small" title={item} style={{ marginRight: '4px' }}>{v}</Tag>;
           })}
         </Balloon>;
@@ -192,27 +196,71 @@ const ExpertiseAdmin: FC = () => {
   function handleSearchTags(value: string[]) {
     setTagValues(value);
   }
+  
+  // onChange
+  const onChange = function (...args) {
+    console.log(...args);
+  }
+
   return (
     <>
       <div className={styles.warp}>
         <div className={styles.searchButton}>
-          <Button type="primary" onClick={handleCreateExpertise}><Translation>Create an experience base</Translation></Button>
-          <TagsSearch
-            data={tags}
-            onSubmit={handleSearchTags}
-            tagNames={tagValues}
-            onFocus={getExperiseAdminSearchTags}
-          />
-          <Search
-            className={styles.search}
-            shape="simple"
-            placeholder={i18n.t('Please input the experience base name').toString()}
-            onSearch={handleSearchExpBase}
-            onChange={handleClearKey}
-          />
+          <div className={styles.left}>
+            <Button type="primary" onClick={handleCreateExpertise}><Translation>Create an experience base</Translation></Button>
+            <TagsSearch
+              data={tags}
+              onSubmit={handleSearchTags}
+              tagNames={tagValues}
+              onFocus={getExperiseAdminSearchTags}
+            />
+            <Search
+              className={styles.search}
+              shape="simple"
+              placeholder={i18n.t('Please input the experience base name').toString()}
+              onSearch={handleSearchExpBase}
+              onChange={handleClearKey}
+            />
+          </div>
+          {/* <div>
+            <Button type="normal" onClick={() => {
+              const dialog = Dialog.show({
+                title: 'Form import',
+                content: <>
+                  <Input.TextArea
+                    placeholder="TextArea"
+                    // maxLength={100}
+                    style={{ width: '100%', height:"100%"}}
+                    rows={4}
+                    showLimitHint
+                    aria-label="input max length 100"
+                  />
+                </>,
+                footer: (
+                  <Button type="primary" onClick={() => dialog.hide()}>
+                    Custom
+                  </Button>
+                ),
+                size: 'small',
+                // height: "400px",
+              });
+            }}>Import</Button>
+            <Button onClick={()=>{
+              // downloadJSON({a:"1"}, 'data.json');
+            }} >Export</Button>
+          </div> */}
+
         </div>
         <div className={styles.tableContent}>
-          <Table hasBorder={false} dataSource={loading ? [] : dataSource} loading={loading} locale={locale().Table}>
+          <Table
+            // rowSelection={{
+            //   onChange
+            // }}
+            hasBorder={false}
+            dataSource={loading ? [] : dataSource}
+            loading={loading}
+            locale={locale().Table}
+          >
             <Table.Column title={i18n.t('Experience Base Name').toString()} dataIndex="name" width='20%' cell={handleNameHref} />
             <Table.Column title={i18n.t('Tag').toString()} dataIndex="tags" width='15%' cell={renderTags} />
             <Table.Column title={i18n.t('Create Time').toString()} dataIndex="gmt_create" width='20%' cell={formatDate} />

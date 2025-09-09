@@ -79,13 +79,13 @@ export const Login: FC = () => {
     return (
       <>
         <FormItem required requiredMessage={nameRequiredMessage}>
-          <Input name="name" trim placeholder={i18n.t('Username')}/>
+          <Input name="name" trim placeholder={i18n.t('Username')} />
         </FormItem>
         <FormItem required requiredMessage={passwordRequiredMessage}>
-          <Input name="password" trim htmlType="password" placeholder={i18n.t('password')}/>
+          <Input name="password" trim htmlType="password" placeholder={i18n.t('password')} />
         </FormItem>
         <FormItem label="">
-          <Form.Submit className={styles.orangeBtn} size="large" style={{ width: '100%', marginTop: '6px', background:"rgba(0, 55, 113, 0.9)", borderColor:"#fff" }} validate onClick={handleSubmit} >
+          <Form.Submit className={styles.orangeBtn} size="large" style={{ width: '100%', marginTop: '6px', background: "rgba(0, 55, 113, 0.9)", borderColor: "rgba(0, 55, 113, 0.9)" }} validate onClick={handleSubmit} >
             <Translation>Login</Translation>
           </Form.Submit>
         </FormItem>
@@ -107,13 +107,13 @@ export const Login: FC = () => {
     return (
       <>
         <FormItem required requiredMessage={nameRequiredMessage}>
-          <Input name="name" trim placeholder={i18n.t('Username').toString()}/>
+          <Input name="name" trim placeholder={i18n.t('Username').toString()} />
         </FormItem>
         <FormItem required requiredMessage={passwordRequiredMessage}>
-          <Input name="password" trim htmlType="password" placeholder={i18n.t('Password').toString()}/>
+          <Input name="password" trim htmlType="password" placeholder={i18n.t('Password').toString()} />
         </FormItem>
         <FormItem required>
-          <Input name="passwordConfirme" trim htmlType="password" placeholder={i18n.t('Confirm Password')}/>
+          <Input name="passwordConfirme" trim htmlType="password" placeholder={i18n.t('Confirm Password')} />
         </FormItem>
         <FormItem label="">
           <Form.Submit className={styles.orangeBtn} size="large" style={{ width: '100%', marginTop: '6px' }} validate onClick={handleSubmit} >
@@ -126,18 +126,28 @@ export const Login: FC = () => {
   };
   return (
     <div className={styles.login}>
-      <div className={styles.loginBox}>
-        <div className={styles.header}>{actionConf[action]?.title}</div>
-        <Form
-          className={styles.form}
-          labelTextAlign="left"
-          size="large"
-          labelAlign="inset"
-        >
-          {action === 0 && renderLogin()}
-          {action === 1 && renderRegist()}
-        </Form>
+      <div className={styles.background}>
+        <div className={styles.logo}>
+          <img src={require('../../imgs/paypal_icon-icons.com_62739.png')} alt="" srcset="" />
+          
+          <span className={styles.logoName}>Chaos   </span>
+          <span className={styles.logoName} >Engineering</span>
+        </div>
+        <div className={styles.loginBox}>
+          <div className={styles.header}>{actionConf[action]?.title}</div>
+          <Form
+            className={styles.form}
+            labelTextAlign="left"
+            size="large"
+            labelAlign="inset"
+          >
+            {action === 0 && renderLogin()}
+            {action === 1 && renderRegist()}
+          </Form>
+        </div>
       </div>
+
+
     </div>
   );
 };
