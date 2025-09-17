@@ -588,7 +588,8 @@ function StepTwo(props: StepTwoProps) {
           <RadioGroup value={runMode} onChange={handleRunModeChange as any}>
             <Radio id="SEQUENCE" value="SEQUENCE">
               <Translation>Sequential execution</Translation>
-              {renderHelpTips('顺序执行：按照演练对象的顺序进行执行')}
+              {/* {renderHelpTips('顺序执行：按照演练对象的顺序进行执行')} */}
+              { renderHelpTips('Sequential execution: Execute in the order of the drill subjects') }
             </Radio>
             <Radio id="PHASE" value="PHASE">
               <Translation>Stage execution</Translation>
