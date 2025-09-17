@@ -33,11 +33,12 @@ export default function SceneFunctions() {
   });
 
   useEffect(() => {
-    dispatch.pageHeader.setTitle(<Translation>Practice scenarios</Translation>);
+    // dispatch.pageHeader.setTitle(<Translation>Practice scenarios</Translation>);
+    dispatch.pageHeader.setTitle(<Translation>scenarios</Translation>);
     dispatch.pageHeader.setBreadCrumbItems(chaosDefaultBreadCrumb.concat([ // 修改面包屑
       {
         key: 'scenes',
-        value: i18n.t('Practice scenarios'),
+        value: i18n.t('scenarios'),
         path: '/chaos/scenes',
       },
     ]));

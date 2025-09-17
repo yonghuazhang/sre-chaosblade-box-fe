@@ -39,7 +39,7 @@ const ExpertiseDetail: FC = () => {
     dispatch.pageHeader.setBreadCrumbItems(chaosDefaultBreadCrumb.concat([ // 修改面包屑
       {
         key: 'expertise_list',
-        value: i18n.t('drill experience library'),
+        value: i18n.t('Drill experience library'),
         path: '/chaos/expertise/list',
       },
       {

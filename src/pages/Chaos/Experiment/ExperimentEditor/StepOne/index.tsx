@@ -230,7 +230,7 @@ function StepOne(props: StepOneProps) {
       return <div className={styles.groups} onClick={() => handleFlowGroupEdit(item)} key={item && item.id}>
         <div className={styles.title}>
           <Icon type="arrow-right" className={styles.groupIcon}/>
-          <div className={styles.groupName} title='11'>分组{item.displayIndex}：{item.groupName}</div>
+          <div className={styles.groupName} title='11'>grouping{item.displayIndex}：{item.groupName}</div>
         </div>
         <div className={styles.action}>
           <div>

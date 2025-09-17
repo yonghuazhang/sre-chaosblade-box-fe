@@ -75,8 +75,8 @@ function ApplicationGroup(props: ApplicationGroupProps) {
                 <li>1.2:<Translation>Different application types have different drill scenarios to choose from.</Translation></li>
               </li>
               <li>2.<Translation>If no application can be queried, you can view it in the following ways</Translation>:
-                <li>2.1.如未接入应用,请先<a href={`/chaos/freshapplication/access?ns=${getActiveNamespace()}`} target={'_blank'}><Translation>Application access</Translation></a>。</li>
-                <li>2.2:如果应用已接入,请确认应用下面存在活跃的机器,您可点击<a href={`/chaos/application?ns=${getActiveNamespace()}`} target={'_blank'}><Translation>Application management</Translation></a>查看。</li>
+                <li>2.1.If the application has not been connected, please do so first<a href={`/chaos/freshapplication/access?ns=${getActiveNamespace()}`} target={'_blank'}><Translation>Application access</Translation></a>。</li>
+                <li>2.2:If the application has been connected, please confirm that there is an active machine under the application. You can click on it<a href={`/chaos/application?ns=${getActiveNamespace()}`} target={'_blank'}><Translation>Application management</Translation></a>view。</li>
               </li>
             </ul>
           </Balloon>
@@ -127,7 +127,7 @@ function ApplicationGroup(props: ApplicationGroupProps) {
       {
         props.scopeSelectType === SELECT_TYPE.PERCENT &&
         <FormItem label={<Translation>Percentage selection</Translation>} required wrapperCol={{ span: 22 }}>
-          <span className={styles.rangeTips}>当前机器总数{props.total}台，已选机器{props.taskNumber}台</span>
+          <span className={styles.rangeTips}>The current total number of machines{props.total}taiwan，Selected machine{props.taskNumber}taiwan</span>
           <span className={styles.rangeContent}>
             <Range value={hostPercent as number} marks={{ 0: '', 100: '100%' }} className={styles.range} onChange={props.onRangeChange} marksPosition='above'/>
             <span><Translation>[note] re select the number of machines according to the percentage before each drill.</Translation></span>

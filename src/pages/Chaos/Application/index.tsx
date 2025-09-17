@@ -77,7 +77,7 @@ const Application: FC = () => {
       }
       if (isSearch) {
         return <div className={styles.emptyData}>
-          <img src='https://img.alicdn.com/tfs/TB1DCGzcBFR4u4jSZFPXXanzFXa-268-258.png' />
+          {/* <img src='https://img.alicdn.com/tfs/TB1DCGzcBFR4u4jSZFPXXanzFXa-268-258.png' /> */}
           <div>
             <div className={styles.title}><Translation>No related applications found</Translation></div>
             <div><Translation>Please re-enter keywords to search, or choose to access this app.</Translation></div>
@@ -86,7 +86,7 @@ const Application: FC = () => {
         </div>;
       }
       return <div className={styles.emptyData}>
-        <img src='https://img.alicdn.com/tfs/TB1DCGzcBFR4u4jSZFPXXanzFXa-268-258.png' />
+        {/* <img src='https://img.alicdn.com/tfs/TB1DCGzcBFR4u4jSZFPXXanzFXa-268-258.png' /> */}
         <div>
           <div className={styles.title}><Translation>No application currently</Translation></div>
           <div><Translation>It is recommended that you</Translation> <span className={styles.hrefAction} onClick={handleGoAppAccess}><Translation>click here</Translation></span><Translation>View the app access guide and click here</Translation></div>
@@ -111,7 +111,7 @@ const Application: FC = () => {
           hasClear
         />
         <Button type='primary' onClick={handleGoAppAccess} className={styles.buttonAction}><Translation>New application access</Translation></Button>
-        <div>
+        <div >
           <Switch
             checked={filterDisabled}
             onChange={e => {
@@ -119,7 +119,7 @@ const Application: FC = () => {
               setPage(1);
             }}
           />
-          <span>{filterDisabled ? <Translation>No machine free applications are shown</Translation> : <Translation>Show no machine applications</Translation>}</span>
+          <span style={{ position:"relative", top: 6 }} >{filterDisabled ? <Translation>No machine free applications are shown</Translation> : <Translation>Show no machine applications</Translation>}</span>
         </div>
       </div>
       <div className={styles.cardContent}>

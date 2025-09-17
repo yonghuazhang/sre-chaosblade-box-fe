@@ -63,9 +63,9 @@
         height: 38px;
         line-height: 38px;
         border-radius: 50%;
-        background-color: #ddd;
+        background-color: rgba(0, 55, 113, 0.9);
         text-align: center;
-        color: #333;
+        color: #fff;
       }
     }
   

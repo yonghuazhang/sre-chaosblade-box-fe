@@ -10,11 +10,13 @@ const WorkspaceDetail = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    dispatch.pageHeader.setTitle(i18n.t('My space').toString());
+    // dispatch.pageHeader.setTitle(i18n.t('My space').toString());
+    dispatch.pageHeader.setTitle(i18n.t('Drill Management').toString());
     dispatch.pageHeader.setBreadCrumbItems(chaosDefaultBreadCrumb.concat([ // 修改面包屑
       {
         key: 'workspace_detail',
-        value: i18n.t('My space').toString(),
+        // value: i18n.t('My space').toString(),
+        value: "Drill Management",
         path: '',
       },
     ]));

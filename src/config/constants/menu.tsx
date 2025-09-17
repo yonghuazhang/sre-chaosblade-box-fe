@@ -11,7 +11,8 @@ const menuConfig = [
   },
   {
     key: '/chaos/workspace/owner',
-    label: i18n.t('My space'),
+    // label: i18n.t('My space'),
+    label: i18n.t('Drill Management'),
     to: `/chaos/workspace/owner?${commonUrlStr}`,
     activePathPatterns: [
       '/chaos/workspace/owner',
@@ -19,12 +20,13 @@ const menuConfig = [
   },
   {
     key: '/chaos/scenes',
-    label: i18n.t('Rehearsal scene'),
+    // label: i18n.t('Rehearsal scene'),
+    label: i18n.t('Drill scene'),
     to: `/chaos/scenes?${commonUrlStr}`,
   },
   {
     key: '/chaos/expertise/list',
-    label: i18n.t('Drill experience'),
+    label: i18n.t('Drill experience library'),
     to: `/chaos/expertise/list?${commonUrlStr}`,
     activePathPatterns: [ '/chaos/expertise/detail' ],
   },
@@ -46,18 +48,18 @@ const menuConfig = [
       '/chaos/agentmanage/alarm',
     ],
   },
-  {
-    key: '/chaos/dataAdmin',
-    label: i18n.t('Data Management'),
-    items: [
-      {
-        key: '/chaos/expertise/admin',
-        label: i18n.t('Expertise Management'),
-        to: `/chaos/expertise/admin?${commonUrlStr}`,
-        activePathPatterns: [ '/chaos/expertise/editor' ],
-      },
-    ],
-  },
+  // {
+  //   key: '/chaos/dataAdmin',
+  //   label: i18n.t('Data Management'),
+  //   items: [
+  //     {
+  //       key: '/chaos/expertise/admin',
+  //       label: i18n.t('Expertise Management'),
+  //       to: `/chaos/expertise/admin?${commonUrlStr}`,
+  //       activePathPatterns: [ '/chaos/expertise/editor' ],
+  //     },
+  //   ],
+  // },
 ];
 
 // 要匹配哪个二级导航

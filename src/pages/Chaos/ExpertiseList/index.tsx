@@ -50,11 +50,11 @@ const ExpertiseList: FC<IProps> = props => {
   useEffect(() => {
     if (!props.noFooter) {
       dispatch.pageHeader.setNameSpace(false);
-      dispatch.pageHeader.setTitle(<Translation>drill experience library</Translation>);
+      dispatch.pageHeader.setTitle(<Translation>Drill experience library</Translation>);
       dispatch.pageHeader.setBreadCrumbItems(chaosDefaultBreadCrumb.concat([ // 修改面包屑
         {
           key: 'experiments_list',
-          value: i18n.t('drill experience library'),
+          value: i18n.t('Drill experience library'),
           path: '/chaos/expertise/list',
         },
       ]));

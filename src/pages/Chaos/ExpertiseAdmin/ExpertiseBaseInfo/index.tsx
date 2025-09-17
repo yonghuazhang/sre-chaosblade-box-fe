@@ -102,9 +102,18 @@ export default function ExpertiseBaseInfo(props: ExpertiseBaseInfoProps) {
 
   const { data } = props;
 
+  const formItemLayout = {
+  labelCol: {
+    fixedSpan: 8,
+  },
+  wrapperCol: {
+    span: 14,
+  },
+};
+
   return (
-    <div className={styles.warp}>
-      <Form>
+    <div >
+      <Form {...formItemLayout} colon> 
         <Form.Item label={i18n.t('Experience name').toString()} required requiredTrigger="onBlur">
           <Input
             value={data && data.name || ''}

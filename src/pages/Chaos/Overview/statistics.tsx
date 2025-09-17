@@ -3,7 +3,7 @@ import Translation from 'components/Translation';
 import classnames from 'classnames';
 import i18n from '../../../i18n';
 import styles from './index.css';
-
+import { useToggle } from 'ahooks';
 import { Balloon, Icon, Loading } from '@alicloud/console-components';
 import { IUserAgent, IUserAgentBase, IUserExperimentInfo, IUserScene } from 'config/interfaces/Chaos/overview';
 
@@ -18,6 +18,7 @@ interface Props {
 const Statistics: React.FC<Props> = props => {
   const { skipUrl } = props;
   const dispatch = useDispatch();
+  const [ isExpand, { toggle }] = useToggle(true);
   const [ loadings, setLoadings ] = useState<string[]>([]);
   const [ userAgent, setUserAgent ] = useState<IUserAgent>({});
   const [ userScene, setUserScene ] = useState<IUserScene[]>([]);
@@ -125,10 +126,10 @@ const Statistics: React.FC<Props> = props => {
             <Tooltip trigger={<Icon type="warning" size="xs" className={styles.icon} />} align="r">
               <Translation>Exercise statistics under my space</Translation>
             </Tooltip></div>
-          <div className={styles.btn} data-type="link" onClick={() => changeExpands('experiment')}>{!expands.includes('experiment') ? <Translation>Put away</Translation> : <Translation>Expand</Translation>}</div>
+          <div className={styles.btn} data-type="link" onClick={() => toggle()}>{!isExpand ? <Translation>Put away</Translation> : <Translation>Expand</Translation>}</div>
         </div>
         <Loading style={{ display: 'block', width: '100%' }} visible={loadings.includes('experiment')}>
-          {!expands.includes('experiment') &&
+          {isExpand &&
             <div className={styles.statistic}>
               <div style={{ width: '120px' }} className={classnames(styles.sItem, styles.canClink)} onClick={() => {
                 skipUrl('/chaos/workspace/owner');

@@ -134,7 +134,7 @@ const ApplicationDetail: FC = () => {
                 <div className={styles.label}><Translation>Machine</Translation></div>
                 <div className={styles.value}>
                   {basic && basic.machine_count || '-'}
-                  <span className={styles.unit}>台</span>
+                  <span className={styles.unit}>Taiwan</span>
                 </div>
               </div>
               <div className={styles.item}>
