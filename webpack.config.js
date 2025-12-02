@@ -80,16 +80,21 @@ module.exports = options => {
     output: {
       path: path.resolve(__dirname, './build'),
       filename: '[name].bundle.js',
-      publicPath: '/',
-      devtoolModuleFilenameTemplate: info => path.relative(paths.appSrc, info.absoluteResourcePath).replace(/\\/g, '/')
+      publicPath: '/chaos/', // ✅ 修改为 /chaos/
+      // devtoolModuleFilenameTemplate: info => path.relative(paths.appSrc, info.absoluteResourcePath).replace(/\\/g, '/')
     },
     devServer: {
-      historyApiFallback: true,
+      historyApiFallback: {
+        // 移除 index，全量只按 rewrites 控制
+        rewrites: [
+          { from: /^\/chaos(?:\/.*)?$/, to: '/chaos/index.html' }
+        ]
+      },
       open: true,
+      // openPage: 'chaos/index', // 自动打开 /chaos/index
       hot: true,
       port: 8082,
       proxy: {
-         // http://10.160.145.175:30002/index?ns=default
         '/api': {
           target: 'http://10.160.145.175:30002',
           changeOrigin: true,
@@ -98,7 +103,6 @@ module.exports = options => {
           }
         }
       }
-     
     },
     resolve: {
       // 模块查找顺序:
