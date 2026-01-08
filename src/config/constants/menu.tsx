@@ -48,6 +48,11 @@ const menuConfig = [
       '/chaos/agentmanage/alarm',
     ],
   },
+  {
+    key: '/chaos/AI',
+    label: i18n.t('AI'),
+    to: `/chaos/AI`,
+  }
   // {
   //   key: '/chaos/dataAdmin',
   //   label: i18n.t('Data Management'),

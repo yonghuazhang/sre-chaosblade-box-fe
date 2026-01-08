@@ -18,7 +18,6 @@ import { useHistory } from 'dva';
 const { Breadcrumb, Header, Content } = Page;
 
 import MyHeader from '../MyHeader';
-import Position from '@alifd/next/types/overlay/position';
 
 const defaultOpenKeys = [
   '/chaos/chaos/dataAdmin', // 基础数据管理
@@ -120,8 +119,10 @@ export const Layout: FC = ({ children }: PropsWithChildren<any>) => {
     setOpenKeys(_openKeys);
   };
 
+
   // 面包屑
   const breadcrumb: ReactNode = useMemo(() => {
+    console.log('breadcrumbItems', breadcrumbItems);
     return (
       // @ts-ignore todo todo
       <Breadcrumb>

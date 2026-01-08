@@ -1,0 +1,1065 @@
+/* AI Helper Content Styles */
+
+/* Container */
+.aiHelperContainer {
+  padding: 20px;
+}
+
+/* Header */
+.pageHeader {
+  margin-bottom: 24px;
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.pageDescription {
+  margin: 8px 0 0 0;
+  color: #666;
+}
+
+/* Card Sections */
+.cardSection {
+  margin-bottom: 24px;
+}
+
+.cardContent {
+  padding: 16px;
+}
+
+/* Step Headers */
+.stepHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.stepHeaderWithActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.stepBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e6f7ff;
+  color: #1890ff;
+}
+
+.stepBadgeSuccess {
+  background-color: #f6ffed;
+  color: #52c41a;
+}
+
+.stepInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.stepTitle {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.stepSubtitle {
+  font-size: 12px;
+  color: #999;
+  font-weight: normal;
+}
+
+.divider {
+  height: 1px;
+  background-color: #e8e8e8;
+  margin-bottom: 16px;
+}
+
+/* Form Fields */
+.formField {
+  margin-bottom: 16px;
+}
+
+.fieldLabel {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.inputGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.flexInput {
+  flex: 1;
+}
+
+/* Service Details */
+.serviceDetails {
+  margin-top: 24px;
+  padding: 16px;
+  background-color: #fafafa;
+  border-radius: 4px;
+}
+
+.serviceDetailsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.serviceDetailsTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.serviceDetailsHeading {
+  margin: 0;
+  font-size: 14px;
+}
+
+.serviceDetailsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.detailLabel {
+  font-size: 12px;
+  color: #999;
+}
+
+.detailValue {
+  font-size: 14px;
+}
+
+.detailLink {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: #1890ff;
+  text-decoration: none;
+}
+
+.detailError {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: #ff4d4f;
+}
+
+.wikiMissing {
+  margin-top: 8px;
+}
+
+.wikiMissingMessage {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: #ff4d4f;
+  margin-bottom: 8px;
+}
+
+.wikiCreateBox {
+  padding: 12px;
+  background-color: #e6f7ff;
+  border: 1px solid #91d5ff;
+  border-radius: 4px;
+}
+
+.wikiCreateText {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  color: #0050b3;
+}
+
+.wikiCreateFooter {
+  margin: 8px 0 0 0;
+  font-size: 10px;
+  color: #1890ff;
+}
+
+/* Warning Box */
+.warningBox {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #fff2e8;
+  border: 1px solid #ffbb96;
+  border-radius: 4px;
+}
+
+.warningContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.warningText {
+  flex: 1;
+}
+
+.warningMessage {
+  margin: 0;
+  font-size: 14px;
+  color: #d46b08;
+}
+
+.warningLink {
+  font-weight: 600;
+  text-decoration: underline;
+  margin: 0 4px;
+  color: #d46b08;
+}
+
+.fullWidthButton {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.buttonHelpText {
+  margin: 8px 0 0 0;
+  font-size: 12px;
+  text-align: center;
+  color: #999;
+}
+
+/* History Section */
+.historySection {
+  margin-top: 24px;
+  padding: 12px;
+  background-color: #fafafa;
+  border-radius: 4px;
+}
+
+.historyHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.historyTitle {
+  margin: 0;
+  font-size: 14px;
+}
+
+.historySubtitle {
+  margin: 0;
+  font-size: 12px;
+  color: #999;
+}
+
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.historyItem {
+  padding: 6px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.historyItem:hover {
+  border-color: #40a9ff;
+  background-color: #e6f7ff;
+}
+
+.historyItemContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.historyItemLeft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.historyItemBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background-color: #f5f5f5;
+  color: #666;
+  font-size: 10px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.historyItemInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.historyItemTitle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.historyItemTaskId {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.historyItemMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 10px;
+  color: #999;
+}
+
+.historyItemTime {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.historyItemIcon {
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+}
+
+.expandButton {
+  padding-top: 6px;
+  border-top: 1px solid #e8e8e8;
+}
+
+/* Header Actions */
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.actionItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actionLabel {
+  font-size: 14px;
+}
+
+.actionLabelClickable {
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.creationLabelInput {
+  width: 256px;
+}
+
+/* Fault List */
+.faultListContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.faultSelectedInfo {
+  padding: 10px;
+  background-color: #e6f7ff;
+  border: 1px solid #91d5ff;
+  border-radius: 4px;
+}
+
+.faultSelectedText {
+  margin: 0;
+  font-size: 11px;
+  color: #0050b3;
+}
+
+.faultSelectedCount {
+  font-weight: 600;
+}
+
+.faultList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.faultItem {
+  position: relative;
+  padding: 6px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+  background-color: transparent;
+}
+
+.faultItem:hover {
+  border-color: #40a9ff;
+  background-color: #fafafa;
+}
+
+.faultItemSelected {
+  border-color: #1890ff;
+  background: linear-gradient(to right, #e6f7ff, transparent);
+}
+
+.faultItemContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.faultItemNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background-color: #f5f5f5;
+  color: #666;
+  font-size: 9px;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.faultItemInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.faultItemHeader {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 2px;
+}
+
+.faultItemType {
+  font-size: 11px;
+  font-weight: 600;
+  color: #000;
+}
+
+.faultItemDescription {
+  margin: 0;
+  font-size: 10px;
+  color: #666;
+  line-height: 1.4;
+}
+
+.faultItemCheckIcon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+/* Empty State */
+.emptyState {
+  text-align: center;
+  padding: 32px 0;
+  color: #999;
+}
+
+.emptyStateIcon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  opacity: 0.5;
+}
+
+.emptyStateText {
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* Template Grid */
+.templateHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.templateGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.templateButton {
+  height: auto;
+  padding: 12px 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.templateButtonHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.templateButtonTitle {
+  font-size: 14px;
+}
+
+.templateButtonDescription {
+  margin: 0;
+  font-size: 12px;
+  color: #999;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.templateFooter {
+  margin: 8px 0 0 0;
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+}
+
+/* Generate Button */
+.generateButtonContainer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.generateButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.generateButtonBadge {
+  margin-left: 8px;
+  padding: 2px 8px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+/* Confirmation Page */
+.confirmSection {
+  margin-bottom: 24px;
+}
+
+.confirmSectionTitle {
+  margin: 0 0 12px 0;
+}
+
+.confirmSectionTitleWithCount {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+}
+
+.confirmSectionCount {
+  font-size: 12px;
+  color: #999;
+  margin-left: 8px;
+}
+
+.confirmDetailBox {
+  padding: 16px;
+  background-color: #fafafa;
+  border-radius: 4px;
+}
+
+.confirmDetailRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.confirmDetailRow:last-child {
+  margin-bottom: 0;
+}
+
+.confirmDetailLabel {
+  color: #999;
+}
+
+.confirmButtons {
+  display: flex;
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.confirmButton {
+  flex: 1;
+}
+
+/* Dialog Content */
+.dialogContent {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.dialogDetailBox {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 16px;
+  background-color: #fafafa;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.dialogDetailItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialogDetailItem.fullWidth {
+  grid-column: span 2;
+}
+
+.dialogDetailLabel {
+  font-size: 12px;
+  color: #999;
+}
+
+.dialogDetailValue {
+  margin: 4px 0 0 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dialogDetailText {
+  margin: 4px 0 0 0;
+  font-size: 14px;
+}
+
+.dialogFaultList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dialogFaultItem {
+  padding: 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+}
+
+.dialogFaultContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.dialogFaultBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #e6f7ff;
+  color: #1890ff;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.dialogFaultInfo {
+  flex: 1;
+}
+
+.dialogFaultHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.dialogFaultType {
+  font-weight: 600;
+}
+
+.dialogFaultDescription {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Icon Wrapper */
+/* Icon and Text wrapper */
+.iconText {
+  display: inline-flex !important;
+  align-items: center !important;
+  /* justify-content: center !important; */
+  gap: 4px;
+  /* vertical-align: middle !important; */
+  /* line-height: 1 !important; */
+}
+
+.iconTextLarge {
+  display: inline-flex !important;
+  /* align-items: center !important; */
+  /* justify-content: center !important; */
+  gap: 8px;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+.iconWrapper {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Utility Classes */
+.m0 { margin: 0; }
+.mt8 { margin-top: 8px; }
+.mt12 { margin-top: 12px; }
+.mt16 { margin-top: 16px; }
+.mt24 { margin-top: 24px; }
+.mb8 { margin-bottom: 8px; }
+.mb12 { margin-bottom: 12px; }
+.mb16 { margin-bottom: 16px; }
+.mb24 { margin-bottom: 24px; }
+.mr4 { margin-right: 4px; }
+.mr6 { margin-right: 6px; }
+.mr8 { margin-right: 8px; }
+.gap4 { gap: 4px; }
+.gap8 { gap: 8px; }
+.gap12 { gap: 12px; }
+.gap16 { gap: 16px; }
+
+.gridSpan2 { grid-column: span 2; }
+
+.textSmall { font-size: 12px; }
+.textTiny { font-size: 10px; }
+.textMedium { font-size: 14px; }
+.textLarge { font-size: 16px; }
+
+.colorGray { color: #999; }
+.colorPrimary { color: #1890ff; }
+.colorSuccess { color: #52c41a; }
+.colorError { color: #ff4d4f; }
+
+.fontBold { font-weight: bold; }
+.fontSemibold { font-weight: 600; }
+
+.flexCenter { display: flex; align-items: center; }
+.flexBetween { display: flex; justify-content: space-between; }
+.flexColumn { display: flex; flex-direction: column; }
+
+.w100 { width: 100%; }
+.h32 { height: 32px; }
+.h28 { height: 28px; }
+
+/* Additional utility classes */
+.templateHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.templateGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.templateButton {
+  height: auto;
+  padding: 12px 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.templateButtonHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.templateButtonTitle {
+  font-size: 14px;
+}
+
+.templateButtonDescription {
+  margin: 0;
+  font-size: 12px;
+  color: #999;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.templateFooter {
+  margin: 8px 0 0 0;
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+}
+
+.generateButtonContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.generateButton {
+  min-width: 200px;
+}
+
+.generateBadge {
+  margin-left: 8px;
+}
+
+.flexEnd {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.buttonBadge {
+  margin-left: 8px;
+  padding: 2px 8px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.stepBadgeSuccess {
+  background-color: #f6ffed !important;
+  color: #52c41a !important;
+}
+
+.sectionTitle {
+  margin: 0 0 12px 0;
+}
+
+.sectionTitleSmall {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+}
+
+.serviceDetailRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.faultListColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.faultConfirmItem {
+  padding: 6px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+}
+
+.faultConfirmContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.faultConfirmNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #e6f7ff;
+  color: #1890ff;
+  font-size: 10px;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.faultConfirmInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.faultConfirmHeader {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 2px;
+}
+
+.faultConfirmType {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.faultConfirmDescription {
+  margin: 0;
+  font-size: 10px;
+  color: #666;
+  line-height: 1.4;
+}
+
+.actionButtons {
+  display: flex;
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.flex1 {
+  flex: 1;
+}
+
+.ml8 {
+  margin-left: 8px;
+}
+
+/* Dialog styles */
+.dialogWide {
+  width: 800px;
+}
+
+.dialogContent {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.dialogDetailBox {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 16px;
+  background-color: #fafafa;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.dialogDetailValue {
+  margin: 4px 0 0 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dialogDetailStatus {
+  margin: 4px 0 0 0;
+}
+
+.dialogDetailText {
+  margin: 4px 0 0 0;
+  font-size: 14px;
+}
+
+.dialogDetailGridSpan2 {
+  grid-column: span 2;
+}
+
+.dialogDetailGridAuto {
+  grid-column: auto;
+}
+
+.dialogFaultCount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.dialogFaultStatus {
+  font-size: 14px;
+  color: #999;
+}
+
+.dialogFaultList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dialogFaultItem {
+  padding: 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+}
+
+.dialogFaultItemContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.dialogFaultNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #e6f7ff;
+  color: #1890ff;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.dialogFaultItemHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.dialogFaultDescription {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Force Fusion Button content to be vertically centered */
+/* .container :global(.next-btn) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+} */
+
+/* .container :global(.next-btn .next-btn-helper) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+} */

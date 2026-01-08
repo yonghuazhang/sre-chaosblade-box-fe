@@ -63,6 +63,7 @@ const Arch: FC = () => {
       <Route exact path={`${path}/expertises`} component={ExpertiseList} />
       <Route exact path={`${path}/scenes`} component={SceneFunction} />
       <Route exact path={`${path}/overview`} component={Overview} />
+      <Route exact path={`${path}/ai`} component={lazy(() => import('./Ai'))} />
     </Switch>
   );
 };

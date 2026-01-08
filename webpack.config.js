@@ -90,10 +90,10 @@ module.exports = options => {
           { from: /^\/chaos(?:\/.*)?$/, to: '/chaos/index.html' }
         ]
       },
-      open: true,
+      open: ['/chaos'],
       // openPage: 'chaos/index', // 自动打开 /chaos/index
       hot: true,
-      port: 8082,
+      port: 8084,
       proxy: {
         '/api': {
           target: 'http://10.160.145.175:30002',
