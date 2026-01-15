@@ -2,7 +2,7 @@
  * 步骤2：故障列表组件
  * 显示和管理故障类型列表
  */
-import React from 'react';
+import React from "react";
 import {
   Button,
   Card,
@@ -11,15 +11,15 @@ import {
   Input,
   Switch,
   Balloon,
-} from '@alicloud/console-components';
+} from "@alicloud/console-components";
 import {
   ListChecks,
   CheckCircle2,
   ChevronsUpDown,
   Sparkles,
-} from 'lucide-react';
-import styles from '../index.css';
-import type { FaultType } from './types';
+} from "lucide-react";
+import styles from "../index.css";
+import type { FaultType } from "./types";
 
 interface FaultListProps {
   faultTypes: FaultType[];
@@ -60,14 +60,14 @@ const FaultList: React.FC<FaultListProps> = ({
               <div className={styles.stepSubtitle}>
                 {faultTypes.length > 0
                   ? `${faultTypes.length} fault type${
-                      faultTypes.length > 1 ? 's' : ''
+                      faultTypes.length > 1 ? "s" : ""
                     } added`
-                  : 'No faults added yet'}
+                  : "No faults added yet"}
               </div>
             </div>
           </div>
           <div className={styles.headerActions}>
-            <Balloon
+            {/* <Balloon
               trigger={
                 <div className={styles.actionItem}>
                   <span className={styles.actionLabel}>Creation Label</span>
@@ -84,17 +84,23 @@ const FaultList: React.FC<FaultListProps> = ({
               align="b"
             >
               Helps identify and filter drill tasks for better organization
-            </Balloon>
+            </Balloon> */}
 
             <Balloon
               trigger={
                 <div className={styles.actionItem}>
-                  <span className={styles.actionLabelClickable}>Manual Add</span>
-                  <Switch
+                  {/* <span className={styles.actionLabelClickable}>Manual Add</span> */}
+                  {/* <Switch
                     checked={showManualAdd}
                     onChange={onToggleManualAdd}
                     size="small"
-                  />
+                  /> */}
+                  <Button
+                    type="primary"
+                    onClick={() => onToggleManualAdd(!showManualAdd)}
+                  >
+                    Manual Add
+                  </Button>
                 </div>
               }
               closable={false}
@@ -112,8 +118,8 @@ const FaultList: React.FC<FaultListProps> = ({
                 <p className={styles.faultSelectedText}>
                   <span className={styles.faultSelectedCount}>
                     {selectedFaults.length}
-                  </span>{' '}
-                  fault{selectedFaults.length > 1 ? 's' : ''} selected
+                  </span>{" "}
+                  fault{selectedFaults.length > 1 ? "s" : ""} selected
                 </p>
               </div>
             )}
@@ -123,28 +129,30 @@ const FaultList: React.FC<FaultListProps> = ({
                 <div
                   key={fault.id}
                   className={`${styles.faultItem} ${
-                    fault.selected ? styles.faultItemSelected : ''
+                    fault.selected ? styles.faultItemSelected : ""
                   }`}
                   onClick={() => onToggleFault(fault.id)}
                   onMouseEnter={(e) => {
                     if (!fault.selected) {
-                      e.currentTarget.style.borderColor = '#40a9ff';
-                      e.currentTarget.style.backgroundColor = '#fafafa';
+                      e.currentTarget.style.borderColor = "#40a9ff";
+                      e.currentTarget.style.backgroundColor = "#fafafa";
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (!fault.selected) {
-                      e.currentTarget.style.borderColor = '#d9d9d9';
-                      e.currentTarget.style.backgroundColor = 'transparent';
+                      e.currentTarget.style.borderColor = "#d9d9d9";
+                      e.currentTarget.style.backgroundColor = "transparent";
                     }
                   }}
                 >
                   <div className={styles.faultItemContent}>
-                    <Checkbox
-                      checked={fault.selected}
-                      onChange={() => onToggleFault(fault.id)}
-                      style={{ marginTop: '2px' }}
-                    />
+                    <div onClick={(e) => e.stopPropagation()}>
+                      <Checkbox
+                        checked={fault.selected}
+                        onChange={() => onToggleFault(fault.id)}
+                        style={{ marginTop: "2px" }}
+                      />
+                    </div>
 
                     <div className={styles.faultItemNumber}>{index + 1}</div>
 
@@ -153,14 +161,16 @@ const FaultList: React.FC<FaultListProps> = ({
                         <span className={styles.faultItemType}>
                           {fault.type}
                         </span>
-                        {fault.id.startsWith('custom') ? (
+                        {fault.id.startsWith("custom") ? (
                           <Tag size="small" type="normal">
                             Custom
                           </Tag>
                         ) : (
                           <Tag size="small" color="purple">
                             <span className={styles.iconText}>
-                              <Sparkles style={{ width: '8px', height: '8px' }} />
+                              <Sparkles
+                                style={{ width: "8px", height: "8px" }}
+                              />
                               AI
                             </span>
                           </Tag>
@@ -175,7 +185,11 @@ const FaultList: React.FC<FaultListProps> = ({
                   {fault.selected && (
                     <div className={styles.faultItemCheckIcon}>
                       <CheckCircle2
-                        style={{ width: '14px', height: '14px', color: '#1890ff' }}
+                        style={{
+                          width: "14px",
+                          height: "14px",
+                          color: "#1890ff",
+                        }}
                       />
                     </div>
                   )}
@@ -191,7 +205,7 @@ const FaultList: React.FC<FaultListProps> = ({
                   className={`${styles.w100} ${styles.h28}`}
                 >
                   <span className={styles.iconText}>
-                    <ChevronsUpDown style={{ width: '12px', height: '12px' }} />
+                    <ChevronsUpDown style={{ width: "12px", height: "12px" }} />
                     <span className={styles.textTiny}>
                       {expandAllFaults
                         ? `Show Less (${faultTypes.length - 10} hidden)`
@@ -208,8 +222,8 @@ const FaultList: React.FC<FaultListProps> = ({
             <p>No faults added yet</p>
             <p className={styles.emptyStateText}>
               {showManualAdd
-                ? 'Use the form below to add custom faults'
-                : 'Run code analysis or enable manual add to add faults'}
+                ? "Use the form below to add custom faults"
+                : "Run code analysis or enable manual add to add faults"}
             </p>
           </div>
         )}
