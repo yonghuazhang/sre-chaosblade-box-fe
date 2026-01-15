@@ -1,9 +1,9 @@
-import request from './request/request';
-import { CommonReq } from 'config/interfaces';
-import { Message } from '@alicloud/console-components';
-import { getActiveNamespace } from 'utils/libs/sre-utils';
-import { getLanguage } from 'utils/util';
-import { getRequirePrefix } from 'utils/util';
+import request from "./request/request";
+import { CommonReq } from "config/interfaces";
+import { Message } from "@alicloud/console-components";
+import { getActiveNamespace } from "utils/libs/sre-utils";
+import { getLanguage } from "utils/util";
+import { getRequirePrefix } from "utils/util";
 
 interface OptionParams {
   apiType?: string;
@@ -16,36 +16,38 @@ const prefix = getRequirePrefix();
 function createServiceChaos(
   action?: string,
   {
-    apiType = 'open',
+    apiType = "open",
     ignoreError = false,
     description = undefined,
     useCors = false,
-  }: OptionParams = {},
+  }: OptionParams = {}
 ) {
   if (!action) {
-    return () => request({
-      url: `${prefix}/${action}`,
-      method: 'post',
-      data: {},
-      apiType, // one-console 对应的接口类型
-      useCors, // 是否使用 fecs 提供的跨域接口
-      ignoreError, // 是否忽略 api 异常
-      description, // 当前请求的描述
-    });
+    return () =>
+      request({
+        url: `${prefix}/${action}`,
+        method: "post",
+        data: {},
+        apiType, // one-console 对应的接口类型
+        useCors, // 是否使用 fecs 提供的跨域接口
+        ignoreError, // 是否忽略 api 异常
+        description, // 当前请求的描述
+      });
   }
   return (params: CommonReq = {}) => {
     const namespace = getActiveNamespace();
     const args = {
-      ...params, namespace,
-      Lang: getLanguage() === 'zh' ? 'zh' : 'en',
+      ...params,
+      namespace,
+      Lang: getLanguage() === "zh" ? "zh" : "en",
       Namespace: namespace,
     };
 
-    console.log('request args:', args);
+    console.log("request args:", args);
 
     return request({
       url: `${prefix}/${action}`,
-      method: 'post',
+      method: "post",
       data: args,
       apiType,
       useCors,
