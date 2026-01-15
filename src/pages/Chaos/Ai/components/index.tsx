@@ -7,7 +7,7 @@
  * - ServiceDetails: 服务详情展示
  * - DrillHistory: 创建历史记录
  * - FaultList: 步骤2 - 故障列表
- * - CustomFaultForm: 自定义故障表单
+ * - CustomFaultDrawer: 自定义故障抽屉
  * - ConfirmationView: 步骤3 - 确认页面
  * - TaskDetailDialog: 任务详情弹窗
  */
@@ -21,7 +21,7 @@ import ServiceSelector from './ServiceSelector';
 import ServiceDetails from './ServiceDetails';
 import DrillHistory from './DrillHistory';
 import FaultList from './FaultList';
-import CustomFaultForm from './CustomFaultForm';
+import CustomFaultDrawer from './CustomFaultDrawer';
 import ConfirmationView from './ConfirmationView';
 import TaskDetailDialog from './TaskDetailDialog';
 
@@ -42,7 +42,8 @@ const AIHelperContent: React.FC<any> = () => {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [faultTypes, setFaultTypes] = useState<FaultType[]>([]);
   const [customFaultInput, setCustomFaultInput] = useState('');
-  const [showManualAdd, setShowManualAdd] = useState(false);
+  const [customFaultName, setCustomFaultName] = useState('');
+  const [drawerVisible, setDrawerVisible] = useState(false);
   const [expandAllFaults, setExpandAllFaults] = useState(false);
   const [drillHistory, setDrillHistory] = useState<DrillTask[]>([]);
   const [selectedTask, setSelectedTask] = useState<DrillTask | null>(null);
@@ -326,7 +327,12 @@ const AIHelperContent: React.FC<any> = () => {
       )
     );
   };
-
+  /**
+   * 切换展开所有故障
+   */
+  const handleToggleExpandAll = () => {
+    setExpandAllFaults((prev) => !prev);
+  };
   /**
    * 添加自定义故障类型
    */
@@ -335,13 +341,15 @@ const AIHelperContent: React.FC<any> = () => {
 
     const newFault: FaultType = {
       id: `custom-${Date.now()}`,
-      type: 'Custom Fault',
+      type: customFaultName.trim() || 'Custom Fault',
       description: customFaultInput,
       selected: true,
     };
 
     setFaultTypes((prev) => [...prev, newFault]);
     setCustomFaultInput('');
+    setCustomFaultName('');
+    setDrawerVisible(false);
   };
 
   /**
@@ -381,7 +389,7 @@ const AIHelperContent: React.FC<any> = () => {
     setStep('select');
     setFaultTypes([]);
     setCustomFaultInput('');
-    setShowManualAdd(false);
+    setDrawerVisible(false);
     setExpandAllFaults(false);
     setCreationLabel('');
   };
@@ -454,26 +462,26 @@ const AIHelperContent: React.FC<any> = () => {
           faultTypes={faultTypes}
           expandAllFaults={expandAllFaults}
           creationLabel={creationLabel}
-          showManualAdd={showManualAdd}
+          showManualAdd={drawerVisible}
           onToggleFault={handleToggleFault}
-          onToggleExpandAll={() => setExpandAllFaults(!expandAllFaults)}
+          onToggleExpandAll={handleToggleExpandAll}
           onCreationLabelChange={setCreationLabel}
-          onToggleManualAdd={setShowManualAdd}
+          onToggleManualAdd={setDrawerVisible}
         />
       )}
 
-      {/* 自定义故障类型表单 */}
-      {serviceInfo && showManualAdd && step !== 'confirm' && (
-        <CustomFaultForm
-          customFaultInput={customFaultInput}
-          expandAllFaults={expandAllFaults}
-          faultTemplates={faultTemplates}
-          onCustomFaultInputChange={setCustomFaultInput}
-          onToggleExpandAll={setExpandAllFaults}
-          onAddCustomFault={handleAddCustomFault}
-          onTemplateSelect={setCustomFaultInput}
-        />
-      )}
+      {/* 自定义故障抽屉 */}
+      <CustomFaultDrawer
+        visible={drawerVisible && step !== 'confirm'}
+        customFaultInput={customFaultInput}
+        customFaultName={customFaultName}
+        faultTemplates={faultTemplates}
+        onClose={() => setDrawerVisible(false)}
+        onCustomFaultInputChange={setCustomFaultInput}
+        onCustomFaultNameChange={setCustomFaultName}
+        onAddCustomFault={handleAddCustomFault}
+        onTemplateSelect={setCustomFaultInput}
+      />
 
       {/* 生成钻取按钮 */}
       {serviceInfo && step !== 'confirm' && selectedFaults.length > 0 && (

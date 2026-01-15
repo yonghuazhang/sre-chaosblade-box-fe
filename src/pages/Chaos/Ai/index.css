@@ -1051,6 +1051,52 @@
   color: #666;
 }
 
+/* Drawer Styles */
+.container :global(.next-drawer-body) {
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+
+.drawerContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.drawerSection {
+  margin-bottom: 24px;
+}
+
+.drawerTemplateGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.drawerDescription {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.drawerFooter {
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid #e8e8e8;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mr8 {
+  margin-right: 8px;
+}
+
+.my16 {
+  margin: 16px 0;
+}
+
 /* Force Fusion Button content to be vertically centered */
 /* .container :global(.next-btn) {
   display: inline-flex !important;
