@@ -21,6 +21,7 @@ interface ServiceDetailsProps {
   wikiRepoInput: string;
   isCreatingWiki: boolean;
   isAnalyzing: boolean;
+  isRefreshing: boolean;
   onWikiRepoInputChange: (value: string) => void;
   onCreateWiki: () => void;
   onRefreshServiceInfo: () => void;
@@ -32,6 +33,7 @@ const ServiceDetails: React.FC<ServiceDetailsProps> = ({
   wikiRepoInput,
   isCreatingWiki,
   isAnalyzing,
+  isRefreshing,
   onWikiRepoInputChange,
   onCreateWiki,
   onRefreshServiceInfo,
@@ -46,9 +48,21 @@ const ServiceDetails: React.FC<ServiceDetailsProps> = ({
           />
           <h3 className={styles.serviceDetailsHeading}>Service Details</h3>
         </div>
-        <Button text onClick={onRefreshServiceInfo} className={styles.h32}>
+        <Button 
+          text 
+          onClick={onRefreshServiceInfo} 
+          className={styles.h32}
+          loading={isRefreshing}
+          disabled={isRefreshing}
+        >
           <span className={styles.iconText}>
-            <RefreshCw style={{ width: '16px', height: '16px' }} />
+            <RefreshCw 
+              style={{ 
+                width: '16px', 
+                height: '16px',
+                animation: isRefreshing ? 'spin 1s linear infinite' : 'none'
+              }} 
+            />
           </span>
         </Button>
       </div>

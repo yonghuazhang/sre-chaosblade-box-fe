@@ -51,6 +51,7 @@ const AIHelperContent: React.FC<any> = () => {
   const [expandHistory, setExpandHistory] = useState(false);
   const [wikiRepoInput, setWikiRepoInput] = useState('');
   const [isCreatingWiki, setIsCreatingWiki] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   // ============= 常量数据 =============
   // 服务列表
@@ -232,8 +233,14 @@ const AIHelperContent: React.FC<any> = () => {
   /**
    * 刷新服务信息
    */
-  const handleRefreshServiceInfo = () => {
-    handleLoadServiceInfo();
+  const handleRefreshServiceInfo = async () => {
+    setIsRefreshing(true);
+    try {
+      await new Promise(resolve => setTimeout(resolve, 800)); // 模拟API延迟
+      handleLoadServiceInfo();
+    } finally {
+      setIsRefreshing(false);
+    }
   };
 
   /**
@@ -421,6 +428,7 @@ const AIHelperContent: React.FC<any> = () => {
               wikiRepoInput={wikiRepoInput}
               isCreatingWiki={isCreatingWiki}
               isAnalyzing={isAnalyzing}
+              isRefreshing={isRefreshing}
               onWikiRepoInputChange={setWikiRepoInput}
               onCreateWiki={handleCreateWiki}
               onRefreshServiceInfo={handleRefreshServiceInfo}
