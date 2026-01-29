@@ -59,6 +59,8 @@ const AIHelperContent: React.FC<any> = () => {
   const [showTaskDetail, setShowTaskDetail] = useState(false);
   const [creationLabel, setCreationLabel] = useState("");
 
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+
   const {
     run: fetchApplicationDetail,
     data: applicationDetail,
@@ -122,6 +124,7 @@ const AIHelperContent: React.FC<any> = () => {
     console.log("Submitting code analysis for:", e);
 
     submitCodeAnalysis(e).then((res) => {
+      setIsAnalyzing(true);
       //! todo 提交后开始轮询查询结果 error
       queryCodeAnalysis({
         taskId: res.taskId,
@@ -137,10 +140,18 @@ const AIHelperContent: React.FC<any> = () => {
 
   useEffect(() => {
     // 监听查询结果变化
-    if (codeAnalysisQueryData) {
-      if (codeAnalysisQueryData?.status === "completed") {
-        // 分析完成，停止轮询
 
+    if (codeAnalysisQueryError) {
+      setIsAnalyzing(false);
+    }
+
+    if (codeAnalysisQueryData) {
+      if (
+        codeAnalysisQueryData?.status === "completed" ||
+        codeAnalysisQueryData?.status === "failed"
+      ) {
+        // 分析完成，停止轮询
+        setIsAnalyzing(false);
         cancelQueryCodeAnalysis();
         // 将 analysisResult 转换并融合到故障类型数组
         const analyzedFaults: FaultType[] = (
@@ -156,10 +167,19 @@ const AIHelperContent: React.FC<any> = () => {
           selected: false,
           actionCode: item.actionCode,
         }));
-        setFaultTypes((prev) => [...prev, ...analyzedFaults]);
+
+        setFaultTypes((prev) => {
+          const merged = [...prev, ...analyzedFaults];
+          // 按 name 字段去重
+          const unique = merged.filter(
+            (item, index, self) =>
+              index === self.findIndex((t) => t.name === item.name),
+          );
+          return unique;
+        });
       }
     }
-  }, [codeAnalysisQueryData]);
+  }, [codeAnalysisQueryData, codeAnalysisQueryError]);
 
   const {
     run: listFaultTemplates,
@@ -204,9 +224,18 @@ const AIHelperContent: React.FC<any> = () => {
       name: customFaultName.trim() || "Custom Fault",
       description: customFaultInput,
       selected: true,
+      isManual: true,
     };
 
-    setFaultTypes((prev) => [...prev, newFault]);
+    setFaultTypes((prev) => {
+      const merged = [...prev, newFault];
+      // 按 name 字段去重
+      const unique = merged.filter(
+        (item, index, self) =>
+          index === self.findIndex((t) => t.name === item.name),
+      );
+      return unique;
+    });
     setCustomFaultInput("");
     setCustomFaultName("");
     setDrawerVisible(false);
@@ -214,21 +243,31 @@ const AIHelperContent: React.FC<any> = () => {
   /**
    * 确认并创建钻取任务
    */
-  const handleConfirmDrill = () => {
+  const handleConfirmDrill = (input: string) => {
     const selectedFaults = faultTypes.filter((f) => f.selected);
     runCreateBatchExperimentsTask({
       namespace,
       app_name: applicationDetail?.app_name || "",
       k8sNamespace: serviceInfoEffect?.k8sNamespaces?.[0] || "",
       totalCount: selectedFaults.length,
-      tags: chaosContext?.userName,
+      tags: input,
       appId: applicationDetail?.appId,
-      faultRecommendations: selectedFaults.map((fault) => ({
-        name: fault.name,
-        description: fault.description,
-        action_code: fault.action_code,
-        parameters: fault.parameters,
-      })),
+      faultRecommendations: selectedFaults
+        ?.filter((fault) => !fault.isManual)
+        ?.map((fault) => ({
+          name: fault.name,
+          description: fault.description,
+          action_code: fault.action_code,
+          parameters: fault.parameters,
+        })),
+      manualRecommendations: selectedFaults
+        .filter((fault) => fault.isManual)
+        .map((fault) => ({
+          name: fault.name,
+          description: fault.description,
+          action_code: fault.action_code,
+          parameters: fault.parameters,
+        })),
     }).finally(() => {
       // 创建完成后刷新历史列表
       refreshBatchExperimentsTask();
@@ -277,7 +316,7 @@ const AIHelperContent: React.FC<any> = () => {
               <ServiceDetails
                 serviceInfo={serviceInfoEffect}
                 // isCreatingWiki={isCreatingWiki}
-                isAnalyzing={isQueryingCodeAnalysis}
+                isAnalyzing={isAnalyzing}
                 isRefreshing={isLoadingApplicationDetail}
                 // onCreateWiki={handleCreateWiki}
                 onRefreshServiceInfo={refreshApplicationDetail}
@@ -301,6 +340,8 @@ const AIHelperContent: React.FC<any> = () => {
       {/* 步骤2：计划故障列表 */}
       {serviceInfoEffect && step !== "confirm" && (
         <FaultList
+          codeAnalysisQueryData={codeAnalysisQueryData}
+          isAnalyzing={isAnalyzing}
           faultTypes={faultTypes}
           expandAllFaults={expandAllFaults}
           creationLabel={creationLabel}

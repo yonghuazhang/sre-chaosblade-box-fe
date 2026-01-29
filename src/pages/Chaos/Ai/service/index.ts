@@ -486,9 +486,10 @@ interface CreateBatchExperimentsTaskParams {
   app_name: string;
   k8sNamespace: string;
   appId: number | string;
-  tags:string;
+  tags: string;
   totalCount: number;
   faultRecommendations: any[];
+  manualRecommendations: any[];
 }
 export async function createBatchExperimentsTask(
   data: CreateBatchExperimentsTaskParams,
@@ -546,7 +547,6 @@ export async function queryBatchExperimentsTask(
   //   totalCount: 2,
   // };
 
-  
   return await request(`${prefix}/mcp/QueryBatchExperimentsTask`, {
     method: "POST",
     data,

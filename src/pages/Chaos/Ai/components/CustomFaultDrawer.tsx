@@ -39,6 +39,13 @@ const CustomFaultDrawer: React.FC<CustomFaultDrawerProps> = ({
     // 添加成功后由父组件处理清空输入和关闭drawer
   };
 
+  // 检查是否包含模板字符 { }
+  const hasTemplateChars = (text: string) => {
+    return /\{.*\}/.test(text);
+  };
+
+  const isTemplateIncomplete = hasTemplateChars(customFaultInput);
+
   
 
   return (
@@ -110,13 +117,23 @@ const CustomFaultDrawer: React.FC<CustomFaultDrawerProps> = ({
             onChange={onCustomFaultInputChange}
             rows={6}
             style={{ width: "100%" }}
+            state={isTemplateIncomplete ? "error" : undefined}
           />
-          <p
-            className={`${styles.textSmall} ${styles.colorGray} ${styles.mt8}`}
-          >
-            Tip: Placeholders in templates (like {"{"} service_name {"}"}, {"{"}
-            percentage {"}"}) can be edited directly
-          </p>
+          {isTemplateIncomplete ? (
+            <p
+              className={`${styles.textSmall} ${styles.mt8}`}
+              style={{ color: '#ff4d4f' }}
+            >
+              Error: Please replace all template placeholders (e.g., {"{"}service_name{"}"}, {"{"}percentage{"}"}) with actual values
+            </p>
+          ) : (
+            <p
+              className={`${styles.textSmall} ${styles.colorGray} ${styles.mt8}`}
+            >
+              Tip: Placeholders in templates (like {"{"} service_name {"}"}, {"{"}
+              percentage {"}"}) can be edited directly
+            </p>
+          )}
         </div>
 
         <div className={styles.drawerFooter}>
@@ -126,7 +143,7 @@ const CustomFaultDrawer: React.FC<CustomFaultDrawerProps> = ({
           <Button
             type="primary"
             onClick={handleAddFault}
-            disabled={!customFaultInput.trim()}
+            disabled={!customFaultInput.trim() || !customFaultName.trim() || isTemplateIncomplete}
           >
             <span className={styles.iconText}>
               <Plus style={{ width: "16px", height: "16px" }} />

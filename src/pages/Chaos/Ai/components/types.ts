@@ -2,6 +2,7 @@
  * AI Helper 组件的类型定义
  */
 
+
 export interface ServiceInfo {
   name: string;
   namespace: string;
@@ -19,6 +20,7 @@ export interface FaultType {
   action_code?: string;
   parameters?: Record<string, any>;
   tags?: string[];
+  isManual?: boolean;
 }
 
 export interface DrillTask {

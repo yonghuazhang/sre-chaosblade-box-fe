@@ -32,9 +32,12 @@ interface FaultListProps {
   onCreationLabelChange: (value: string) => void;
   onToggleManualAdd: (checked: boolean) => void;
   error?: Error | null;
+  codeAnalysisQueryData?: any;
+  isAnalyzing: boolean;
 }
 
 const FaultList: React.FC<FaultListProps> = ({
+  isAnalyzing,
   faultTypes,
   expandAllFaults,
   creationLabel,
@@ -43,7 +46,8 @@ const FaultList: React.FC<FaultListProps> = ({
   onToggleExpandAll,
   onCreationLabelChange,
   onToggleManualAdd,
-  error
+  error,
+  codeAnalysisQueryData
 }) => {
   const selectedFaults = faultTypes.filter((f) => f.selected);
   const displayedFaults =
@@ -85,7 +89,38 @@ const FaultList: React.FC<FaultListProps> = ({
           <div className={`${styles.flexCenter} ${styles.gap8}`}>
             <div className={styles.stepBadge}>2</div>
             <div className={styles.stepInfo}>
-              <div className={styles.stepTitle}>Planned Fault List</div>
+              <div className={styles.stepTitle}>
+                Planned Fault List
+                {/* 状态Tag */}
+                {(() => {
+                  const status = codeAnalysisQueryData?.status;
+                  if (!status) return null;
+                  let color: 'green' | 'red' | 'blue' = 'blue';
+                  if (status === 'completed') color = 'green';
+                  else if (status.includes('failed')) color = 'red';
+                  else color = 'blue';
+                  
+                  const statusMap: Record<string, string> = {
+                    pending: 'Pending',
+                    analyzing: 'Analyzing',
+                    analysis_failed: 'Analysis Failed',
+                    analysis_ok: 'Analysis OK',
+                    recommending: 'Recommending',
+                    recommendation_failed: 'Recommendation Failed',
+                    recommendation_ok: 'Recommendation OK',
+                    completed: 'Completed',
+                  };
+                  return (
+                    <Tag
+                      size="small"
+                      color={color}
+                      style={{ marginLeft: 8 }}
+                    >
+                      {statusMap[status] || status}
+                    </Tag>
+                  );
+                })()}
+              </div>
               <div className={styles.stepSubtitle}>
                 {faultTypes.length > 0
                   ? `${faultTypes.length} fault type${
@@ -118,12 +153,6 @@ const FaultList: React.FC<FaultListProps> = ({
             <Balloon
               trigger={
                 <div className={styles.actionItem}>
-                  {/* <span className={styles.actionLabelClickable}>Manual Add</span> */}
-                  {/* <Switch
-                    checked={showManualAdd}
-                    onChange={onToggleManualAdd}
-                    size="small"
-                  /> */}
                   <Button
                     type="primary"
                     onClick={() => onToggleManualAdd(!showManualAdd)}
