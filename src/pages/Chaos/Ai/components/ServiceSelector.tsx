@@ -2,24 +2,46 @@
  * 步骤1：服务选择组件
  * 负责服务的选择和基本信息的加载
  */
-import React from 'react';
-import { Button, Select, Card } from '@alicloud/console-components';
-import { Search } from 'lucide-react';
-import styles from '../index.css';
+import React, { useEffect } from "react";
+import { Button, Select, Card } from "@alicloud/console-components";
+import { Search } from "lucide-react";
+import { useDebounceFn } from "ahooks";
+import styles from "../index.css";
+// 导入钩子
+import { useGetApplications } from "../service";
+import { useSelector } from "utils/libs/sre-utils-dva/hooks";
+import { getActiveNamespace } from 'utils/libs/sre-utils';
 
 interface ServiceSelectorProps {
-  serviceInput: string;
-  onServiceInputChange: (value: string) => void;
   onLoadServiceInfo: () => void;
-  services: Array<{ label: string; value: string }>;
 }
 
 const ServiceSelector: React.FC<ServiceSelectorProps> = ({
-  serviceInput,
-  onServiceInputChange,
   onLoadServiceInfo,
-  services,
 }) => {
+  const chaosContext = useSelector(({ loginUser }) => loginUser);
+  const namespace = getActiveNamespace();
+
+  const [serviceInput , setServiceInput] = React.useState<string>("");
+
+  const { run: fetchApplications, data } = useGetApplications();
+  useEffect(() => {
+    fetchApplications({ namespace, key: "", userId: chaosContext.userId });
+  }, []);
+
+  const { run: debouncedInput } = useDebounceFn(
+    (value: string) => {
+      fetchApplications({ namespace, key: value, userId: chaosContext.userId });
+    },
+    { wait: 500 }
+  );
+
+  const servicesR = data?.data?.map((app) => ({
+    label: app.app_name,
+    // value: app.app_id,
+    value: app.app_name,
+  }));
+
   return (
     <Card free className={styles.cardSection} contentHeight="auto">
       <div className={styles.cardContent}>
@@ -40,18 +62,21 @@ const ServiceSelector: React.FC<ServiceSelectorProps> = ({
               className={styles.flexInput}
               showSearch
               placeholder="Select or enter service name..."
-              value={serviceInput}
-              onChange={onServiceInputChange}
-              dataSource={services}
+              onInput={(e)=>{
+                debouncedInput(e.target.value);
+              }}
+              onChange={setServiceInput}
+              // dataSource={services}
+              dataSource={servicesR}
               hasClear
             />
             <Button
               type="primary"
-              onClick={onLoadServiceInfo}
+              onClick={() => onLoadServiceInfo(serviceInput)}
               disabled={!serviceInput}
             >
               <span className={styles.iconText}>
-                <Search style={{ width: '16px', height: '16px' }} />
+                <Search style={{ width: "16px", height: "16px" }} />
                 Query
               </span>
             </Button>

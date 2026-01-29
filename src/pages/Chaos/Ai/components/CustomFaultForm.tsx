@@ -72,17 +72,17 @@ const CustomFaultForm: React.FC<CustomFaultFormProps> = ({
                 <div key={template.id}>
                   <Button
                     text
-                    onClick={() => onTemplateSelect(template.template)}
+                    onClick={() => onTemplateSelect(template.templateDefinition)}
                     className={styles.templateButton}
                   >
                     <div className={styles.templateButtonHeader}>
                       <FileText style={{ width: '16px', height: '16px' }} />
                       <span className={styles.templateButtonTitle}>
-                        {template.name}
+                        {template.templateName}
                       </span>
                     </div>
                     <p className={styles.templateButtonDescription}>
-                      {template.template}
+                      {template.templateDefinition}
                     </p>
                   </Button>
                 </div>

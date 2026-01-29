@@ -20,7 +20,8 @@ const checkRequestCode = (response: any, resCode: string, resMessage?: string) =
       // 接口请求失败
       case systemError.code : Message.error(systemError.message);
         break;
-      default : Message.error(resMessage || i18n.t('Request failed'));
+      // default : Message.error(resMessage || i18n.t('Request failed'));
+      default: console.log('Request failed:', resMessage || i18n.t('Request failed'));
     }
   }
 };
@@ -59,6 +60,8 @@ const handleRefresh = (response: any) => {
 const CommonRes = (response: any) => {
   let apiResponseData = response.data || {};
   const ignoreError = response.config?.ignoreError;
+
+
   // 多api不处理
   if (apiResponseData.withFailedRequest === true) return apiResponseData;
 
@@ -97,18 +100,18 @@ const CommonRes = (response: any) => {
     return apiResponseData;
   }
   handleRefresh(apiResponseData);
-  if (!ignoreError) {
-    const errMes = `${ERROR_CODE[apiResponseData.code] || i18n.t('Request failed')}`;
-    Message.error(errMes);
-    throw new Error(errMes);
-  }
+  // if (!ignoreError) {
+  //   const errMes = `${ERROR_CODE[apiResponseData.code] || i18n.t('Request failed')}`;
+  //   Message.error(errMes);
+  //   throw new Error(errMes);
+  // }
   return apiResponseData;
 };
 
 function consoleResponseInterceptor(response: any) {
   const res = CommonRes(response);
   // 由于msha-GetUserProductInfo接口，succes首字母小写，做兼容处理。
-  if (res.success) {
+  if (res.success || res.Code === '200') {
     return res;
   }
 

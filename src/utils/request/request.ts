@@ -13,15 +13,17 @@ import { axios } from '@alicloud/widget-request';
  * -------------------------------------------------------------------------
  */
 // Interceptors for request
-axios.interceptors.request.use(consoleRequestInterceptor);
-axios.interceptors.request.use(function(config) {
-  config.headers['Content-Type'] = 'application/json;charset=UTF-8';
-  return config;
-});
+// axios.interceptors.request.use(consoleRequestInterceptor);
+// axios.interceptors.request.use(function(config) {
+//   config.headers['Content-Type'] = 'application/json;charset=UTF-8';
+//   return config;
+// });
 
 // Interceptors for response
 axios.interceptors.response.use(csrfTokenErrorInterceptor);
+
 // widgetRequest.interceptors.response.use(consoleRiskInterceptor);
+
 axios.interceptors.response.use(consoleResponseInterceptor);
 
 // Export the request instance

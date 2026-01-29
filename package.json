@@ -59,6 +59,7 @@
     "@types/fbemitter": "^2.0.32",
     "@types/node": "^24.2.1",
     "ahooks": "^3.9.3",
+    "axios": "^1.13.3",
     "bizcharts": "^3.5.7",
     "bx-tooltip": "^0.1.6",
     "byte-guide": "^1.0.6",

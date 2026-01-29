@@ -3,9 +3,8 @@ import { useDispatch } from 'utils/libs/sre-utils-dva';
 import { useHistory } from 'dva';
 import i18n from '../../../i18n';
 import { CHAOS_DEFAULT_BREADCRUMB_ITEM as chaosDefaultBreadCrumb } from 'config/constants/Chaos/chaos';
-// import AIHelperContent from "./AIHelperContent"
-import AIHelperContent from "./AIhelperConent_Fusion";
-// import AIHelperContent from "./components"
+// import AIHelperContent from "./AIhelperConent_Fusion";
+import AIHelperContent from "./components"
 import { getActiveNamespace } from 'utils/libs/sre-utils';
 
 

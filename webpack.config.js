@@ -96,7 +96,8 @@ module.exports = options => {
       port: 8084,
       proxy: {
         '/api': {
-          target: 'http://10.160.145.175:30002',
+          // target: 'http://10.160.145.175:30002',
+          target:"http://localhost:7001",
           changeOrigin: true,
           pathRewrite: {
             '^/api': ''

@@ -27,3 +27,23 @@ export interface DrillTask {
     status?: "success" | "failed";
   }>;
 }
+
+export interface ExecutionResult {
+  experimentId?: string;
+  message: string;
+  name: string;
+  status: string;
+}
+
+export interface DrillHistoryItem {
+  app_name: string;
+  createdAt: number;
+  executionResults: ExecutionResult[];
+  namespace: string;
+  status: string;
+  successCount: number;
+  taskId: string;
+  taskName: string;
+  totalCount: number;
+}
+

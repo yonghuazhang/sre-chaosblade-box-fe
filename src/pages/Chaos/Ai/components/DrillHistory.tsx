@@ -2,25 +2,25 @@
  * 钻取历史记录组件
  * 显示服务的历史钻取任务
  */
-import React from 'react';
-import { Button, Tag } from '@alicloud/console-components';
-import { History, Clock, ExternalLink, ChevronsUpDown } from 'lucide-react';
-import styles from '../index.css';
-import type { DrillTask } from './types';
+import React from "react";
+import { Button, Tag } from "@alicloud/console-components";
+import { History, Clock, ExternalLink, ChevronsUpDown, RefreshCw } from "lucide-react";
+import styles from "../index.css";
 
 interface DrillHistoryProps {
-  drillHistory: DrillTask[];
-  expandHistory: boolean;
-  onToggleExpand: () => void;
-  onTaskClick: (task: DrillTask) => void;
+  drillHistory: any[];
+  onTaskClick: (any: any) => void;
+  isRefreshing: boolean;
+  onRefresh: () => void;
 }
 
 const DrillHistory: React.FC<DrillHistoryProps> = ({
   drillHistory,
-  expandHistory,
-  onToggleExpand,
   onTaskClick,
+  isRefreshing,
+  onRefresh
 }) => {
+  const [expandHistory, onToggleExpand] = React.useState<boolean>(false);
   if (drillHistory.length === 0) {
     return null;
   }
@@ -34,52 +34,62 @@ const DrillHistory: React.FC<DrillHistoryProps> = ({
   return (
     <div className={styles.historySection}>
       <div className={styles.historyHeader}>
-        <History style={{ width: '16px', height: '16px', color: '#666' }} />
-        <div>
+        <History style={{ width: "16px", height: "16px", color: "#666" }} />
+        <div style={{ flex: 1 }}>
           <h3 className={styles.historyTitle}>Creation History</h3>
           <p className={styles.historySubtitle}>
-            {drillHistory.length} task{drillHistory.length > 1 ? 's' : ''} found
+            {drillHistory.length} task{drillHistory.length > 1 ? "s" : ""} found
             for this service
           </p>
         </div>
+        <Button
+          text
+          className={styles.h32}
+          style={{ marginLeft: 8 }}
+          onClick={onRefresh}
+        >
+          <span className={styles.iconText}>
+           <RefreshCw
+              style={{
+                width: "16px",
+                height: "16px",
+                animation: isRefreshing ? "spin 1s linear infinite" : "none",
+              }}
+            />
+          </span>
+        </Button>
       </div>
       <div className={`${styles.divider} ${styles.mb8} ${styles.mt8}`} />
       <div className={styles.historyList}>
-        {displayedHistory.map((task) => (
+        {displayedHistory.map((task,i) => (
           <div
-            key={task.id}
             className={styles.historyItem}
-            onClick={() => onTaskClick(task)}
+            onClick={() => onTaskClick({...task, taskNumber: i+1})}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = '#40a9ff';
-              e.currentTarget.style.backgroundColor = '#e6f7ff';
+              e.currentTarget.style.borderColor = "#40a9ff";
+              e.currentTarget.style.backgroundColor = "#e6f7ff";
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = '#d9d9d9';
-              e.currentTarget.style.backgroundColor = 'transparent';
+              e.currentTarget.style.borderColor = "#d9d9d9";
+              e.currentTarget.style.backgroundColor = "transparent";
             }}
           >
             <div className={styles.historyItemContent}>
               <div className={styles.historyItemLeft}>
-                <div className={styles.historyItemBadge}>#{task.taskNumber}</div>
+                <div className={styles.historyItemBadge}>#{i+1}</div>
                 <div className={styles.historyItemInfo}>
                   <div className={styles.historyItemTitle}>
                     <span className={styles.historyItemTaskId}>
-                      {task.taskId}
+                      {task.taskName}
                     </span>
-                    {task.creationLabel && (
-                      <Tag size="small" type="normal">
-                        {task.creationLabel}
-                      </Tag>
-                    )}
                     <Tag
                       size="small"
                       color={
-                        task.status === 'completed'
-                          ? 'green'
-                          : task.status === 'running'
-                          ? 'blue'
-                          : 'red'
+                        task.status.includes("completed")
+                          ? "green"
+                          : task.status.includes("running")
+                          ? "blue"
+                          : "red"
                       }
                     >
                       {task.status}
@@ -87,11 +97,11 @@ const DrillHistory: React.FC<DrillHistoryProps> = ({
                   </div>
                   <div className={styles.historyItemMeta}>
                     <span className={styles.historyItemTime}>
-                      <Clock style={{ width: '10px', height: '10px' }} />
+                      <Clock style={{ width: "10px", height: "10px" }} />
                       {new Date(task.createdAt).toLocaleString()}
                     </span>
                     <span>
-                      {task.faultCount} fault{task.faultCount > 1 ? 's' : ''}
+                      {task.totalCount} fault{task.totalCount > 1 ? "s" : ""}
                     </span>
                   </div>
                 </div>
@@ -99,9 +109,9 @@ const DrillHistory: React.FC<DrillHistoryProps> = ({
               <div className={styles.historyItemIcon}>
                 <ExternalLink
                   style={{
-                    width: '12px',
-                    height: '12px',
-                    color: '#999',
+                    width: "12px",
+                    height: "12px",
+                    color: "#999",
                     flexShrink: 0,
                   }}
                 />
@@ -113,11 +123,11 @@ const DrillHistory: React.FC<DrillHistoryProps> = ({
           <div className={styles.expandButton}>
             <Button
               text
-              onClick={onToggleExpand}
+              onClick={() => onToggleExpand(!expandHistory)}
               className={`${styles.w100} ${styles.h28}`}
             >
               <span className={styles.iconText}>
-                <ChevronsUpDown style={{ width: '12px', height: '12px' }} />
+                <ChevronsUpDown style={{ width: "12px", height: "12px" }} />
                 <span className={styles.textTiny}>
                   {expandHistory
                     ? `Show Less (${drillHistory.length - 2} hidden)`

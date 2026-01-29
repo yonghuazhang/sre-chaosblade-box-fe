@@ -2,8 +2,8 @@
  * 服务详情展示组件
  * 显示服务的详细信息，包括代码仓库、Wiki文档等
  */
-import React from 'react';
-import { Button, Input, Tag } from '@alicloud/console-components';
+import React from "react";
+import { Button, Input, Tag } from "@alicloud/console-components";
 import {
   CheckCircle2,
   RefreshCw,
@@ -12,13 +12,14 @@ import {
   AlertCircle,
   Plus,
   Sparkles,
-} from 'lucide-react';
-import styles from '../index.css';
-import type { ServiceInfo } from './types';
+} from "lucide-react";
+import styles from "../index.css";
+import type { ServiceInfo } from "./types";
+import { useSelector } from "utils/libs/sre-utils-dva/hooks";
+import { getActiveNamespace } from "utils/libs/sre-utils";
 
 interface ServiceDetailsProps {
   serviceInfo: ServiceInfo;
-  wikiRepoInput: string;
   isCreatingWiki: boolean;
   isAnalyzing: boolean;
   isRefreshing: boolean;
@@ -30,38 +31,43 @@ interface ServiceDetailsProps {
 
 const ServiceDetails: React.FC<ServiceDetailsProps> = ({
   serviceInfo,
-  wikiRepoInput,
   isCreatingWiki,
   isAnalyzing,
   isRefreshing,
-  onWikiRepoInputChange,
   onCreateWiki,
   onRefreshServiceInfo,
   onAnalyzeCode,
 }) => {
+  const chaosContext = useSelector(({ loginUser }) => loginUser);
+  const namespace = getActiveNamespace();
+  const [wikiRepoInput, setWikiRepoInput] = React.useState("");
+  const onWikiRepoInputChange = (value: string) => {
+    setWikiRepoInput(value);
+  };
+
   return (
     <div className={styles.serviceDetails}>
       <div className={styles.serviceDetailsHeader}>
         <div className={styles.serviceDetailsTitle}>
           <CheckCircle2
-            style={{ width: '20px', height: '20px', color: '#52c41a' }}
+            style={{ width: "20px", height: "20px", color: "#52c41a" }}
           />
           <h3 className={styles.serviceDetailsHeading}>Service Details</h3>
         </div>
-        <Button 
-          text 
-          onClick={onRefreshServiceInfo} 
+        <Button
+          text
+          onClick={onRefreshServiceInfo}
           className={styles.h32}
           loading={isRefreshing}
           disabled={isRefreshing}
         >
           <span className={styles.iconText}>
-            <RefreshCw 
-              style={{ 
-                width: '16px', 
-                height: '16px',
-                animation: isRefreshing ? 'spin 1s linear infinite' : 'none'
-              }} 
+            <RefreshCw
+              style={{
+                width: "16px",
+                height: "16px",
+                animation: isRefreshing ? "spin 1s linear infinite" : "none",
+              }}
             />
           </span>
         </Button>
@@ -70,7 +76,9 @@ const ServiceDetails: React.FC<ServiceDetailsProps> = ({
       <div className={styles.serviceDetailsGrid}>
         <div className={styles.detailItem}>
           <div className={styles.detailLabel}>Service Name</div>
-          <div className={styles.detailValue}>{serviceInfo.name}</div>
+          <div className={styles.detailValue}>
+            {serviceInfo?.app_name ?? "-"}
+          </div>
         </div>
         <div className={styles.detailItem}>
           <div className={styles.detailLabel}>Namespace</div>
@@ -81,98 +89,116 @@ const ServiceDetails: React.FC<ServiceDetailsProps> = ({
           </div>
         </div>
         <div className={styles.detailItem}>
-          <div className={styles.detailLabel}>Cluster Info</div>
-          <div className={styles.detailValue}>{serviceInfo.cluster}</div>
+          <div className={styles.detailLabel}>Owner</div>
+          <div className={styles.detailValue}>{serviceInfo.owner}</div>
+        </div>
+        <div className={styles.detailItem}>
+          <div className={styles.detailLabel}>k8sNamespace</div>
+          <div style={{ display: "flex", flexDirection: "row", gap: "8px" }}>
+            {serviceInfo?.k8sNamespaces?.map((ns) => (
+              <Tag type="normal" size="small" key={ns}>
+                {ns}
+              </Tag>
+            )) ?? (
+              <div className={styles.detailError}>
+                <AlertCircle style={{ width: "16px", height: "16px" }} />
+                <span>—</span>
+              </div>
+            )}
+          </div>
         </div>
         <div className={styles.detailItem}>
           <div className={styles.detailLabel}>Code Repository</div>
-          {serviceInfo.codeRepo ? (
+          {serviceInfo.repoUrl ? (
             <a
-              href={serviceInfo.codeRepo}
+              href={serviceInfo.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.detailLink}
             >
-              <Code style={{ width: '12px', height: '12px' }} />
+              <Code style={{ width: "12px", height: "12px" }} />
               GitHub
-              <ExternalLink style={{ width: '12px', height: '12px' }} />
+              <ExternalLink style={{ width: "12px", height: "12px" }} />
             </a>
           ) : (
             <div className={styles.detailError}>
-              <AlertCircle style={{ width: '16px', height: '16px' }} />
+              <AlertCircle style={{ width: "16px", height: "16px" }} />
               <span>Repository not found</span>
             </div>
           )}
         </div>
         <div className={`${styles.detailItem} ${styles.gridSpan2}`}>
           <div className={styles.detailLabel}>Wiki Documentation</div>
-          {serviceInfo.wikiUrl ? (
-            <a
-              href={serviceInfo.wikiUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.detailLink}
-            >
-              {serviceInfo.wikiUrl}
-              <ExternalLink style={{ width: '12px', height: '12px' }} />
-            </a>
-          ) : (
-            <div className={styles.wikiMissing}>
-              <div className={styles.wikiMissingMessage}>
-                <AlertCircle style={{ width: '16px', height: '16px' }} />
-                <span>Wiki documentation not found</span>
-              </div>
-              <div className={styles.wikiCreateBox}>
-                <p className={styles.wikiCreateText}>
-                  Create wiki documentation automatically by providing the
-                  repository URL
-                </p>
-                <div className={styles.inputGroup}>
-                  <Input
-                    placeholder="Enter repository URL (e.g., https://github.com/company/repo)"
-                    value={wikiRepoInput}
-                    onChange={onWikiRepoInputChange}
-                    className={styles.flexInput}
-                    size="small"
-                  />
-                  <Button
-                    type="primary"
-                    onClick={onCreateWiki}
-                    disabled={!wikiRepoInput.trim() || isCreatingWiki}
-                    size="small"
-                    loading={isCreatingWiki}
-                  >
-                    {isCreatingWiki ? (
-                      'Creating...'
-                    ) : (
-                      <span className={styles.iconText}>
-                        <Plus style={{ width: '12px', height: '12px' }} />
-                        Create Wiki
-                      </span>
-                    )}
-                  </Button>
-                </div>
-                <p className={styles.wikiCreateFooter}>
-                  This will call DeepInsights API to generate wiki documentation
-                  based on the repository
-                </p>
-              </div>
-            </div>
-          )}
+          {
+            serviceInfo.wikiUrl && (
+              <a
+                href={serviceInfo.wikiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.detailLink}
+              >
+                {serviceInfo.wikiUrl}
+                <ExternalLink style={{ width: "12px", height: "12px" }} />
+              </a>
+            )
+            //  : (
+            //   <div className={styles.wikiMissing}>
+            //     <div className={styles.wikiMissingMessage}>
+            //       <AlertCircle style={{ width: '16px', height: '16px' }} />
+            //       <span>Wiki documentation not found</span>
+            //     </div>
+            //     <div className={styles.wikiCreateBox}>
+            //       <p className={styles.wikiCreateText}>
+            //         Create wiki documentation automatically by providing the
+            //         repository URL
+            //       </p>
+            //       <div className={styles.inputGroup}>
+            //         <Input
+            //           placeholder="Enter repository URL (e.g., https://github.com/company/repo)"
+            //           value={wikiRepoInput}
+            //           onChange={onWikiRepoInputChange}
+            //           className={styles.flexInput}
+            //           size="small"
+            //         />
+            //         <Button
+            //           type="primary"
+            //           onClick={onCreateWiki}
+            //           disabled={!wikiRepoInput.trim() || isCreatingWiki}
+            //           size="small"
+            //           loading={isCreatingWiki}
+            //         >
+            //           {isCreatingWiki ? (
+            //             'Creating...'
+            //           ) : (
+            //             <span className={styles.iconText}>
+            //               <Plus style={{ width: '12px', height: '12px' }} />
+            //               Create Wiki
+            //             </span>
+            //           )}
+            //         </Button>
+            //       </div>
+            //       <p className={styles.wikiCreateFooter}>
+            //         This will call DeepInsights API to generate wiki documentation
+            //         based on the repository
+            //       </p>
+            //     </div>
+            //   </div>
+            // )
+          }
         </div>
       </div>
 
       {/* Warning Message */}
-      {(!serviceInfo.codeRepo || !serviceInfo.wikiUrl) && (
+      {(!serviceInfo.repoName || !serviceInfo.wikiUrl) && (
         <div className={styles.warningBox}>
           <div className={styles.warningContent}>
             <AlertCircle
               style={{
-                width: '20px',
-                height: '20px',
-                color: '#fa8c16',
+                width: "20px",
+                height: "20px",
+                color: "#fa8c16",
                 flexShrink: 0,
-                marginTop: '2px',
+                marginTop: "2px",
               }}
             />
             <div className={styles.warningText}>
@@ -180,15 +206,15 @@ const ServiceDetails: React.FC<ServiceDetailsProps> = ({
                 This service is missing necessary configuration. Please add the
                 repository and Wiki information in
                 <a
-                  href="https://deepinsights.company.com"
+                  href="https://sre-platform.gopayinc.com.cn/app/deep-insights"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.warningLink}
                 >
                   DeepInsights
                 </a>
-                first, then click the refresh button in the upper right corner to
-                update.
+                first, then click the refresh button in the upper right corner
+                to update.
               </p>
             </div>
           </div>
@@ -197,21 +223,33 @@ const ServiceDetails: React.FC<ServiceDetailsProps> = ({
 
       <Button
         type="primary"
-        onClick={onAnalyzeCode}
+        onClick={() => {
+          onAnalyzeCode({
+            owner: serviceInfo.owner,
+            repoName: serviceInfo.repoName,
+            userId: chaosContext.userId,
+            namespace,
+            k8sNamespace: serviceInfo?.k8sNamespaces?.[0] || "",
+            appName: serviceInfo.app_name,
+            maxFaultModels: 10,
+            timeoutSeconds: 300,
+            isRerun: false,
+          });
+        }}
         className={styles.fullWidthButton}
-        disabled={isAnalyzing || !serviceInfo.codeRepo}
+        disabled={isAnalyzing || !serviceInfo.repoName}
         loading={isAnalyzing}
       >
         {isAnalyzing ? (
-          'Analyzing code...'
+          "Analyzing code..."
         ) : (
           <span className={styles.iconText}>
-            <Sparkles style={{ width: '16px', height: '16px' }} />
+            <Sparkles style={{ width: "16px", height: "16px" }} />
             Run Code Analysis
           </span>
         )}
       </Button>
-      {!serviceInfo.codeRepo && (
+      {!serviceInfo.repoName && (
         <p className={styles.buttonHelpText}>
           Code repository configuration required for analysis
         </p>

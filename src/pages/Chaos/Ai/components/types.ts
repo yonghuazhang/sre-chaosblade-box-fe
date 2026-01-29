@@ -12,9 +12,13 @@ export interface ServiceInfo {
 
 export interface FaultType {
   id: string;
-  type: string;
+  name: string;
   description: string;
   selected: boolean;
+  // 从代码分析返回的额外字段
+  action_code?: string;
+  parameters?: Record<string, any>;
+  tags?: string[];
 }
 
 export interface DrillTask {
@@ -26,16 +30,22 @@ export interface DrillTask {
   faultCount: number;
   creationLabel?: string;
   faults: Array<{
-    type: string;
+    name: string;
     description: string;
     status?: 'success' | 'failed';
   }>;
 }
 
 export interface FaultTemplate {
-  id: string;
-  name: string;
-  template: string;
+  id: number;
+  templateName: string;
+  description: string;
+  faultType: string;
+  templateDefinition: string;
+  gmtCreate: number;
+  gmtModified: number;
+  isDelete: number;
+  namespace: string;
 }
 
 export type Step = "select" | "analyze" | "confirm";

@@ -108,6 +108,7 @@
   padding: 16px;
   background-color: #fafafa;
   border-radius: 4px;
+  flex: 0 0 60%;
 }
 
 .serviceDetailsHeader {
@@ -247,6 +248,8 @@
   padding: 12px;
   background-color: #fafafa;
   border-radius: 4px;
+  flex: 0 0 38%;
+  min-width: 280px;
 }
 
 .historyHeader {
@@ -271,6 +274,9 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  max-height: 400px;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .historyItem {
@@ -498,6 +504,39 @@
   opacity: 0.5;
 }
 
+/* Error State Styles */
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 0 24px 0;
+  background: #fff1f0;
+  border: 1px solid #ffa39e;
+  border-radius: 4px;
+  margin: 16px 0;
+}
+.errorIcon {
+  color: #ff4d4f;
+  width: 40px !important;
+  height: 40px !important;
+  margin-bottom: 12px;
+}
+.errorText {
+  color: #d4380d;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  text-align: center;
+}
+.errorMessage {
+  color: #a8071a;
+  font-size: 14px;
+  margin: 0;
+  text-align: center;
+  word-break: break-all;
+}
+
 .emptyStateText {
   font-size: 14px;
   margin-top: 4px;
@@ -715,6 +754,10 @@
   margin: 0;
   font-size: 14px;
   color: #666;
+  word-break: break-all;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 /* Icon Wrapper */
@@ -877,8 +920,8 @@
 
 .serviceDetailRow {
   display: flex;
-  justify-content: space-between;
   margin-bottom: 8px;
+  gap: 0 12px;
 }
 
 .faultListColumn {
@@ -1109,3 +1152,10 @@
   align-items: center !important;
   justify-content: center !important;
 } */
+
+
+.serviceDetailsSection{
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}

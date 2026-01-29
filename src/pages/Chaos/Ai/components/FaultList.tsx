@@ -17,6 +17,7 @@ import {
   CheckCircle2,
   ChevronsUpDown,
   Sparkles,
+  AlertCircle,
 } from "lucide-react";
 import styles from "../index.css";
 import type { FaultType } from "./types";
@@ -30,6 +31,7 @@ interface FaultListProps {
   onToggleExpandAll: () => void;
   onCreationLabelChange: (value: string) => void;
   onToggleManualAdd: (checked: boolean) => void;
+  error?: Error | null;
 }
 
 const FaultList: React.FC<FaultListProps> = ({
@@ -41,6 +43,7 @@ const FaultList: React.FC<FaultListProps> = ({
   onToggleExpandAll,
   onCreationLabelChange,
   onToggleManualAdd,
+  error
 }) => {
   const selectedFaults = faultTypes.filter((f) => f.selected);
   const displayedFaults =
@@ -48,6 +51,32 @@ const FaultList: React.FC<FaultListProps> = ({
       ? faultTypes
       : faultTypes.slice(0, 10);
   const hasMoreFaults = faultTypes.length > 10;
+
+  if (error) {
+    return (
+      <Card free className={styles.cardSection} contentHeight="auto">
+        <div className={styles.cardContent}>
+          <div className={styles.stepHeaderWithActions}>
+            <div className={`${styles.flexCenter} ${styles.gap8}`}>
+              <div className={styles.stepBadge}>2</div>
+              <div className={styles.stepInfo}>
+                <div className={styles.stepTitle}>Planned Fault List</div>
+                <div className={styles.stepSubtitle}>
+                  Error loading faults
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className={styles.divider} />
+          <div className={styles.errorState}>
+            <AlertCircle className={styles.errorIcon} />
+            <p className={styles.errorText}>Failed to load fault types:</p>
+            <p className={styles.errorMessage}>{error.message}</p>
+          </div>
+        </div>
+      </Card>
+    );
+  }
 
   return (
     <Card free className={styles.cardSection} contentHeight="auto">
@@ -159,7 +188,7 @@ const FaultList: React.FC<FaultListProps> = ({
                     <div className={styles.faultItemInfo}>
                       <div className={styles.faultItemHeader}>
                         <span className={styles.faultItemType}>
-                          {fault.type}
+                          {fault.name}
                         </span>
                         {fault.id.startsWith("custom") ? (
                           <Tag size="small" type="normal">

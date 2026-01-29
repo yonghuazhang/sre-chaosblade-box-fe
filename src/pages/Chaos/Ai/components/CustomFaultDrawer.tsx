@@ -39,6 +39,8 @@ const CustomFaultDrawer: React.FC<CustomFaultDrawerProps> = ({
     // 添加成功后由父组件处理清空输入和关闭drawer
   };
 
+  
+
   return (
     <Drawer
       title="Add Custom Fault Type"
@@ -64,8 +66,8 @@ const CustomFaultDrawer: React.FC<CustomFaultDrawerProps> = ({
           <Select
             placeholder="Select a template to quick fill"
             dataSource={faultTemplates.map((t) => ({
-              label: t.name,
-              value: t.template,
+              label: t.templateName,
+              value: t.templateDefinition,
             }))}
             onChange={(value) => onTemplateSelect(value as string)}
             style={{ width: "100%" }}

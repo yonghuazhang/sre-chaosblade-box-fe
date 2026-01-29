@@ -20,6 +20,7 @@ export function scrollToAnchor() {
 export const getRequirePrefix = () => {
   const isDev = process.env.NODE_ENV === 'development';
   return isDev ? '/api/chaos' : '/chaos';
+
 };
 
 export function getLanguage() {

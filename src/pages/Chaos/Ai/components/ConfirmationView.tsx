@@ -21,6 +21,9 @@ const ConfirmationView: React.FC<ConfirmationViewProps> = ({
   onReturn,
   onConfirm,
 }) => {
+
+  console.log("Rendering ConfirmationView with serviceInfo:", serviceInfo, "and selectedFaults:", selectedFaults); // Debug log
+
   return (
     <Card free contentHeight="auto">
       <div className={styles.cardContent}>
@@ -41,7 +44,7 @@ const ConfirmationView: React.FC<ConfirmationViewProps> = ({
           <div className={styles.serviceDetails}>
             <div className={`${styles.serviceDetailRow} ${styles.mb8}`}>
               <span className={styles.colorGray}>Service Name:</span>
-              <span>{serviceInfo.name}</span>
+              <span>{serviceInfo.app_name}</span>
             </div>
             <div className={`${styles.serviceDetailRow} ${styles.mb8}`}>
               <span className={styles.colorGray}>Namespace:</span>
@@ -50,8 +53,8 @@ const ConfirmationView: React.FC<ConfirmationViewProps> = ({
               </Tag>
             </div>
             <div className={styles.serviceDetailRow}>
-              <span className={styles.colorGray}>Cluster:</span>
-              <span className={styles.textMedium}>{serviceInfo.cluster}</span>
+              <span className={styles.colorGray}>Owner:</span>
+              <span className={styles.textMedium}>{serviceInfo.owner}</span>
             </div>
           </div>
         </div>
@@ -75,7 +78,7 @@ const ConfirmationView: React.FC<ConfirmationViewProps> = ({
                   <div className={styles.faultConfirmInfo}>
                     <div className={styles.faultConfirmHeader}>
                       <span className={styles.faultConfirmType}>
-                        {fault.type}
+                        {fault.name}
                       </span>
                       {fault.id.startsWith('custom') && (
                         <Tag size="small" type="normal">
