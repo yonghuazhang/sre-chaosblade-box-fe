@@ -9,7 +9,7 @@ import router from './router';
 import createHistory from 'history/createBrowserHistory'; 
 
 const app = dva({
-  history: createHistory({ basename: '/chaos' }),
+  history: createHistory({ basename: '/' }),
   namespacePrefixWarning: false,
   onError(e: Error) {
     console.error(e.stack);

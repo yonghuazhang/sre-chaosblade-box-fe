@@ -80,17 +80,19 @@ module.exports = options => {
     output: {
       path: path.resolve(__dirname, './build'),
       filename: '[name].bundle.js',
-      publicPath: '/chaos/', // ✅ 修改为 /chaos/
+      // publicPath: '/chaos/', // ✅ 修改为 /chaos/
+      publicPath: '/', // ✅ 修改为 /
       // devtoolModuleFilenameTemplate: info => path.relative(paths.appSrc, info.absoluteResourcePath).replace(/\\/g, '/')
     },
     devServer: {
       historyApiFallback: {
         // 移除 index，全量只按 rewrites 控制
-        rewrites: [
-          { from: /^\/chaos(?:\/.*)?$/, to: '/chaos/index.html' }
-        ]
+        // rewrites: [
+        //   { from: /^\/chaos(?:\/.*)?$/, to: '/chaos/index.html' }
+        // ]
       },
-      open: ['/chaos'],
+      // open: ['/chaos'],
+      open: true,
       // openPage: 'chaos/index', // 自动打开 /chaos/index
       hot: true,
       port: 8084,
