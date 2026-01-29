@@ -226,11 +226,11 @@ const ServiceDetails: React.FC<ServiceDetailsProps> = ({
         onClick={() => {
           onAnalyzeCode({
             owner: serviceInfo.owner,
-            repoName: serviceInfo.repoName,
+            repoName: `${serviceInfo.owner}/${serviceInfo.repoName}`,
             userId: chaosContext.userId,
             namespace,
             k8sNamespace: serviceInfo?.k8sNamespaces?.[0] || "",
-            appName: serviceInfo.app_name,
+            app_name: serviceInfo.app_name,
             maxFaultModels: 10,
             timeoutSeconds: 300,
             isRerun: false,

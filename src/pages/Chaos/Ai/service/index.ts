@@ -80,7 +80,7 @@ interface SubmitCodeAnalysisParams {
   userId: string;
   namespace: string;
   k8sNamespace: string;
-  appName: string | null;
+  app_name: string | null;
   maxFaultModels: number;
   timeoutSeconds: number;
   isRerun: boolean;

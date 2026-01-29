@@ -127,10 +127,10 @@ const AIHelperContent: React.FC<any> = () => {
         taskId: res.taskId,
         // taskId: "task-715594a6332d5faa6baddda09bc4dec6",
         // taskId:"task-a380aee2ad620b67c77709d70a68adb0",
-        repoName: `${e?.owner}/${e.repoName}`,
+        repoName: `${e?.owner}/${e?.repoName}`,
         userId: chaosContext.userId,
         namespace,
-        app_name: e.appName,
+        app_name: e.app_name,
       });
     });
   };
