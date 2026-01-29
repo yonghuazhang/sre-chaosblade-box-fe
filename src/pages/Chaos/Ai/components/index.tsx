@@ -12,7 +12,7 @@
  * - TaskDetailDialog: 任务详情弹窗
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button, Card } from '@alicloud/console-components';
 import styles from '../index.css';
 
@@ -24,6 +24,9 @@ import FaultList from './FaultList';
 import CustomFaultDrawer from './CustomFaultDrawer';
 import ConfirmationView from './ConfirmationView';
 import TaskDetailDialog from './TaskDetailDialog';
+
+// 导入钩子
+import { useGetApplications } from '../service'
 
 // 导入类型定义
 import type {
@@ -53,6 +56,8 @@ const AIHelperContent: React.FC<any> = () => {
   const [wikiRepoInput, setWikiRepoInput] = useState('');
   const [isCreatingWiki, setIsCreatingWiki] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
+
+  
 
   // ============= 常量数据 =============
   // 服务列表
