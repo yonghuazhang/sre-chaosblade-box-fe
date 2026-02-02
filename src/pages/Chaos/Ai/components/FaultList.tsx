@@ -47,7 +47,7 @@ const FaultList: React.FC<FaultListProps> = ({
   onCreationLabelChange,
   onToggleManualAdd,
   error,
-  codeAnalysisQueryData
+  codeAnalysisQueryData,
 }) => {
   const selectedFaults = faultTypes.filter((f) => f.selected);
   const displayedFaults =
@@ -65,9 +65,7 @@ const FaultList: React.FC<FaultListProps> = ({
               <div className={styles.stepBadge}>2</div>
               <div className={styles.stepInfo}>
                 <div className={styles.stepTitle}>Planned Fault List</div>
-                <div className={styles.stepSubtitle}>
-                  Error loading faults
-                </div>
+                <div className={styles.stepSubtitle}>Error loading faults</div>
               </div>
             </div>
           </div>
@@ -92,30 +90,26 @@ const FaultList: React.FC<FaultListProps> = ({
               <div className={styles.stepTitle}>
                 Planned Fault List
                 {/* 状态Tag */}
-                {(() => {
+                { (() => {
                   const status = codeAnalysisQueryData?.status;
                   if (!status) return null;
-                  let color: 'green' | 'red' | 'blue' = 'blue';
-                  if (status === 'completed') color = 'green';
-                  else if (status.includes('failed')) color = 'red';
-                  else color = 'blue';
-                  
+                  let color: "green" | "red" | "blue" = "blue";
+                  if (status === "completed") color = "green";
+                  else if (status.includes("failed")) color = "red";
+                  else color = "blue";
+
                   const statusMap: Record<string, string> = {
-                    pending: 'Pending',
-                    analyzing: 'Analyzing',
-                    analysis_failed: 'Analysis Failed',
-                    analysis_ok: 'Analysis OK',
-                    recommending: 'Recommending',
-                    recommendation_failed: 'Recommendation Failed',
-                    recommendation_ok: 'Recommendation OK',
-                    completed: 'Completed',
+                    pending: "Pending",
+                    analyzing: "Analyzing",
+                    analysis_failed: "Analysis Failed",
+                    analysis_ok: "Analysis OK",
+                    recommending: "Recommending",
+                    recommendation_failed: "Recommendation Failed",
+                    recommendation_ok: "Recommendation OK",
+                    completed: "Completed",
                   };
                   return (
-                    <Tag
-                      size="small"
-                      color={color}
-                      style={{ marginLeft: 8 }}
-                    >
+                    <Tag size="small" color={color} style={{ marginLeft: 8 }}>
                       {statusMap[status] || status}
                     </Tag>
                   );
@@ -153,12 +147,14 @@ const FaultList: React.FC<FaultListProps> = ({
             <Balloon
               trigger={
                 <div className={styles.actionItem}>
-                  <Button
-                    type="primary"
-                    onClick={() => onToggleManualAdd(!showManualAdd)}
-                  >
-                    Manual Add
-                  </Button>
+                  {/* {codeAnalysisQueryData?.status === "completed" && ( */}
+                    <Button
+                      type="primary"
+                      onClick={() => onToggleManualAdd(!showManualAdd)}
+                    >
+                      Manual Add
+                    </Button>
+                  {/* )} */}
                 </div>
               }
               closable={false}

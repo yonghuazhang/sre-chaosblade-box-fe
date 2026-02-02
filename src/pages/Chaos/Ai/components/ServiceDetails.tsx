@@ -40,6 +40,8 @@ const ServiceDetails: React.FC<ServiceDetailsProps> = ({
 }) => {
   const chaosContext = useSelector(({ loginUser }) => loginUser);
   const namespace = getActiveNamespace();
+  const [ isRun, setIsRun ] = React.useState(false);
+
   const [wikiRepoInput, setWikiRepoInput] = React.useState("");
   const onWikiRepoInputChange = (value: string) => {
     setWikiRepoInput(value);
@@ -221,7 +223,60 @@ const ServiceDetails: React.FC<ServiceDetailsProps> = ({
         </div>
       )}
 
-      <Button
+      <div style={{ display: 'flex', gap: '12px', marginTop: '16px' }}>
+        <Button
+          type="primary"
+          onClick={() => {
+            setIsRun(true);
+            onAnalyzeCode({
+              owner: serviceInfo.owner,
+              repoName: `${serviceInfo.owner}/${serviceInfo.repoName}`,
+              userId: chaosContext.userId,
+              namespace,
+              k8sNamespace: serviceInfo?.k8sNamespaces?.[0] || "",
+              app_name: serviceInfo.app_name,
+              maxFaultModels: 10,
+              timeoutSeconds: 300,
+              isRerun: false,
+            });
+          }}
+          style={{ flex: 1 }}
+          disabled={isAnalyzing || !serviceInfo.repoName}
+          loading={isAnalyzing}
+        >
+          {isAnalyzing ? (
+            "Analyzing code..."
+          ) : (
+            <span className={styles.iconText}>
+              <Sparkles style={{ width: "16px", height: "16px" }} />
+              Run Code Analysis
+            </span>
+          )}
+        </Button>
+        
+        <Button
+          onClick={() => {
+            onAnalyzeCode({
+              owner: serviceInfo.owner,
+              repoName: `${serviceInfo.owner}/${serviceInfo.repoName}`,
+              userId: chaosContext.userId,
+              namespace,
+              k8sNamespace: serviceInfo?.k8sNamespaces?.[0] || "",
+              app_name: serviceInfo.app_name,
+              maxFaultModels: 10,
+              timeoutSeconds: 300,
+              isRerun: true,
+            })
+          }}
+          disabled={!serviceInfo.repoName || !isRun}
+          // loading={isAnalyzing}
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        >
+          <RefreshCw style={{ width: "16px", height: "16px" }} />
+        </Button>
+      </div>
+
+      {/* <Button
         type="primary"
         onClick={() => {
           onAnalyzeCode({
@@ -239,6 +294,7 @@ const ServiceDetails: React.FC<ServiceDetailsProps> = ({
         className={styles.fullWidthButton}
         disabled={isAnalyzing || !serviceInfo.repoName}
         loading={isAnalyzing}
+        style={{ display: 'none' }}
       >
         {isAnalyzing ? (
           "Analyzing code..."
@@ -248,7 +304,7 @@ const ServiceDetails: React.FC<ServiceDetailsProps> = ({
             Run Code Analysis
           </span>
         )}
-      </Button>
+      </Button> */}
       {!serviceInfo.repoName && (
         <p className={styles.buttonHelpText}>
           Code repository configuration required for analysis

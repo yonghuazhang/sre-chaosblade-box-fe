@@ -77,6 +77,7 @@ const AIHelperContent: React.FC<any> = () => {
     cancel: cancelQueryCodeAnalysis,
     // refresh: refreshCodeAnalysisQuery,
     error: codeAnalysisQueryError,
+    mutate
   } = useQueryCodeAnalysis(3000); // 每3秒轮询一次
 
   // 创建钻取任务
@@ -111,6 +112,8 @@ const AIHelperContent: React.FC<any> = () => {
    * 加载服务信息
    */
   const handleLoadServiceInfo = (serviceInput) => {
+    setFaultTypes([]);
+    mutate(undefined);
     if (!serviceInput) return;
     fetchApplicationDetail({
       namespace,
@@ -120,17 +123,17 @@ const AIHelperContent: React.FC<any> = () => {
     });
   };
 
-  const handleAnalyzeCode = (e) => {
+  const handleAnalyzeCode =  async (e) => {
     console.log("Submitting code analysis for:", e);
-
-    submitCodeAnalysis(e).then((res) => {
+    setFaultTypes([]);
+    return  submitCodeAnalysis(e).then((res) => {
       setIsAnalyzing(true);
       //! todo 提交后开始轮询查询结果 error
       queryCodeAnalysis({
         taskId: res.taskId,
         // taskId: "task-715594a6332d5faa6baddda09bc4dec6",
         // taskId:"task-a380aee2ad620b67c77709d70a68adb0",
-        repoName: `${e?.owner}/${e?.repoName}`,
+        repoName: e?.repoName?.includes(e?.owner) ? e?.repoName : `${e?.owner}/${e?.repoName}`,
         userId: chaosContext.userId,
         namespace,
         app_name: e.app_name,
