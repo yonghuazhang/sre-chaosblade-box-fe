@@ -21,12 +21,14 @@ const TaskDetailDialog: React.FC<TaskDetailDialogProps> = ({
 }) => {
   if (!task) return null;
 
+  console.log(task)
+
   return (
     <Dialog
       visible={visible}
       onClose={onClose}
       onCancel={onClose}
-      title={ `Drill Task Details - #${task?.taskNumber}` }
+      title={`Drill Task Details - #${task?.taskNumber}`}
       footer={
         <Button type="primary" onClick={onClose}>
           Close
@@ -86,17 +88,17 @@ const TaskDetailDialog: React.FC<TaskDetailDialogProps> = ({
             </div>
           )}
           <div
-            className={
-              task?.creationLabel
-                ? styles.dialogDetailGridAuto
-                : styles.dialogDetailGridSpan2
-            }
+            // className={
+            //   task?.creationLabel
+            //     ? styles.dialogDetailGridAuto
+            //     : styles.dialogDetailGridSpan2
+            // }
           >
             <div className={`${styles.textSmall} ${styles.colorGray}`}>
               Fault Count
             </div>
             <div className={styles.dialogFaultCount}>
-              <p className={styles.m0} >
+              <p className={styles.m0}>
                 {task?.totalCount} fault{task?.totalCount > 1 ? "s" : ""}
               </p>
               {task?.executionResults.length > 0 && (
@@ -105,16 +107,32 @@ const TaskDetailDialog: React.FC<TaskDetailDialogProps> = ({
                 >
                   (
                   <span className={styles.colorSuccess}>
-                    {task.executionResults.filter((f) => f.status === "success").length}
+                    {
+                      task.executionResults.filter(
+                        (f) => f.status === "success",
+                      ).length
+                    }
                   </span>
                   {"/"}
                   <span className={styles.colorError}>
-                    {task.executionResults.filter((f) => f.status === "failed").length}
+                    {
+                      task.executionResults.filter((f) => f.status === "failed")
+                        .length
+                    }
                   </span>
                   )
                 </span>
               )}
             </div>
+          </div>
+
+          <div>
+            <div className={`${styles.textSmall} ${styles.colorGray}`}>
+              Drill Management
+            </div>
+            <a className={styles.dialogDetailText} style={{color:"#1677ff"}} href={`/chaos/workspace/owner?ns=${task?.namespace}`} target="_blank" rel="noopener noreferrer">
+              {task?.app_name || "N/A"}
+            </a>
           </div>
         </div>
 

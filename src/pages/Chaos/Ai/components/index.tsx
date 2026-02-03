@@ -300,7 +300,7 @@ const AIHelperContent: React.FC<any> = () => {
       {/* 页面头部 */}
       <div className={styles.pageHeader}>
         <h2 className={styles.pageTitle}>
-          AI Helper - Intelligent Fault Injection Assistant
+          Intelligent Fault Injection Assistant
         </h2>
         <p className={styles.pageDescription}>
           Smart chaos engineering experiment recommendations based on service

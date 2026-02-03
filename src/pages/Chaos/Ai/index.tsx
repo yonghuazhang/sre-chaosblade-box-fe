@@ -15,7 +15,7 @@ export default () =>{
   const namespace = getActiveNamespace();
 
   useEffect(() => {
-    const probeManagement = i18n.t('AI Management');
+    const probeManagement = i18n.t('Drill Helper');
     dispatch.pageHeader.setTitle(probeManagement);
     dispatch.pageHeader.setBreadCrumbItems(chaosDefaultBreadCrumb.concat([ // 修改面包屑
       {

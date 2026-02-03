@@ -50,7 +50,7 @@ const menuConfig = [
   },
   {
     key: '/chaos/AI',
-    label: i18n.t('AI'),
+    label: i18n.t('Drill Helper'),
     to: `/chaos/AI`,
   }
   // {
