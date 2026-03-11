@@ -7,6 +7,7 @@ import { Button, Dialog, Tag } from "@alicloud/console-components";
 import { CheckCircle2, XCircle } from "lucide-react";
 import styles from "../index.css";
 import type { DrillTask } from "./types";
+import { useQueryBatchExperimentsTask } from "../service";
 
 interface TaskDetailDialogProps {
   visible: boolean;
@@ -19,18 +20,53 @@ const TaskDetailDialog: React.FC<TaskDetailDialogProps> = ({
   task,
   onClose,
 }) => {
-  if (!task) return null;
+    const {
+      run: queryBatchExperimentsTask,
+      data: batchExperimentsTaskData,
+      refresh: refreshBatchExperimentsTask,
+      loading: isLoadingBatchExperimentsTask,
+      cancel
+    } = useQueryBatchExperimentsTask(6000);
 
-  console.log(task)
+console.log('TaskDetailDialog task:', batchExperimentsTaskData);
+
+  React.useEffect(() => {
+    if (visible && task) {
+      queryBatchExperimentsTask({
+        namespace: task.namespace,
+        taskId: task.taskId,
+        app_name: task.app_name,
+      });
+    }
+  }, [visible, task]);
+
+  React.useEffect(() => {
+    // 任务完成后停止轮询
+    if (batchExperimentsTaskData?.tasks?.[0]?.executionResults?.some((f) => f.status === "pending" || f.status === "running")) {
+      // 继续轮询
+    } else {
+      // 停止轮询
+      cancel();
+    }
+
+  }, [batchExperimentsTaskData?.tasks?.[0]?.executionResults]);
+
+  const handleClose = () => {
+    cancel();
+    onClose();
+  }
+
+
+  if (!batchExperimentsTaskData?.tasks?.[0]) return null;
 
   return (
     <Dialog
       visible={visible}
-      onClose={onClose}
-      onCancel={onClose}
-      title={`Drill Task Details - #${task?.taskNumber}`}
+      onClose={handleClose}
+      onCancel={handleClose}
+      title={`Drill Task Details - #${batchExperimentsTaskData?.tasks?.[0]?.taskNumber}`}
       footer={
-        <Button type="primary" onClick={onClose}>
+        <Button type="primary" onClick={handleClose}>
           Close
         </Button>
       }
@@ -42,13 +78,13 @@ const TaskDetailDialog: React.FC<TaskDetailDialogProps> = ({
             <div className={`${styles.textSmall} ${styles.colorGray}`}>
               Task Name
             </div>
-            <p className={styles.dialogDetailValue}>{task?.taskName}</p>
+            <p className={styles.dialogDetailValue}>{batchExperimentsTaskData?.tasks?.[0]?.taskName}</p>
           </div>
           <div>
             <div className={`${styles.textSmall} ${styles.colorGray}`}>
               Task ID
             </div>
-            <p className={styles.dialogDetailValue}>{task?.taskId}</p>
+            <p className={styles.dialogDetailValue}>{batchExperimentsTaskData?.tasks?.[0]?.taskId}</p>
           </div>
           <div>
             <div className={`${styles.textSmall} ${styles.colorGray}`}>
@@ -58,14 +94,14 @@ const TaskDetailDialog: React.FC<TaskDetailDialogProps> = ({
               <Tag
                 size="small"
                 color={
-                  task?.status.includes("completed")
+                  batchExperimentsTaskData?.tasks?.[0]?.status.includes("completed")
                     ? "green"
-                    : task?.status.includes("running")
+                    : batchExperimentsTaskData?.tasks?.[0]?.status.includes("running")
                       ? "blue"
                       : "red"
                 }
               >
-                {task?.status}
+                {batchExperimentsTaskData?.tasks?.[0]?.status}
               </Tag>
             </p>
           </div>
@@ -74,16 +110,16 @@ const TaskDetailDialog: React.FC<TaskDetailDialogProps> = ({
               Created At
             </div>
             <p className={styles.dialogDetailText}>
-              {new Date(task?.createdAt).toLocaleString()}
+              {new Date(batchExperimentsTaskData?.tasks?.[0]?.createdAt).toLocaleString()}
             </p>
           </div>
-          {task?.creationLabel && (
+          {batchExperimentsTaskData?.tasks?.[0]?.creationLabel && (
             <div className={styles.dialogDetailGridSpan2}>
               <div className={`${styles.textSmall} ${styles.colorGray}`}>
                 Creation Label
               </div>
               <p className={styles.dialogDetailStatus}>
-                <Tag type="normal">{task?.creationLabel}</Tag>
+                <Tag type="normal">{batchExperimentsTaskData?.tasks?.[0]?.creationLabel}</Tag>
               </p>
             </div>
           )}
@@ -99,16 +135,16 @@ const TaskDetailDialog: React.FC<TaskDetailDialogProps> = ({
             </div>
             <div className={styles.dialogFaultCount}>
               <p className={styles.m0}>
-                {task?.totalCount} fault{task?.totalCount > 1 ? "s" : ""}
+                {batchExperimentsTaskData?.tasks?.[0]?.totalCount} fault{batchExperimentsTaskData?.tasks?.[0]?.totalCount > 1 ? "s" : ""}
               </p>
-              {task?.executionResults.length > 0 && (
+              {batchExperimentsTaskData?.tasks?.[0]?.executionResults?.length > 0 && (
                 <span
                   className={`${styles.dialogFaultStatus} ${styles.textSmall} ${styles.colorGray}`}
                 >
                   (
                   <span className={styles.colorSuccess}>
                     {
-                      task.executionResults.filter(
+                      batchExperimentsTaskData?.tasks?.[0]?.executionResults?.filter(
                         (f) => f.status === "success",
                       ).length
                     }
@@ -116,7 +152,8 @@ const TaskDetailDialog: React.FC<TaskDetailDialogProps> = ({
                   {"/"}
                   <span className={styles.colorError}>
                     {
-                      task.executionResults.filter((f) => f.status === "failed")
+                      
+                      batchExperimentsTaskData?.tasks?.[0]?.executionResults?.filter((f) => f.status === "failed")
                         .length
                     }
                   </span>
@@ -130,7 +167,7 @@ const TaskDetailDialog: React.FC<TaskDetailDialogProps> = ({
             <div className={`${styles.textSmall} ${styles.colorGray}`}>
               Drill Management
             </div>
-            <a className={styles.dialogDetailText} style={{color:"#1677ff"}} href={`/chaos/workspace/owner?ns=${task?.namespace}`} target="_blank" rel="noopener noreferrer">
+            <a className={styles.dialogDetailText} style={{color:"#1677ff"}} href={`/chaos/workspace/owner?ns=${task?.namespace}&tag=${task?.app_name}`} target="_blank" rel="noopener noreferrer">
               {task?.app_name || "N/A"}
             </a>
           </div>
@@ -141,7 +178,7 @@ const TaskDetailDialog: React.FC<TaskDetailDialogProps> = ({
         <div>
           <h3 className={styles.sectionTitle}>Create Drill Tasks</h3>
           <div className={styles.dialogFaultList}>
-            {task?.executionResults?.map((fault, index) => (
+            {batchExperimentsTaskData?.tasks?.[0]?.executionResults?.map((fault, index) => (
               <div
                 key={`${fault?.name}-${index}`}
                 className={styles.dialogFaultItem}
@@ -156,13 +193,21 @@ const TaskDetailDialog: React.FC<TaskDetailDialogProps> = ({
                           Custom
                         </Tag>
                       )}
-                      {fault?.status &&
-                        (fault?.status === "success" ? (
+                      {fault?.status && (
+                        fault?.status === "success" ? (
                           <CheckCircle2
                             style={{
                               width: "16px",
                               height: "16px",
                               color: "#52c41a",
+                            }}
+                          />
+                        ) : fault?.status === "pending" ? (
+                          <CheckCircle2
+                            style={{
+                              width: "16px",
+                              height: "16px",
+                              color: "#1677ff",
                             }}
                           />
                         ) : (
@@ -173,11 +218,17 @@ const TaskDetailDialog: React.FC<TaskDetailDialogProps> = ({
                               color: "#ff4d4f",
                             }}
                           />
-                        ))}
+                        )
+                      )}
                     </div>
                     <p className={styles.dialogFaultDescription}>
                       {fault?.description || fault?.message}
                     </p>
+                    {fault?.experimentId && fault?.status === "success" && (
+                      <p className={styles.textSmall} style={{ color: '#888', margin: 0 }}>
+                        experimentId: {fault.experimentId}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>

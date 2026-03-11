@@ -89,7 +89,7 @@ export const Login: FC = () => {
             <Translation>Login</Translation>
           </Form.Submit>
         </FormItem>
-        <div className={styles.helpText}><span><Translation>Retrieve password</Translation></span>｜<span onClick={() => onChangeAction(1)}><Translation>Sign up now</Translation></span></div>
+        {/* <div className={styles.helpText}><span><Translation>Retrieve password</Translation></span>｜<span onClick={() => onChangeAction(1)}><Translation>Sign up now</Translation></span></div> */}
       </>
     );
   };

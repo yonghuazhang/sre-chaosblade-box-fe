@@ -13,15 +13,16 @@ export default () =>{
    const dispatch = useDispatch();
   const history = useHistory();
   const namespace = getActiveNamespace();
+  console.log('namespace', namespace)
 
   useEffect(() => {
     const probeManagement = i18n.t('Drill Helper');
     dispatch.pageHeader.setTitle(probeManagement);
     dispatch.pageHeader.setBreadCrumbItems(chaosDefaultBreadCrumb.concat([ // 修改面包屑
       {
-        key: 'scope_control',
+        key: 'AI_helper',
         value: probeManagement,
-        path: '/chaos/scope/control',
+        path: '/AI',
       },
     ]));
   }, []);

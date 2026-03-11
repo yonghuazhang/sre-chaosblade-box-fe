@@ -523,6 +523,7 @@ interface QueryBatchExperimentsTaskParams {
   appId?: number;
   namespace: string;
   app_name: string;
+  taskId?:string;
 }
 export async function queryBatchExperimentsTask(
   data: QueryBatchExperimentsTaskParams,
@@ -552,12 +553,15 @@ export async function queryBatchExperimentsTask(
     data,
   });
 }
-export function useQueryBatchExperimentsTask() {
+export function useQueryBatchExperimentsTask(pollingInterval?: number) {
   return useRequest(
     (params: QueryBatchExperimentsTaskParams) =>
       queryBatchExperimentsTask(params),
     {
       manual: true,
+      pollingInterval, // 传入轮询间隔，如 3000 表示每3秒轮询一次
+      pollingWhenHidden: false, // 页面隐藏时停止轮询
+      pollingErrorRetryCount: 3, // 轮询错误重试次数
     },
   );
 }

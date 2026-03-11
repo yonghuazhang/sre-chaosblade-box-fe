@@ -64,7 +64,7 @@ const DrillHistory: React.FC<DrillHistoryProps> = ({
         {displayedHistory.map((task,i) => (
           <div
             className={styles.historyItem}
-            onClick={() => onTaskClick({...task, taskNumber: i+1})}
+            onClick={() => {onTaskClick({...task, taskNumber: i+1}); onRefresh();}}
             onMouseEnter={(e) => {
               e.currentTarget.style.borderColor = "#40a9ff";
               e.currentTarget.style.backgroundColor = "#e6f7ff";
