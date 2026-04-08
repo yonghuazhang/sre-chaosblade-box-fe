@@ -49,9 +49,9 @@ const menuConfig = [
     ],
   },
   {
-    key: '/chaos/AI',
+    key: '/chaos/ai',
     label: i18n.t('Drill Helper'),
-    to: `/chaos/AI`,
+    to: `/chaos/ai?${commonUrlStr}`,
   }
   // {
   //   key: '/chaos/dataAdmin',

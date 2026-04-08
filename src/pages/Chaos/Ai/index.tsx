@@ -22,7 +22,7 @@ export default () =>{
       {
         key: 'AI_helper',
         value: probeManagement,
-        path: '/AI',
+        path: '/chaos/ai',
       },
     ]));
   }, []);
